@@ -22,3 +22,5 @@ define('APP_URL', 'http://localhost/EvenHub-Agenda-Cultural/public');
 
 // Modo depuración (true en desarrollo local, false en producción/entrega final)
 define('APP_DEBUG', true);
+
+
