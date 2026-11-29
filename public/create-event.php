@@ -5,15 +5,7 @@ require_once __DIR__ . '/../config/config.php';
 
 // ASIGNAMOS UNA IMAGEN SEGÚN LA CATEGORÍA
 $imagenesCategorias = [
-    'festivales' => 'img/festival.avif',
 
-    'cineforum' => 'img/cineforum.avif',
-
-    'musica-directo' => 'img/musica-directo.avif',
-
-    'arte-urbano' => 'img/arte-urbano.webp',
-
-    'charlas-conferencias' => 'img/conferencia.webp'
 ];
 
 // CONSULTAMOS LAS CATEGORÍAS DISPONIBLES
