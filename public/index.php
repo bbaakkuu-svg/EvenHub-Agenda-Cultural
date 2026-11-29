@@ -5,10 +5,18 @@
  */
 
 require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../includes/helpers.php';
+require_once __DIR__ . '/../models/Evento.php';
 
 $pageTitle = 'Agenda Cultural y Calendario de Eventos';
 $activeNav = 'home';
 
+$eventosDestacados = [];
+try {
+    $eventosDestacados = Evento::proximos(6);
+} catch (Throwable $ex) {
+    error_log('[FLOCK Inicio] ' . $ex->getMessage());
+}
 
 require_once __DIR__ . '/../views/layout/header.php';
 ?>
@@ -152,82 +160,46 @@ require_once __DIR__ . '/../views/layout/header.php';
             </form>
         </div>
 
-        <!-- Rejilla Responsive de Tarjetas (Bootstrap: col-12 col-md-6 col-lg-4) -->
+        <!-- Rejilla dinámica basada en la base de datos -->
         <div class="row g-4">
-            <!-- Tarjeta 1: Festival -->
-            <div class="col-12 col-md-6 col-lg-4">
-                <article class="event-card">
-                    <div class="event-card-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&auto=format&fit=crop&q=80" alt="Festival Urbano de Otoño" class="event-card-img">
-                        <div class="position-absolute top-0 start-0 p-3">
-                            <span class="badge-category" style="background-color: #e63946;">Festivales</span>
+            <?php foreach ($eventosDestacados as $evento): ?>
+                <?php
+                $idEvento = (int) $evento['id'];
+                $aforo = (int) $evento['aforo_total'];
+                $ocupadas = (int) $evento['plazas_ocupadas'];
+                $libres = max(0, $aforo - $ocupadas);
+                $imgUrl = obtenerImagenEvento(
+                    $evento['imagen_url'] ?? null,
+                    $evento['categoria_slug'] ?? ''
+                );
+                ?>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <article class="event-card h-100">
+                        <div class="event-card-img-wrapper">
+                            <img src="<?= e($imgUrl) ?>" alt="<?= e($evento['titulo']) ?>" class="event-card-img">
+                            <div class="position-absolute top-0 start-0 p-3">
+                                <span class="badge-category" style="background-color: <?= e($evento['color_badge']) ?>;">
+                                    <?= e($evento['categoria_nombre']) ?>
+                                </span>
+                            </div>
+                            <div class="position-absolute bottom-0 end-0 p-3">
+                                <span class="badge-price"><?= e(formatearPrecio($evento['precio'])) ?></span>
+                            </div>
                         </div>
-                        <div class="position-absolute bottom-0 end-0 p-3">
-                            <span class="badge-price">Gratuito</span>
+                        <div class="p-3 d-flex flex-column flex-grow-1">
+                            <h3 class="h5 fw-bold mb-2"><?= e($evento['titulo']) ?></h3>
+                            <div class="fs-xs text-secondary mb-3 d-flex flex-column gap-1">
+                                <span>📅 <strong><?= e(formatearFecha($evento['fecha'], $evento['hora'])) ?></strong></span>
+                                <span>📍 <?= e($evento['espacio_nombre']) ?></span>
+                                <span>👥 <strong><?= $libres ?> plazas disponibles</strong> (de <?= $aforo ?>)</span>
+                            </div>
+                            <a href="evento.php?id=<?= $idEvento ?>" class="btn btn-flock-accent w-100 text-center mt-auto">
+                                Detalles e Inscripción
+                            </a>
                         </div>
-                    </div>
-                    <div class="p-3 d-flex flex-column flex-grow-1">
-                        <h3 class="h5 fw-bold mb-2">Festival Urbano de Otoño</h3>
-                        <p class="text-muted fs-sm mb-3 flex-grow-1">Música en directo, creadores emergentes locales y actividades comunitarias al aire libre.</p>
-                        <div class="fs-xs text-secondary mb-3 d-flex flex-column gap-1">
-                            <span>📅 <strong>20 de Noviembre 2026</strong> — 18:00h</span>
-                            <span>📍 Plaza de las Artes</span>
-                            <span>👥 <strong>320 plazas disponibles</strong> (de 400)</span>
-                        </div>
-                        <a href="evento.php?id=1" class="btn btn-flock-accent w-100 text-center">Detalles e Inscripción</a>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Tarjeta 2: Cinefórum -->
-            <div class="col-12 col-md-6 col-lg-4">
-                <article class="event-card">
-                    <div class="event-card-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&auto=format&fit=crop&q=80" alt="Ciclo Cine Social" class="event-card-img">
-                        <div class="position-absolute top-0 start-0 p-3">
-                            <span class="badge-category" style="background-color: #457b9d;">Cinefórum</span>
-                        </div>
-                        <div class="position-absolute bottom-0 end-0 p-3">
-                            <span class="badge-price">Gratuito</span>
-                        </div>
-                    </div>
-                    <div class="p-3 d-flex flex-column flex-grow-1">
-                        <h3 class="h5 fw-bold mb-2">Ciclo Cine Social: "Voces Vecinales"</h3>
-                        <p class="text-muted fs-sm mb-3 flex-grow-1">Proyección del documental y mesa redonda posterior con asociaciones locales.</p>
-                        <div class="fs-xs text-secondary mb-3 d-flex flex-column gap-1">
-                            <span>📅 <strong>21 de Noviembre 2026</strong> — 19:30h</span>
-                            <span>📍 Cinefórum Central</span>
-                            <span>👥 <strong>65 plazas disponibles</strong> (de 80)</span>
-                        </div>
-                        <a href="evento.php?id=2" class="btn btn-flock-accent w-100 text-center">Detalles e Inscripción</a>
-                    </div>
-                </article>
-            </div>
-
-            <!-- Tarjeta 3: Música -->
-            <div class="col-12 col-md-6 col-lg-4">
-                <article class="event-card">
-                    <div class="event-card-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=80" alt="Noche de Música Acústica" class="event-card-img">
-                        <div class="position-absolute top-0 start-0 p-3">
-                            <span class="badge-category" style="background-color: #2a9d8f;">Música</span>
-                        </div>
-                        <div class="position-absolute bottom-0 end-0 p-3">
-                            <span class="badge-price">3.50 €</span>
-                        </div>
-                    </div>
-                    <div class="p-3 d-flex flex-column flex-grow-1">
-                        <h3 class="h5 fw-bold mb-2">Noche de Música Acústica Emergente</h3>
-                        <p class="text-muted fs-sm mb-3 flex-grow-1">Concierto íntimo con tres cantautores y bandas locales en formato desenchufado.</p>
-                        <div class="fs-xs text-secondary mb-3 d-flex flex-column gap-1">
-                            <span>📅 <strong>22 de Noviembre 2026</strong> — 20:00h</span>
-                            <span>📍 Espacio Joven "La Nave"</span>
-                            <span>👥 <strong>85 plazas disponibles</strong> (de 100)</span>
-                        </div>
-                        <a href="evento.php?id=3" class="btn btn-flock-accent w-100 text-center">Detalles e Inscripción</a>
-                    </div>
-                </article>
-            </div>
+                    </article>
+                </div>
+            <?php endforeach; ?>
         </div>
     </section>
 </div>

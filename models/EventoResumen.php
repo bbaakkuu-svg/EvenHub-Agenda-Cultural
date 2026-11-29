@@ -17,15 +17,23 @@ final class EventoResumen
      */
     public static function proximos(int $limite = 5): array
     {
-        $sql = "SELECT e.id, e.titulo, e.fecha, e.hora, e.aforo_total, e.precio, e.estado,
-                       c.nombre AS categoria_nombre, c.color_badge,
-                       esp.nombre AS espacio_nombre,
-                       COALESCE(SUM(i.plazas_reservadas), 0) AS plazas_ocupadas
+        $sql = "SELECT e.id, e.titulo, e.fecha, e.hora, e.aforo_total, e.precio,
+                       e.estado, e.imagen_url,
+                       c.nombre AS categoria_nombre, c.slug AS categoria_slug,
+                       c.color_badge, esp.nombre AS espacio_nombre,
+                       COALESCE(SUM(
+                           CASE WHEN i.estado = 'confirmada'
+                                THEN i.plazas_reservadas
+                                ELSE 0
+                           END
+                       ), 0) AS plazas_ocupadas
                 FROM eventos e
-                JOIN categorias c ON e.categoria_id = c.id
-                JOIN espacios_municipales esp ON e.espacio_id = esp.id
-                LEFT JOIN inscripciones i ON e.id = i.evento_id AND i.estado = 'confirmada'
-                GROUP BY e.id
+                INNER JOIN categorias c ON e.categoria_id = c.id
+                INNER JOIN espacios_municipales esp ON e.espacio_id = esp.id
+                LEFT JOIN inscripciones i ON e.id = i.evento_id
+                WHERE e.estado = 'activo'
+                  AND TIMESTAMP(e.fecha, e.hora) > NOW()
+                GROUP BY e.id, c.id, esp.id
                 ORDER BY e.fecha ASC, e.hora ASC
                 LIMIT :limite";
 
