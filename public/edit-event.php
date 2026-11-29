@@ -90,7 +90,9 @@ if ($id === "") {
             }
 
             // COMPROBAMOS QUE EL TÍTULO NO SUPERE LOS 150 CARACTERES
-            if (strlen($titulo) > 150) {
+            $longitudTitulo = function_exists('mb_strlen') ? mb_strlen($titulo) : strlen($titulo);
+
+            if ($longitudTitulo > 150) {
                 throw new Exception("El título no puede superar los 150 caracteres.");
             }
 
@@ -208,6 +210,8 @@ if ($id === "") {
                         imagen_url = ?
                     WHERE id = ?";
 
+            $pdo->beginTransaction();
+
             $stmt = $pdo->prepare($sql);
 
             $stmt->execute([
@@ -223,13 +227,19 @@ if ($id === "") {
                 $id
             ]);
 
+            $pdo->commit();
+
             // GUARDAMOS EL MENSAJE DE ÉXITO Y REDIRIGIMOS
             $_SESSION["flash"] = "¡El evento se ha actualizado correctamente!";
 
             header("Location: edit-event.php?id=" . $id);
             exit;
 
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
+
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
 
             $error = $e->getMessage();
         }
@@ -369,7 +379,7 @@ require_once __DIR__ . '/../views/layout/header.php';
 
             <input type="text" name="titulo" id="titulo"
                    value="<?= htmlspecialchars($_POST['titulo'] ?? $evento['titulo']) ?>"
-                   required>
+                   maxlength="150" required>
 
             <br><br>
 

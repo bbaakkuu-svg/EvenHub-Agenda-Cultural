@@ -1,5 +1,6 @@
 
 <?php
+session_start();
 
 require_once __DIR__ . '/../config/config.php';
 
@@ -51,6 +52,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if (empty($valor)) {
                 throw new Exception("El campo $nombre es obligatorio.");
             }
+        }
+
+        $longitudTitulo = function_exists('mb_strlen') ? mb_strlen($titulo) : strlen($titulo);
+
+        if ($longitudTitulo > 150) {
+            throw new Exception("El título no puede superar los 150 caracteres.");
+        }
+
+        if (!filter_var($categoria, FILTER_VALIDATE_INT) || $categoria <= 0) {
+            throw new Exception("La categoría seleccionada no es válida.");
+        }
+
+        if (!filter_var($espacioMunicipal, FILTER_VALIDATE_INT) || $espacioMunicipal <= 0) {
+            throw new Exception("El espacio municipal seleccionado no es válido.");
+        }
+
+        if (!filter_var($aforo, FILTER_VALIDATE_INT) || $aforo <= 0) {
+            throw new Exception("El aforo debe ser un número entero mayor que cero.");
         }
 
         // COMPROBAMOS QUE EL PRECIO SEA VÁLIDO
@@ -105,11 +124,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $imagen = $imagenesCategorias[$slugCategoria];
 
-        // COMPROBAMOS QUE EL AFORO SEA POSITIVO
-        if (!filter_var($aforo, FILTER_VALIDATE_INT) || $aforo <= 0) {
-            throw new Exception("El aforo debe ser un número entero mayor que cero.");
-        }
-
         // COMPROBAMOS QUE EL AFORO INTRODUCIDO NO EXCEDA DEL AFORO DEL ESPACIO SELECCIONADO
         $sql = "SELECT aforo_maximo FROM espacios_municipales WHERE id = ?";
         $stmt = $pdo->prepare($sql);
@@ -148,12 +162,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $imagen
         ]);
 
-        $mensaje = "¡El evento se ha creado correctamente!";
+        $_SESSION["flash"] = "¡El evento se ha creado correctamente!";
+        header("Location: create-event.php");
+        exit;
 
-    } catch (Exception $e) {
+    } catch (Throwable $e) {
 
         $error = $e->getMessage();
     }
+}
+
+if ($mensaje === "") {
+    $mensaje = $_SESSION["flash"] ?? "";
+    unset($_SESSION["flash"]);
 }
 
 require_once __DIR__ . '/../views/layout/header.php';
@@ -212,7 +233,7 @@ require_once __DIR__ . '/../views/layout/header.php';
 
         <label for="titulo">Nombre del evento:</label>
         <input type="text" name="titulo" id="titulo"
-               value="<?= htmlspecialchars($titulo ?? '') ?>" required>
+               value="<?= htmlspecialchars($titulo ?? '') ?>" maxlength="150" required>
 
         <br><br>
 
