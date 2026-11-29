@@ -70,9 +70,15 @@ sequenceDiagram
 - **Renderizado:** el navegador interpreta HTML y CSS y construye el DOM.
 - **Interactividad:** JavaScript gestiona eventos y modifica el documento mediante `document` y `window`. `[VERIFICAR funcionalidades concretas]`
 - **Validación:** el formulario se valida con JavaScript (expresiones regulares y control del evento `submit`) para dar respuesta inmediata.
-- **Preferencia del usuario:** se guarda en una **cookie** no sensible (por ejemplo, el tema alternativo). `[VERIFICAR]`
+- **Preferencia del usuario:** la vista de cuadrícula/lista del catálogo se guarda en una cookie no sensible llamada `catalogView`; si falta o tiene otro valor, se usa la cuadrícula.
 
 **Regla de diseño:** el cliente mejora la experiencia, pero **nunca es de fiar**. Cualquier validación del navegador se repite en el servidor porque puede saltarse.
+
+### Flujo de inscripción y control de aforo
+
+`public/inscribirse.php` muestra el formulario y procesa el envío POST. El servidor valida nombre, correo, teléfono, observaciones y plazas antes de delegar el registro. `InscripcionRegistrar` ejecuta la reserva dentro de una transacción InnoDB: bloquea la fila del evento, vuelve a comprobar que siga activo y futuro, impide una segunda inscripción confirmada para el mismo evento y correo normalizado, y verifica de nuevo el aforo antes del `INSERT`. Así las reservas concurrentes no pueden superar la capacidad.
+
+Tras confirmar la transacción, el controlador responde con una redirección HTTP 303 a `public/confirmacion-inscripcion.php` (Post/Redirect/Get). La confirmación recupera el registro mediante un localizador aleatorio no secuencial de 64 bits; la URL no contiene los datos personales del asistente. Los formularios usan token CSRF de sesión y la salida se escapa con `e()`. La validación HTML mejora la experiencia, pero todas las reglas de negocio se aplican de nuevo en el servidor.
 
 ## 4. Tecnologías y su integración con HTML
 
@@ -82,12 +88,21 @@ PHP se mezcla con el marcado dentro de los ficheros `.php`: Apache ejecuta los b
 
 Apache y PHP se integran mediante `mod_php` o PHP-FPM (según la configuración de XAMPP `[VERIFICAR]`). No se usa servidor de aplicaciones: el proyecto no lo necesita.
 
+Los modelos mantienen sus interfaces públicas y delegan responsabilidades específicas: `Evento` separa consultas de catálogo, resúmenes y persistencia; `Inscripcion` delega las lecturas en `InscripcionConsulta` y el registro en `InscripcionRegistrar`, que delega las comprobaciones de disponibilidad en `InscripcionDisponibilidad`. `Database` se limita a crear la conexión y la pantalla de error se mantiene en `views/errors/database-unavailable.php`.
+
 ### JavaScript en el navegador
 
 - Se enlaza con `<script src="js/app.js" defer></script>`, de modo que no bloquea la carga del HTML. `[VERIFICAR ruta]`
 - Opera sobre el DOM que PHP ya ha generado y sin JavaScript la aplicación sigue funcionando con enlaces y formularios; con él gana validación y comodidad.
-- El código se organiza en funciones reutilizables y al menos un objeto propio con propiedades y métodos. `[VERIFICAR nombre y patrón aplicado]`
+- El código se organiza en funciones reutilizables y clases pequeñas con responsabilidades diferenciadas. `public/js/EventAgendaManager.js` conecta los controles del catálogo con `EventAgendaFilter`, que filtra las tarjetas cargadas.
 - Particularidades de los scripts: se interpretan en el navegador, tipado dinámico, ejecución dirigida por eventos y acceso limitado por la seguridad del navegador.
+- `public/js/cookies.js` expone `setCookie`, `getCookie` y `deleteCookie`. La preferencia `catalogView` acepta `grid` o `list`, expira en 180 días y usa `path=/` y `SameSite=Lax`. Se lee al cargar el DOM y solo contiene una opción visual, nunca credenciales ni datos personales.
+
+#### Gestión del catálogo con `EventAgendaManager`
+
+`EventAgendaManager` se inicializa únicamente en páginas que contienen el catálogo de eventos; conecta la entrada y el botón de reinicio con el DOM. `EventAgendaFilter` guarda las tarjetas cargadas, normaliza el texto y aplica el filtro, devolviendo las estadísticas para actualizar el contador. La búsqueda ignora diferencias entre mayúsculas y minúsculas y acentos.
+
+El filtrado en vivo solo actúa sobre las tarjetas que PHP ya ha renderizado. El formulario GET y su botón Buscar siguen enviando la consulta al servidor; no se modifican las consultas ni se sustituyen los filtros de backend. Sin JavaScript, el formulario GET mantiene la búsqueda disponible.
 
 ### HTML y CSS
 

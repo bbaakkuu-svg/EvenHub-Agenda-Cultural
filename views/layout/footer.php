@@ -21,5 +21,7 @@
 <!-- Scripts Propios de Interactividad (DWC) -->
 <script src="<?= $basePath ?? '' ?>js/cookies.js"></script>
 <script src="<?= $basePath ?? '' ?>js/validator.js"></script>
+<script src="<?= $basePath ?? '' ?>js/dom-interactions.js"></script>
+<script src="<?= $basePath ?? '' ?>js/EventAgendaManager.js"></script>
 </body>
 </html>

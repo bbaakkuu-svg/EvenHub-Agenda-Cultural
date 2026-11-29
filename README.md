@@ -21,14 +21,14 @@ Aplicación web tradicional de gestión y publicación de actividades culturales
 - `#10` (`open`, Sprint 1) — `feat(backend): event deletion with safety confirmation and referential integrity`
 
 ### 3. Attendee Registration & Seat Reservation
-- `#11` (`open`, Sprint 1) — `feat(backend): attendee registration and seat reservation system`
+- `#11` (`closed`, Sprint 1) — `feat(backend): attendee registration and seat reservation system`
 
 ### 4. Security & Access Control
 - `#12` (`closed`, Sprint 1) — `security: session management and admin portal access control`
 - `#21` (`open`, Sprint 2) — `security: comprehensive security audit: XSS, SQLi and error handling`
 
 ### 5. Client-Side Interactivity (Frontend DWC / JavaScript)
-- `#13` (`open`, Sprint 2) — `feat(frontend): client-side dynamic form validation with JavaScript and regex`
+- `#13` (`closed`, Sprint 2) — `feat(frontend): client-side dynamic form validation with JavaScript and regex`
 - `#14` (`open`, Sprint 2) — `feat(frontend): DOM manipulation and user interactivity using native objects`
 - `#15` (`open`, Sprint 2) — `feat(frontend): user preference persistence via browser cookies`
 - `#16` (`open`, Sprint 2) — `feat(frontend): custom management object and JavaScript modular design pattern`

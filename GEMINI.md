@@ -35,3 +35,13 @@
 - Branch name **must** include `#<issue-number>` for every issue it covers
 - PR body must include `Closes #<number>` for each issue being closed
 - Example body footer: `Closes #13\nCloses #14\nCloses #15\nCloses #16`
+
+## Class design
+
+- Keep behavior-bearing classes small and cohesive. Prefer multiple short, single-responsibility classes over one or a few lengthy classes.
+- Split a class when it accumulates unrelated responsibilities or becomes difficult to understand, test, or maintain. Avoid arbitrary line-count limits and artificial classes created only to make code shorter.
+
+## Repository privacy and excluded content
+
+- `WorkFlow/` is intentionally excluded from GitHub. Keep its tools and any evidence of using that folder local; do not remove or weaken its ignore rule, copy its contents into tracked files, or publish them through commits, issues, or pull requests.
+- Do not add or publish evidence of AI use in the GitHub repository, including prompts, conversation transcripts, AI-use notes, or related generated artifacts and metadata. Keep such material outside tracked files and GitHub commits, issues, and pull requests.
