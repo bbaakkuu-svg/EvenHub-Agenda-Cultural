@@ -90,6 +90,8 @@ Apache y PHP se integran mediante `mod_php` o PHP-FPM (según la configuración 
 
 Los modelos mantienen sus interfaces públicas y delegan responsabilidades específicas: `Evento` separa consultas de catálogo, resúmenes y persistencia; `Inscripcion` delega las lecturas en `InscripcionConsulta` y el registro en `InscripcionRegistrar`, que delega las comprobaciones de disponibilidad en `InscripcionDisponibilidad`. `Database` se limita a crear la conexión y la pantalla de error se mantiene en `views/errors/database-unavailable.php`.
 
+Las imágenes de respaldo del catálogo se guardan en `assets/img/` y se sirven localmente mediante `obtenerImagenEvento()`. Proceden de Unsplash y se distribuyen bajo su [licencia estándar](https://unsplash.com/license), que permite su uso gratuito sin atribución obligatoria.
+
 ### JavaScript en el navegador
 
 - Se enlaza con `<script src="js/app.js" defer></script>`, de modo que no bloquea la carga del HTML. `[VERIFICAR ruta]`
