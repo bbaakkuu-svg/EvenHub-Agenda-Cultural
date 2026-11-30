@@ -33,6 +33,11 @@ $usuarioActual = estaAutenticado() ? usuarioAutenticado() : null;
                     <li class="nav-item">
                         <a class="nav-link <?= (isset($activeNav) && $activeNav === 'espacios') ? 'active' : '' ?>" href="<?= $basePath ?>index.php#espacios">Espacios</a>
                     </li>
+                    <li class="nav-item ms-lg-2">
+                        <button id="btn-theme-toggle" class="btn btn-outline-light btn-sm px-2" title="Cambiar tema">
+                            🌙
+                        </button>
+                    </li>
 
                     <?php if ($usuarioActual !== null): ?>
                         <li class="nav-item ms-lg-2 dropdown">
