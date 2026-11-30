@@ -44,6 +44,7 @@ repositorio, preparar la base de datos y configurar XAMPP. La URL local es:
 
 - [Recursos y estado multimedia](docs/multimedia.md)
 - [Plan y registro de pruebas](docs/pruebas.md)
+- [Auditoría previa a la entrega](docs/auditoria.md)
 - [Guion de defensa](docs/defensa.md)
 - [Scrum Sprint Backlog](docs/scrum_sprint_backlog.md)
 - [Tablero de proyecto en GitHub](https://github.com/users/bbaakkuu-svg/projects/12)
@@ -67,7 +68,8 @@ Estados consultados en GitHub el 30 de noviembre de 2026:
 
 ### 2. Catálogo, detalle y gestión de eventos
 - Cerradas: #7, #8
-- Abiertas: #9, #10
+- Cerrada: #10
+- Abierta: #9
 
 ### 3. Inscripciones y reservas
 - Cerrada: #11
@@ -77,12 +79,11 @@ Estados consultados en GitHub el 30 de noviembre de 2026:
 - Abierta: #21
 
 ### 5. Interactividad cliente
-- Cerrada: #13
-- Abiertas: #14, #15, #16
+- Cerradas: #13, #14, #15, #16
 
 ### 6. Diseño UI/UX y multimedia
-- Cerradas: #3, #17
-- Abiertas: #18, #19, #20
+- Cerradas: #3, #17, #18
+- Abiertas: #19, #20
 
 ### 7. Documentación, QA, DevOps y entrega
 - Cerradas: #1, #5

@@ -7,20 +7,24 @@ una descripción completa de la autoría.
 
 ## Guion de demostración
 
-1. **Presentación:** explicar que EvenHub publica la agenda cultural municipal
-   y permite consultar eventos y reservar plazas.
-2. **Recorrido de visitante:** navegar por el catálogo, filtrar actividades,
-   abrir el detalle de un evento y mostrar la disponibilidad.
-3. **Reserva:** completar una inscripción con datos ficticios y explicar el
-   localizador de confirmación y el control de aforo.
-4. **Gestión:** iniciar sesión, revisar las métricas y próximos eventos, crear
-   un evento de prueba y mostrar su edición. Usar una base de datos desechable
-   si se demuestra la eliminación, porque también elimina sus inscripciones.
-5. **Arquitectura:** describir el recorrido navegador → PHP → PDO → MariaDB/
-   MySQL y los módulos principales.
-6. **Cierre:** indicar con claridad las funciones pendientes; la consulta
-   administrativa de inscripciones y la integración de reproductores
+1. **Presentación (1 min):** explicar que EvenHub publica la agenda cultural
+   municipal y permite consultar eventos y reservar plazas.
+2. **Recorrido de visitante (2 min):** navegar por el catálogo, filtrar
+   actividades, abrir el detalle de un evento y mostrar la disponibilidad.
+3. **Reserva (1 min):** completar una inscripción con datos ficticios y
+   explicar el localizador de confirmación y el control de aforo.
+4. **Gestión (2 min):** iniciar sesión, revisar las métricas y próximos
+   eventos, crear un evento de prueba y mostrar su edición. Usar una base de
+   datos desechable si se demuestra la eliminación, porque también elimina
+   sus inscripciones.
+5. **Arquitectura y seguridad (1 min):** describir el recorrido navegador →
+   PHP → PDO → MariaDB/MySQL y las protecciones principales.
+6. **Cierre (1 min):** indicar con claridad las funciones pendientes; la
+   consulta administrativa de inscripciones y la integración de reproductores
    multimedia aún no están disponibles.
+
+La secuencia dura aproximadamente ocho minutos; reservar tiempo para preguntas
+si el formato de la defensa lo permite.
 
 ## Justificaciones técnicas
 
