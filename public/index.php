@@ -166,7 +166,7 @@ require_once __DIR__ . '/../views/layout/header.php';
             </div>
             
             <!-- Barra de Filtros Tradicionales (GET) -->
-            <form action="index.php" method="GET" class="d-flex flex-wrap gap-2">
+            <form action="eventos.php" method="GET" class="d-flex flex-wrap gap-2">
                 <select name="categoria" class="form-select form-select-sm" style="width: auto;">
                     <option value="">Todas las Categorías</option>
                     <option value="festivales">Festivales y Encuentros</option>
