@@ -1,8 +1,8 @@
 /* =============================================================================
-   FLOCK — Agenda Cultural Municipal
-   Hoja de Estilos Propia (styles.css)
+   FLOCK — Agenda Cultural
    ============================================================================= */
 
+/* Variables con los colores y valores reutilizables en toda la web */
 :root {
     --color-primary: #1d3557;
     --color-secondary: #457b9d;
@@ -13,13 +13,18 @@
     --color-text-main: #212529;
     --color-text-muted: #6c757d;
     --color-border: #e2e8f0;
-    
+
     --font-main: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    /* Tipografía principal */
     --border-radius: 12px;
+    /* Esquinas redondeadas */
     --box-shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    /* Sombra suave */
     --transition-smooth: all 0.25s ease;
+    /* Animación suave al pasar el ratón */
 }
 
+/* Configuración básica de toda la página */
 body {
     font-family: var(--font-main);
     color: var(--color-text-main);
@@ -27,17 +32,30 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    /* Para que el pie de página quede siempre abajo */
 }
 
+/* Fondo azul oscuro para cabeceras y menús */
 .bg-flock-primary {
-    background-color: var(--color-primary) !important;
+    background-color: var(--color-primary);
 }
 
-/* Tipografías y tamaños auxiliares */
-.fs-xs { font-size: 0.75rem; }
-.fs-sm { font-size: 0.875rem; }
+/* Tipografías con tamaños pequeños para datos secundarios */
+.fs-xs {
+    font-size: 0.75rem;
+    /* Letra muy pequeña */
+}
 
-/* Tarjetas de eventos */
+.fs-sm {
+    font-size: 0.875rem;
+    /* Letra pequeña */
+}
+
+/* =============================================================================
+   TARJETAS DE EVENTOS
+   ============================================================================= */
+
+/* Caja de cada evento en el catálogo */
 .event-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -48,31 +66,39 @@ body {
     display: flex;
     flex-direction: column;
     height: 100%;
+    /* Para que todas las tarjetas de una fila midan lo mismo */
 }
 
+/* Al pasar el ratón por la tarjeta, sube un poco */
 .event-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
 }
 
+/* Contenedor de la foto: mantiene la proporción 16:9 para que no se deforme */
 .event-card-img-wrapper {
     position: relative;
     aspect-ratio: 16 / 9;
+    /* 16 de ancho por 9 de alto */
     background-color: #cbd5e1;
     overflow: hidden;
 }
 
+/* La imagen dentro de la tarjeta */
 .event-card-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    /* Llena el espacio sin deformarse */
     transition: transform 0.4s ease;
 }
 
+/* Al pasar el ratón por la tarjeta, la foto hace un pequeño zoom */
 .event-card:hover .event-card-img {
     transform: scale(1.03);
 }
 
+/* Etiqueta redondeada para mostrar la categoría del evento */
 .badge-category {
     font-size: 0.75rem;
     font-weight: 600;
@@ -83,6 +109,7 @@ body {
     letter-spacing: 0.5px;
 }
 
+/* Etiqueta para mostrar el precio */
 .badge-price {
     background: rgba(0, 0, 0, 0.75);
     color: #ffffff;
@@ -92,7 +119,11 @@ body {
     border-radius: 6px;
 }
 
-/* Botones con estilo propio */
+/* =============================================================================
+   BOTONES
+   ============================================================================= */
+
+/* Botón principal rojo */
 .btn-flock-accent {
     background-color: var(--color-accent);
     color: #ffffff;
@@ -103,12 +134,17 @@ body {
     transition: var(--transition-smooth);
 }
 
+/* Al pasar el ratón por el botón rojo, se oscurece un poco */
 .btn-flock-accent:hover {
     background-color: var(--color-accent-hover);
     color: #ffffff;
 }
 
-/* Calendario Híbrido */
+/* =============================================================================
+   CALENDARIO
+   ============================================================================= */
+
+/* Caja blanca que contiene el calendario */
 .calendar-container {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -117,6 +153,7 @@ body {
     padding: 1.5rem;
 }
 
+/* Cabecera del calendario con el mes y los botones de anterior/siguiente */
 .calendar-header {
     display: flex;
     justify-content: space-between;
@@ -124,6 +161,7 @@ body {
     margin-bottom: 1rem;
 }
 
+/* Cuadrícula de 7 columnas (una para cada día de la semana) */
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -131,6 +169,7 @@ body {
     text-align: center;
 }
 
+/* Nombre de los días en la parte superior */
 .calendar-day-header {
     font-weight: 600;
     font-size: 0.85rem;
@@ -138,6 +177,7 @@ body {
     padding: 0.5rem 0;
 }
 
+/* Cada una de las casillas de los días del mes */
 .calendar-day-cell {
     background-color: #f8fafc;
     border: 1px solid #f1f5f9;
@@ -154,6 +194,7 @@ body {
     transition: var(--transition-smooth);
 }
 
+/* Casilla de un día que tiene eventos programados */
 .calendar-day-cell.has-events {
     background-color: #eff6ff;
     border-color: #bfdbfe;
@@ -162,15 +203,146 @@ body {
     color: var(--color-primary);
 }
 
+/* Al pasar el ratón por un día con eventos, se agranda un poco */
 .calendar-day-cell.has-events:hover {
     background-color: #dbeafe;
     transform: scale(1.05);
 }
 
+/* Pequeño punto rojo debajo del número del día para avisar de que hay un evento */
 .event-dot {
     width: 6px;
     height: 6px;
     background-color: var(--color-accent);
     border-radius: 50%;
+    /* Lo hace redondo */
     margin-top: 4px;
+}
+
+/* =============================================================================
+   RESPONSIVE
+   ============================================================================= */
+
+/* 1. MÓVIL (Pantallas pequeñas menores de 576px) */
+@media (max-width: 575.98px) {
+
+    /* Títulos más pequeños */
+    h1,
+    .h1,
+    .display-5 {
+        font-size: 1.65rem;
+        line-height: 1.25;
+    }
+
+    h2,
+    .h2 {
+        font-size: 1.35rem;
+    }
+
+    /* Proporción de la foto */
+    .event-card-img-wrapper {
+        aspect-ratio: 16 / 10;
+    }
+
+    /* Etiquetas de categoría y precio más pequeñas */
+    .badge-category {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.5rem;
+    }
+
+    .badge-price {
+        font-size: 0.75rem;
+    }
+
+    .btn-flock-accent {
+        width: 100%;
+        padding: 0.65rem 1rem;
+        font-size: 0.95rem;
+    }
+
+    /* Calendario más apretado */
+    .calendar-container {
+        padding: 0.75rem;
+    }
+
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    .calendar-day-header {
+        font-size: 0.75rem;
+        padding: 0.25rem 0;
+    }
+
+    .calendar-day-cell {
+        min-height: 38px;
+        font-size: 0.8rem;
+        padding: 0.35rem 0.15rem;
+    }
+
+    .event-dot {
+        width: 5px;
+        height: 5px;
+        margin-top: 2px;
+    }
+}
+
+/* 2. TABLET (Pantallas medianas entre 768px y 991px) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+
+    /* Títulos */
+    h1,
+    .h1 {
+        font-size: 2rem;
+    }
+
+    /* Proporción 16:9 para las fotos */
+    .event-card-img-wrapper {
+        aspect-ratio: 16 / 9;
+    }
+
+    /* Espaciado del calendario */
+    .calendar-container {
+        padding: 1.25rem;
+    }
+
+    .calendar-day-cell {
+        min-height: 48px;
+        font-size: 0.9rem;
+    }
+}
+
+/* 3. ESCRITORIO (Pantallas grandes de ordenador de 1200px o más) */
+@media (min-width: 1200px) {
+
+    /* Títulos grandes y llamativos */
+    h1,
+    .h1 {
+        font-size: 2.35rem;
+    }
+
+    /* Esquinas un poco más redondeadas */
+    .event-card {
+        border-radius: 14px;
+    }
+
+    /* Al pasar el ratón por la tarjeta, sube un poco más y tiene más sombra */
+    .event-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 20px -4px rgba(0, 0, 0, 0.1), 0 6px 8px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Calendario amplio */
+    .calendar-container {
+        padding: 2rem;
+    }
+
+    .calendar-day-cell {
+        min-height: 56px;
+        font-size: 0.95rem;
+    }
+
+    .calendar-grid {
+        gap: 8px;
+    }
 }
