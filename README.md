@@ -1,51 +1,63 @@
 # EvenHub — Agenda Cultural
 
-Aplicación web tradicional de gestión y publicación de actividades culturales, consulta e inscripciones (**DWC**, **DWS**, **DIW**).
+Aplicación web municipal para publicar actividades culturales, gestionar eventos y reservar plazas. Desarrollada con PHP, MariaDB/MySQL, HTML, CSS, JavaScript y Bootstrap.
 
-> **Tablero de Proyecto:** [GitHub Projects — Flock (#12)](https://github.com/users/bbaakkuu-svg/projects/12)  
-> **Planificación:** [Scrum Sprint Backlog](docs/scrum_sprint_backlog.md)
+## Requisitos
 
----
+- PHP 8.1 o superior, con las extensiones `pdo_mysql` y `mbstring`.
+- MariaDB 10.4 o superior, o MySQL compatible.
+- Apache 2.4 o superior.
+- Conexión a Internet para cargar Bootstrap y Bootstrap Icons desde CDN.
 
-## Issues agrupadas por Features
+## Acceso local
 
-### 1. Core, Arquitectura y Base de Datos
-- `#2` (`closed`, Sprint 1) — `database: relational data model design and SQL schema script`
-- `#4` (`closed`, Sprint 1) — `feat(core): project base structure, master layouts and environment configuration`
-- `#6` (`closed`, Sprint 1) — `feat(backend): PDO database connection module and exception handling`
+Al clonar el repositorio dentro de `htdocs/` y configurar el servidor local:
 
-### 2. Catálogo, Detalle y Gestión de Eventos (CRUD Backend)
-- `#7` (`closed`, Sprint 1) — `feat(backend): event catalog and listing with traditional GET filtering`
-- `#8` (`closed`, Sprint 1) — `feat(backend): event detail view and real-time venue capacity availability`
-- `#9` (`open`, Sprint 1) — `feat(backend): event creation and edition forms with complete CRUD`
-- `#10` (`open`, Sprint 1) — `feat(backend): event deletion with safety confirmation and referential integrity`
+`http://localhost/EvenHub-Agenda-Cultural/public/`
 
-### 3. Inscripciones y Reserva de Plazas
-- `#11` (`closed`, Sprint 1) — `feat(backend): attendee registration and seat reservation system`
+También se puede configurar un virtual host de Apache que apunte a `public/`.
 
-### 4. Seguridad y Control de Acceso
-- `#12` (`closed`, Sprint 1) — `security: session management and admin portal access control`
-- `#21` (`open`, Sprint 2) — `security: comprehensive security audit: XSS, SQLi and error handling`
+## Documentación disponible
 
-### 5. Interactividad Cliente (Frontend DWC / JavaScript)
-- `#13` (`closed`, Sprint 2) — `feat(frontend): client-side dynamic form validation with JavaScript and regex`
-- `#14` (`open`, Sprint 2) — `feat(frontend): DOM manipulation and user interactivity using native objects`
-- `#15` (`open`, Sprint 2) — `feat(frontend): user preference persistence via browser cookies`
-- `#16` (`open`, Sprint 2) — `feat(frontend): custom management object and JavaScript modular design pattern`
+- [Propuesta inicial y alcance](docs/propuesta_inicial.md)
+- [Diseño y wireframes](docs/diseno.md)
+- [Arquitectura técnica](docs/tecnica.md)
+- [Scrum Sprint Backlog](docs/scrum_sprint_backlog.md)
+- [Esquema de base de datos](docs/sql/schema.sql)
 
-### 6. Diseño UI/UX y Multimedia (DIW)
-- `#3` (`closed`, Sprint 1) — `ui/ux: design system specification, wireframes and visual style guide`
-- `#17` (`closed`, Sprint 1) — `ui/ux: responsive layout using Bootstrap and custom CSS stylesheets`
-- `#18` (`open`, Sprint 2) — `ui/ux: alternative accessible theme (dark mode / high contrast)`
-- `#19` (`open`, Sprint 2) — `multimedia: web multimedia assets preparation, editing and optimization`
-- `#20` (`open`, Sprint 2) — `multimedia: accessible media players integration and visual state transitions`
+El esquema SQL contiene instrucciones destructivas (`DROP TABLE`). Importarlo únicamente en una base de datos nueva o de pruebas, nunca sobre una base de datos con información que se quiera conservar.
 
-### 7. Documentación, QA, DevOps y Entrega (Transversal)
-- `#1` (`closed`, Sprint 1) — `docs: initial project proposal and scope specification`
-- `#5` (`closed`, Sprint 1) — `docs: technical architecture report: client-server model`
-- `#22` (`open`, Sprint 2) — `test: functional, responsive and cross-browser test plan and test log`
-- `#23` (`open`, Sprint 2) — `docs: Apache and XAMPP local installation and deployment manual`
-- `#24` (`open`, Sprint 2) — `docs: user guide and entity-relationship database diagram`
-- `#25` (`open`, Sprint 2) — `docs: main README update and comprehensive documentation index`
-- `#26` (`open`, Sprint 2) — `transversal: clean repository audit, Git Flow compliance and rubric check`
-- `#27` (`open`, Sprint 2) — `transversal: oral defense script and individual interview preparation`
+## Documentación pendiente
+
+La guía de instalación, la guía de uso, el diagrama entidad-relación y el plan y registro de pruebas están pendientes de completar en las issues #22–#24. El trabajo de recursos multimedia sigue pendiente en #19–#20. Este README no enlaza ni publica archivos de configuración locales.
+
+## Estado de las issues por feature
+
+Los estados siguientes reflejan GitHub al actualizar este índice. Algunas issues siguen abiertas aunque su implementación ya esté integrada en `develop`; en esos casos se indica explícitamente para separar el estado del código del estado del tracker.
+
+### 1. Core, arquitectura y base de datos
+- Cerradas: #2, #4, #6
+
+### 2. Catálogo, detalle y gestión de eventos
+- Cerradas: #7, #8
+- Implementadas en `develop`, issue todavía abierta: #9, #10
+
+### 3. Inscripciones y reservas
+- Cerrada: #11
+
+### 4. Seguridad y control de acceso
+- Cerrada: #12
+- Pendiente: #21
+
+### 5. Interactividad cliente
+- Cerrada: #13
+- Implementadas en `develop`, issues todavía abiertas: #14, #15, #16
+
+### 6. Diseño UI/UX y multimedia
+- Cerradas: #3, #17, #18
+- Pendientes: #19, #20
+
+### 7. Documentación, QA, DevOps y entrega
+- Cerradas: #1, #5
+- Pendientes: #22, #23, #24, #26, #27
+- #25: índice actualizado en esta rama; falta cerrar la issue tras incorporar los documentos pendientes.

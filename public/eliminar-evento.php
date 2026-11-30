@@ -1,14 +1,18 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
 requerirAutenticacion();
-require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../includes/conexion.php';
+require_once __DIR__ . '/../includes/helpers.php';
+
+$pdo = obtenerConexion();
 
 // RECOGEMOS EL ID DEL EVENTO
 $id = $_GET["id"] ?? "";
 
 // COMPROBAMOS QUE EL ID SEA VÁLIDO
-if (!filter_var($id, FILTER_VALIDATE_INT) || $id <= 0) {
-    die("El identificador del evento no es válido.");
+if (!is_string($id) || !filter_var($id, FILTER_VALIDATE_INT) || $id <= 0) {
+    http_response_code(400);
+    exit('El identificador del evento no es válido.');
 }
 
 // CONSULTAMOS LOS DATOS DEL EVENTO
@@ -33,24 +37,20 @@ $evento = $stmt->fetch();
 
 // COMPROBAMOS QUE EL EVENTO EXISTA
 if (!$evento) {
-    die("El evento seleccionado no existe.");
+    http_response_code(404);
+    exit('El evento seleccionado no existe.');
 }
 // RECOGEMOS LOS POSIBLES ERRORES
 $error = "";
+$csrfToken = generarTokenCsrf();
 
 // COMPROBAMOS SI SE HA ENVIADO EL FORMULARIO
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
-    try {
-
-        // COMPROBAMOS QUE EL TOKEN RECIBIDO SEA CORRECTO
-        if (
-            !isset($_POST["token"]) ||
-            !isset($_SESSION["token"]) ||
-            !hash_equals($_SESSION["token"], $_POST["token"])
-        ) {
-            throw new Exception("La solicitud no es válida. Inténtalo de nuevo.");
-        }
+    if (!validarTokenCsrf($_POST['csrf_token'] ?? null)) {
+        http_response_code(403);
+        $error = 'La sesión del formulario ha caducado. Recarga la página e inténtalo de nuevo.';
+    } else {
+        try {
 
         // ELIMINAMOS EL EVENTO DE LA BASE DE DATOS
         $sql = "DELETE FROM eventos WHERE id = ?";
@@ -62,13 +62,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         // COMPROBAMOS QUE SE HAYA ELIMINADO EL EVENTO
         if ($stmt->rowCount() != 1) {
-            throw new Exception("No se ha podido eliminar el evento.");
+            throw new DomainException("No se ha podido eliminar el evento.");
         }
 
         $pdo->commit();
-
-        // ELIMINAMOS EL TOKEN UTILIZADO
-        unset($_SESSION["token"]);
 
         // GUARDAMOS EL MENSAJE DE CONFIRMACIÓN
         $_SESSION["flash"] = "¡El evento y sus inscripciones se han eliminado correctamente!";
@@ -76,26 +73,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // VOLVEMOS AL LISTADO DE EVENTOS
         header("Location: edit-event.php");
         exit;
-    } catch (Throwable $e) {
+        } catch (DomainException $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
 
-        // SI HAY ALGÚN ERROR, DESHACEMOS LA TRANSACCIÓN
-        if ($pdo->inTransaction()) {
-            $pdo->rollBack();
+            $error = $e->getMessage();
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+
+            error_log('[FLOCK Eliminar Evento] ' . $e->getMessage());
+            $error = 'No se pudo eliminar el evento. Inténtalo de nuevo más tarde.';
         }
-
-        $error = $e->getMessage();
     }
 }
 
-// GENERAMOS EL TOKEN CSRF SI TODAVÍA NO EXISTE
-if (empty($_SESSION["token"])) {
-    $_SESSION["token"] = bin2hex(random_bytes(32));
-}
-
+$pageTitle = 'Eliminar evento';
+$activeNav = 'admin';
 require_once __DIR__ . '/../views/layout/header.php';
 ?>
-
-<body>
 
     <h1>Eliminar evento</h1>
 
@@ -136,9 +134,9 @@ require_once __DIR__ . '/../views/layout/header.php';
     </p>
 
     <!-- FORMULARIO PARA CONFIRMAR LA ELIMINACIÓN -->
-    <form method="POST" action="eliminar-evento.php?id=<?= $evento['id'] ?>">
+    <form method="POST" action="eliminar-evento.php?id=<?= (int) $evento['id'] ?>">
 
-        <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['token']) ?>">
+        <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
 
         <button type="submit" class="btn btn-danger">
             Confirmar eliminación
@@ -149,7 +147,5 @@ require_once __DIR__ . '/../views/layout/header.php';
         </a>
 
     </form>
-
-</body>
 
 <?php require_once __DIR__ . '/../views/layout/footer.php'; ?>
