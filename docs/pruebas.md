@@ -1,0 +1,162 @@
+# Plan y registro de pruebas
+
+Documento vivo de QA para EvenHub — Agenda Cultural. Separa los casos
+definidos, las pruebas ejecutadas y las comprobaciones que todavía están
+bloqueadas por funcionalidades pendientes.
+
+> **Importante:** una prueba solo se marca como `Aprobada` o `Fallida` después
+> de ejecutarla y registrar el resultado observado. Los casos aprobados por
+> HTTP no equivalen a una comprobación visual en navegador.
+
+## Alcance
+
+Se cubrirán:
+
+- Catálogo, filtros y detalle de eventos.
+- Inscripción, validación de datos y límites de aforo.
+- Alta, edición y baja de eventos.
+- Presentación responsive en smartphone, tablet y escritorio.
+- Compatibilidad visual y funcional en Chrome, Firefox y Edge.
+- Reproducción de audio, vídeo y animaciones/transiciones de interfaz.
+
+## Entorno y precondiciones
+
+Las pruebas funcionales que escriban datos deben ejecutarse en una copia local
+con una base de datos de pruebas importada desde `docs/sql/schema.sql`. Ese
+esquema elimina y vuelve a crear sus tablas; **no usar una base con datos que se
+quieran conservar**. Para validar capacidad, usar únicamente los datos semilla
+o datos desechables de esa copia.
+
+| Componente | Referencia disponible | Versión exacta durante la ejecución |
+|---|---|---|
+| SO / equipo | Windows con XAMPP local | Registrar antes de ejecutar la matriz visual |
+| Apache | XAMPP | 2.4.58 (entorno local comprobado) |
+| PHP | XAMPP, extensiones `PDO` y `pdo_mysql` | 8.2.12 (entorno local comprobado) |
+| MariaDB | XAMPP | 10.4.32 (entorno local comprobado) |
+| Navegadores requeridos | Chrome, Firefox y Edge | Pendiente de registrar por ejecución |
+| Revisión/código probado | Rama de trabajo | Registrar commit y cambios locales antes de la campaña |
+
+### Resoluciones responsive previstas
+
+Registrar el viewport real utilizado en cada prueba. Para una matriz repetible
+se proponen estos tamaños:
+
+| Formato | Viewport CSS |
+|---|---:|
+| Smartphone | 390 × 844 |
+| Tablet | 768 × 1024 |
+| Escritorio | 1366 × 768 |
+
+## Casos funcionales
+
+`Pendiente` significa que el caso está definido pero no se ha ejecutado en esta
+campaña. `Bloqueada` indica que falta una funcionalidad necesaria. Completar
+fecha, resultado observado y evidencia al ejecutar cada caso.
+
+| ID | Caso y pasos resumidos | Resultado esperado | Estado | Evidencia |
+|---|---|---|---|---|
+| HTTP-01 | Abrir la portada de la aplicación en una copia limpia con la base configurada. | Respuesta correcta y contenido principal visible, sin errores PHP. | Aprobada (HTTP) | Registro HTTP-01 |
+| CAT-01 | Abrir `eventos.php` sin filtros. | Se muestra el catálogo con los eventos disponibles en la base semilla. | Aprobada (HTTP) | Registro CAT-01 |
+| CAT-02 | Filtrar el catálogo por una categoría existente. | Solo aparecen eventos de la categoría seleccionada. | Aprobada (HTTP) | Registro CAT-02 |
+| CAT-03 | Buscar un término existente. | La búsqueda devuelve coincidencias sin error. | Aprobada (HTTP, búsqueda) | Registro CAT-03 |
+| CAT-04 | Abrir `eventos.php` sin parámetros. | Se recupera el catálogo completo sin filtros. | Aprobada (HTTP) | Registro CAT-04 |
+| CAT-05 | Enviar una categoría o un término de búsqueda inválido. | Se presenta una respuesta controlada, sin error fatal ni resultados engañosos. | Aprobada (HTTP, categoría inválida) | Registro CAT-05 |
+| CAT-06 | Usar la acción visible para limpiar filtros aplicados. | Se eliminan los filtros y vuelve a mostrarse el catálogo completo. | Pendiente | — |
+| DET-01 | Abrir `evento.php?id=1` con los datos semilla. | Se muestra la ficha del evento solicitado. | Aprobada (HTTP) | Registro DET-01 |
+| DET-02 | Abrir un identificador inexistente o inválido. | Se presenta la página 404 y no se muestra un error PHP. | Aprobada (HTTP) | Registro DET-02 |
+| INS-01 | Abrir `inscribirse.php?evento_id=1`. | Se muestra el formulario de inscripción y el token CSRF de la sesión. | Aprobada (HTTP) | Registro INS-01 |
+| INS-02 | Enviar el formulario con campos obligatorios vacíos o formatos inválidos y token de la sesión. | La inscripción se rechaza, aparecen mensajes de validación y no se crea una reserva. | Aprobada (HTTP) | Registro INS-02 |
+| INS-03 | Enviar datos válidos y reservar una plaza en la base de pruebas. | Se crea una sola reserva y se muestra su localizador de confirmación. | Aprobada (HTTP) | Registro INS-03 |
+| INS-04 | Preparar un evento de prueba con una plaza libre y enviar una solicitud de dos plazas. | La operación se rechaza por aforo insuficiente y el número de reservas no aumenta. | Aprobada (HTTP) | Registro INS-04 |
+| INS-05 | Reutilizar un token CSRF inválido o caducado al enviar una inscripción. | El servidor rechaza el envío y muestra el aviso de sesión/token no válido. | Aprobada (HTTP, token inválido) | Registro INS-05 |
+| CRUD-01 | Crear un evento con datos válidos y volver a consultarlo en el listado. | El evento queda guardado una vez y sus datos se muestran correctamente. | Bloqueada | #9: completar el flujo de alta |
+| CRUD-02 | Intentar el alta con campos obligatorios o valores fuera de rango. | El alta se rechaza con errores comprensibles y sin insertar datos. | Pendiente | — |
+| CRUD-03 | Editar un evento existente y comprobar el cambio en detalle/listado. | Se guarda el cambio una sola vez y se conservan los datos no modificados. | Pendiente | — |
+| CRUD-04 | Intentar una edición con datos inválidos. | Se rechaza la edición y el registro conserva sus datos previos. | Pendiente | — |
+| CRUD-05 | Eliminar/cancelar un evento con confirmación; después consultar sus reservas relacionadas. | La acción requiere confirmación y mantiene la integridad esperada de los datos. | Bloqueada | #10: no se encontró aún un flujo de baja disponible |
+
+## Matriz responsive y cross-browser
+
+Ejecutar los casos visuales y funcionales aplicables en cada combinación.
+Registrar versión exacta del navegador, sistema operativo, resultado y ruta de
+la captura. Todas las combinaciones están pendientes; no se han realizado
+capturas de esta matriz todavía.
+
+| Navegador | Smartphone 390 × 844 | Tablet 768 × 1024 | Escritorio 1366 × 768 | Versión |
+|---|---|---|---|---|
+| Chrome | Pendiente | Pendiente | Pendiente | Pendiente |
+| Firefox | Pendiente | Pendiente | Pendiente | Pendiente |
+| Edge | Pendiente | Pendiente | Pendiente | Pendiente |
+
+En cada combinación revisar, como mínimo, navegación, catálogo, detalle y
+formulario de inscripción: sin desbordamiento horizontal, controles legibles y
+operables, contenido completo y navegación funcional. Ejecutar esta matriz
+cuando el responsive esté integrado (#17).
+
+## Multimedia e interacción visual
+
+| ID | Caso | Resultado esperado | Estado | Dependencia |
+|---|---|---|---|---|
+| MED-01 | Reproducir el recurso de audio desde la vista que lo integre. | El control permite iniciar, pausar y reanudar audio; no hay error de carga. | Bloqueada | #19/#20: no hay reproductor de audio integrado |
+| MED-02 | Reproducir los vídeos desde la vista que los integre. | El vídeo carga y permite iniciar, pausar y controlar la reproducción. | Bloqueada | #20: hay archivos de vídeo, falta validar su integración en la interfaz |
+| MED-03 | Revisar animación/transiciones con movimiento normal y, si está soportado, movimiento reducido. | La transición acompaña el cambio de estado y no impide usar la interfaz. | Bloqueada | #19/#20: falta integrar y definir la animación que se evaluará |
+
+Al desbloquear estos casos, registrar navegador, resultado, recurso comprobado
+y captura bajo `docs/img/pruebas/`.
+
+## Registro de ejecución
+
+Añadir una fila por caso y ejecución. Para pruebas de navegador, completar
+también el viewport y enlazar la evidencia. No guardar datos personales reales;
+usar exclusivamente datos ficticios en la base aislada.
+
+### Ejecución funcional HTTP — 2026-11-30
+
+Se probaron los flujos indicados por HTTP desde PowerShell en clones locales y
+bases de datos de pruebas aisladas, importadas desde el esquema semilla. Las
+bases temporales se eliminaron al terminar. Entorno: PHP 8.2.12, Apache 2.4.58
+y MariaDB 10.4.32. Las pruebas no usaron navegador, por lo que no aportan
+evidencia visual, viewport ni resultado cross-browser.
+
+| Fecha | ID | Método / navegador y versión | Viewport | Resultado observado | Estado | Evidencia |
+|---|---|---|---|---|---|---|
+| 2026-11-30 | HTTP-01 | HTTP, PowerShell `Invoke-WebRequest` | No aplica | Portada HTTP 200; contenido principal presente, sin error PHP en la respuesta. | Aprobada (HTTP) | Sin captura de navegador |
+| 2026-11-30 | CAT-01 | HTTP, PowerShell `Invoke-WebRequest` | No aplica | Catálogo HTTP 200 con eventos semilla. | Aprobada (HTTP) | Sin captura de navegador |
+| 2026-11-30 | CAT-02 | HTTP, PowerShell `Invoke-WebRequest` | No aplica | Filtro `festivales` HTTP 200 y dos tarjetas coincidentes. | Aprobada (HTTP) | Sin captura de navegador |
+| 2026-11-30 | CAT-03 | HTTP, PowerShell `Invoke-WebRequest` | No aplica | Búsqueda `Festival` devolvió dos tarjetas. | Aprobada (HTTP) | Sin captura de navegador |
+| 2026-11-30 | CAT-04 | HTTP, PowerShell `Invoke-WebRequest` | No aplica | Catálogo sin filtros devolvió diez tarjetas. | Aprobada (HTTP) | Sin captura de navegador |
+| 2026-11-30 | CAT-05 | HTTP, PowerShell `Invoke-WebRequest` | No aplica | Categoría inválida mostró aviso controlado y no produjo error PHP. | Aprobada (HTTP) | Sin captura de navegador |
+| 2026-11-30 | DET-01 | HTTP, PowerShell `Invoke-WebRequest` | No aplica | Detalle del evento semilla 1 HTTP 200. | Aprobada (HTTP) | Sin captura de navegador |
+| 2026-11-30 | DET-02 | HTTP, PowerShell `Invoke-WebRequest` | No aplica | ID inexistente respondió HTTP 404. | Aprobada (HTTP) | Sin captura de navegador |
+| 2026-11-30 | INS-01 | HTTP, PowerShell `Invoke-WebRequest` | No aplica | Formulario HTTP 200 con token CSRF de sesión. | Aprobada (HTTP) | Sin captura de navegador |
+| 2026-11-30 | INS-02 | HTTP, POST con sesión y campos inválidos | No aplica | El servidor rechazó los datos, devolvió mensajes de validación y no insertó filas. | Aprobada (HTTP) | Sin captura de navegador |
+| 2026-11-30 | INS-03 | HTTP, POST válido con email ficticio | No aplica | Se creó la reserva aislada y se mostró la confirmación con localizador. | Aprobada (HTTP) | Sin captura de navegador |
+| 2026-11-30 | INS-04 | HTTP, POST con 1 plaza libre y 2 solicitadas | No aplica | El servidor rechazó la reserva por aforo insuficiente y no insertó filas. | Aprobada (HTTP) | Sin captura de navegador |
+| 2026-11-30 | INS-05 | HTTP, POST con token CSRF inválido | No aplica | El servidor rechazó el envío por token inválido. | Aprobada (HTTP) | Sin captura de navegador |
+
+### Plantilla para nuevas ejecuciones
+
+| Fecha | ID | Método / navegador y versión | Viewport | Resultado observado | Estado | Evidencia |
+|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — |
+
+### Evidencias
+
+Guardar capturas reales en `docs/img/pruebas/` y nombrarlas con el ID, navegador
+y viewport, por ejemplo `CAT-01_Chrome_390x844.png`. Enlazar cada archivo desde
+la fila del registro. No añadir capturas de datos reales ni marcar como evidencia
+una imagen que no corresponda a la ejecución descrita.
+
+## Cobertura pendiente y bloqueos conocidos
+
+- Los casos están diseñados, pero la matriz funcional de este documento aún no
+  está completa: se registraron los smoke tests HTTP indicados arriba; siguen
+  pendientes las interacciones visuales y los casos no ejecutados de la tabla.
+- La baja está bloqueada hasta que #10 proporcione un flujo comprobable.
+- La integración de multimedia no está terminada: existen archivos de vídeo en
+  `assets/video/`, pero no se encontraron elementos `<audio>`/`<video>` en las
+  vistas. Los casos de audio, vídeo y animación no se consideran aprobados.
+- La matriz de navegador/viewport y las capturas quedan pendientes hasta que
+  las funcionalidades responsive y multimedia necesarias estén integradas.
+- Las respuestas HTTP de una prueba automatizada o del servidor local no
+  sustituyen la comprobación visual en los tres navegadores solicitados.

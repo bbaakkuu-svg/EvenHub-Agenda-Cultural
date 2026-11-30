@@ -4,7 +4,6 @@ declare(strict_types=1);
 /**
  * FLOCK — Agenda Cultural Municipal
  * Controlador de Pantalla de Confirmación de Inscripción (public/confirmacion.php)
- * Issue #11 — feat(backend): attendee registration and seat reservation system
  *
  * Recibe ?loc=FLK-YYYY-XXXXXX y muestra el resumen de la reserva confirmada.
  */

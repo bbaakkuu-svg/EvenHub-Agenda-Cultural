@@ -205,35 +205,9 @@ require_once __DIR__ . '/../views/layout/header.php';
                         <a href="evento.php?id=2" class="btn btn-flock-accent w-100 text-center">Detalles e Inscripción</a>
                     </div>
 
-                    <div class="position-absolute bottom-0 end-0 p-3">
-                        <span class="badge-price">
-                            <?= $evento['precio'] == 0
-                                ? 'Gratuito'
-                                : number_format($evento['precio'], 2, ',', '.') . ' €' ?>
-                        </span>
-                    </div>
-                    <div class="p-3 d-flex flex-column flex-grow-1">
-                        <h3 class="h5 fw-bold mb-2">Noche de Música Acústica Emergente</h3>
-                        <p class="text-muted fs-sm mb-3 flex-grow-1">Concierto íntimo con tres cantautores y bandas locales en formato desenchufado.</p>
-                        <div class="fs-xs text-secondary mb-3 d-flex flex-column gap-1">
-                            <span><i class="bi bi-calendar3 me-1" aria-hidden="true"></i> <strong>22 de Noviembre 2026</strong> — 20:00h</span>
-                            <span><i class="bi bi-geo-alt me-1" aria-hidden="true"></i> Espacio Joven "La Nave"</span>
-                            <span><i class="bi bi-people me-1" aria-hidden="true"></i> <strong>85 plazas disponibles</strong> (de 100)</span>
-                        </div>
-                        <a href="evento.php?id=3" class="btn btn-flock-accent w-100 text-center">Detalles e Inscripción</a>
-                    </div>
-
-                    <a href="evento.php?id=<?= $evento['id'] ?>"
-                       class="btn btn-flock-accent w-100 text-center">
-                        Detalles e Inscripción
-                    </a>
-
-                </div>
-
-            </article>
+                </article>
+            </div>
         </div>
-
-    <?php endforeach; ?>
 
 </div>
     </section>
