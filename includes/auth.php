@@ -74,7 +74,6 @@ function intentarLogin(string $username, string $password): array
     iniciarSesionSegura();
 
     $username = trim($username);
-    $password = trim($password);
 
     if ($username === '' || $password === '') {
         return ['exito' => false, 'error' => 'Debe indicar el usuario y la contraseña.', 'usuario' => null];
