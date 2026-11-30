@@ -1,0 +1,86 @@
+# Guion de defensa y preparación
+
+Documento de apoyo para preparar la demostración de EvenHub y justificar
+decisiones técnicas. Las atribuciones siguientes se basan en mensajes del
+historial Git y deben contrastarse con el equipo antes de presentarlas como
+una descripción completa de la autoría.
+
+## Guion de demostración
+
+1. **Presentación (1 min):** explicar que EvenHub publica la agenda cultural
+   municipal y permite consultar eventos y reservar plazas.
+2. **Recorrido de visitante (2 min):** navegar por el catálogo, filtrar
+   actividades, abrir el detalle de un evento y mostrar la disponibilidad.
+3. **Reserva (1 min):** completar una inscripción con datos ficticios y
+   explicar el localizador de confirmación y el control de aforo.
+4. **Gestión (2 min):** iniciar sesión, revisar las métricas y próximos
+   eventos, crear un evento de prueba y mostrar su edición. Usar una base de
+   datos desechable si se demuestra la eliminación, porque también elimina
+   sus inscripciones.
+5. **Arquitectura y seguridad (1 min):** describir el recorrido navegador →
+   PHP → PDO → MariaDB/MySQL y las protecciones principales.
+6. **Cierre (1 min):** indicar con claridad las funciones pendientes; la
+   consulta administrativa de inscripciones y la integración de reproductores
+   multimedia aún no están disponibles.
+
+La secuencia dura aproximadamente ocho minutos; reservar tiempo para preguntas
+si el formato de la defensa lo permite.
+
+## Justificaciones técnicas
+
+- **Aplicación web tradicional:** las páginas PHP renderizan el contenido en
+  servidor y usan formularios HTTP para las operaciones; esto mantiene el
+  flujo de la aplicación simple y apropiado para el alcance del proyecto.
+- **Persistencia:** PDO conecta con MariaDB/MySQL y las consultas preparadas
+  permiten pasar los valores como parámetros.
+- **Inscripciones:** el servidor valida los datos y la disponibilidad antes
+  de confirmar plazas; el formulario usa un token CSRF.
+- **Acceso de gestión:** las rutas de gestión requieren sesión; la contraseña
+  se verifica contra su hash y la sesión se regenera tras iniciar sesión.
+- **Interfaz:** Bootstrap y las hojas CSS propias proporcionan la cuadrícula
+  responsive; los cambios visuales se deben revisar con teclado y en varios
+  tamaños de pantalla.
+- **Multimedia:** hay imágenes y archivos de vídeo en el repositorio, pero no
+  se debe afirmar que los reproductores están integrados hasta completar las
+  issues #19 y #20.
+
+## Preparación individual de bloques críticos
+
+- **Conexión PDO — `src/Database.php`:** explicar la carga de configuración,
+  el DSN, el modo de excepciones, las consultas preparadas usadas por los
+  modelos y por qué el error visible al usuario no incluye credenciales.
+- **Validación JavaScript — `public/js/validator.js`:** describir las
+  expresiones regulares de nombre, correo, teléfono y hora, los eventos
+  `blur`/`input`, y por qué la validación del servidor sigue siendo necesaria.
+- **Diseño responsive — `public/css/styles.css`:** mostrar la cuadrícula
+  Bootstrap de tarjetas y las reglas por breakpoint; comprobar con teclado y
+  viewport reducido que los controles siguen operables.
+- **Multimedia:** explicar que los archivos de imagen y vídeo están en
+  `assets/`, pero no hay reproductores integrados. Describir los controles,
+  subtítulos/transcripciones y la comprobación de licencias que faltan antes
+  de presentar esta parte como terminada.
+
+## Evidencia de contribuciones en Git
+
+La siguiente tabla resume ejemplos de commits no merge visibles en
+`develop`; no sustituye la confirmación de responsabilidades del equipo.
+
+| Identidad mostrada en Git | Ejemplos de commits | Área reflejada por los mensajes |
+|---|---|---|
+| Bakunin Sosa / `bbaakkuu-svg` | `4b41dde`, `1c68268`, `31b0dfc`, `09d5e11` | Formularios de eventos, correcciones de filtros/credenciales, eliminación de eventos y correcciones de la lista. |
+| Darío Rumí Cabello / `dariorumi5` | `b82d46b`, `3638f69`, `9084bc5`, `8a4f88c` | Estilos responsive, navegación/tema y página de agenda. |
+| `Faseisee` | `d1340d3`, `d3cf116`, `b0cc138` | Formularios CRUD y flujo de eliminación de eventos. |
+
+Antes de la defensa, cada participante debe revisar los commits que se le
+atribuyen, confirmar su identidad/alias y completar los aportes que no puedan
+deducirse del historial. No se incluyen direcciones de correo personales.
+
+## Preguntas para practicar
+
+- ¿Cómo se evita confirmar más plazas de las disponibles?
+- ¿Qué validaciones se ejecutan en el servidor además de las del navegador?
+- ¿Por qué se usan consultas preparadas y tokens CSRF?
+- ¿Qué información ofrece actualmente el panel y qué funciones todavía no
+  están implementadas?
+- ¿Qué evidencias se han ejecutado realmente en navegador y cuáles son solo
+  pruebas HTTP?

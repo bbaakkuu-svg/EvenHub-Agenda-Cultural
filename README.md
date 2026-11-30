@@ -1,63 +1,90 @@
 # EvenHub — Agenda Cultural
 
-Aplicación web municipal para publicar actividades culturales, gestionar eventos y reservar plazas. Desarrollada con PHP, MariaDB/MySQL, HTML, CSS, JavaScript y Bootstrap.
+EvenHub es una aplicación web municipal para publicar y consultar actividades
+culturales, filtrar eventos y reservar plazas. Incluye un panel de gestión
+para la programación cultural.
 
-## Requisitos
+El proyecto desarrolla contenidos de **DWC** (interfaces e interactividad de
+cliente), **DWS** (lógica de servidor y persistencia) y **DIW** (diseño
+responsive y recursos multimedia).
 
-- PHP 8.1 o superior, con las extensiones `pdo_mysql` y `mbstring`.
-- MariaDB 10.4 o superior, o MySQL compatible.
-- Apache 2.4 o superior.
-- Conexión a Internet para cargar Bootstrap y Bootstrap Icons desde CDN.
+## Tecnologías y requisitos
 
-## Acceso local
+| Área | Tecnologías / requisitos |
+|---|---|
+| Servidor | PHP 8.1 o superior; Apache 2.4 o superior |
+| Persistencia | MariaDB 10.4 o MySQL compatible; PDO y `pdo_mysql` |
+| Cliente | HTML, CSS, JavaScript, Bootstrap y Bootstrap Icons |
+| Ejecución | Conexión a Internet para cargar recursos desde CDN |
 
-Al clonar el repositorio dentro de `htdocs/` y configurar el servidor local:
+## Inicio rápido
 
-`http://localhost/EvenHub-Agenda-Cultural/public/`
+Consulta la [guía de instalación](docs/instalacion.md) para clonar el
+repositorio, preparar la base de datos y configurar XAMPP. La URL local es:
 
-También se puede configurar un virtual host de Apache que apunte a `public/`.
+<http://localhost/EvenHub-Agenda-Cultural/public/>
 
-## Documentación disponible
+## Documentación
 
-- [Propuesta inicial y alcance](docs/propuesta_inicial.md)
-- [Diseño y wireframes](docs/diseno.md)
-- [Arquitectura técnica](docs/tecnica.md)
+### Instalación y uso
+
+- [Instalación local en XAMPP](docs/instalacion.md)
+- [Guía de uso](docs/guia_uso.md)
+
+### Diseño, arquitectura y datos
+
+- [Diseño y guía visual](docs/diseno.md)
+- [Memoria técnica](docs/tecnica.md) — pendiente de revisar los marcadores
+  `[VERIFICAR]`.
+- [Modelo de datos y diagrama E-R](docs/modelo_datos.md)
+- [Diagrama E-R en PNG](docs/img/diagrama_er.png)
+- [Esquema SQL](docs/sql/schema.sql)
+
+### Multimedia, pruebas y planificación
+
+- [Recursos y estado multimedia](docs/multimedia.md)
+- [Plan y registro de pruebas](docs/pruebas.md)
+- [Auditoría previa a la entrega](docs/auditoria.md)
+- [Guion de defensa](docs/defensa.md)
 - [Scrum Sprint Backlog](docs/scrum_sprint_backlog.md)
-- [Esquema de base de datos](docs/sql/schema.sql)
+- [Tablero de proyecto en GitHub](https://github.com/users/bbaakkuu-svg/projects/12)
 
-El esquema SQL contiene instrucciones destructivas (`DROP TABLE`). Importarlo únicamente en una base de datos nueva o de pruebas, nunca sobre una base de datos con información que se quiera conservar.
+## Autoría y licencia
 
-## Documentación pendiente
+Autores registrados en el historial Git: **Bakunin Sosa**, **Darío Rumí
+Cabello** y **Faseisee**. La lista de contribuciones puede consultarse en
+[GitHub Contributors](https://github.com/bbaakkuu-svg/EvenHub-Agenda-Cultural/graphs/contributors).
 
-La guía de instalación, la guía de uso, el diagrama entidad-relación y el plan y registro de pruebas están pendientes de completar en las issues #22–#24. El trabajo de recursos multimedia sigue pendiente en #19–#20. Este README no enlaza ni publica archivos de configuración locales.
+El repositorio no contiene un archivo `LICENSE` ni declara una licencia
+explícita. No se debe asumir que el código está publicado bajo una licencia
+de uso o redistribución.
 
 ## Estado de las issues por feature
 
-Los estados siguientes reflejan GitHub al actualizar este índice. Algunas issues siguen abiertas aunque su implementación ya esté integrada en `develop`; en esos casos se indica explícitamente para separar el estado del código del estado del tracker.
+Estados consultados en GitHub el 30 de noviembre de 2026:
 
 ### 1. Core, arquitectura y base de datos
 - Cerradas: #2, #4, #6
 
 ### 2. Catálogo, detalle y gestión de eventos
 - Cerradas: #7, #8
-- Implementadas en `develop`, issue todavía abierta: #9, #10
+- Cerrada: #10
+- Abierta: #9
 
 ### 3. Inscripciones y reservas
 - Cerrada: #11
 
 ### 4. Seguridad y control de acceso
 - Cerrada: #12
-- Pendiente: #21
+- Abierta: #21
 
 ### 5. Interactividad cliente
-- Cerrada: #13
-- Implementadas en `develop`, issues todavía abiertas: #14, #15, #16
+- Cerradas: #13, #14, #15, #16
 
 ### 6. Diseño UI/UX y multimedia
 - Cerradas: #3, #17, #18
-- Pendientes: #19, #20
+- Abiertas: #19, #20
 
 ### 7. Documentación, QA, DevOps y entrega
 - Cerradas: #1, #5
-- Pendientes: #22, #23, #24, #26, #27
-- #25: índice actualizado en esta rama; falta cerrar la issue tras incorporar los documentos pendientes.
+- Abiertas: #22, #23, #24, #25, #26, #27
