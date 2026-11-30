@@ -62,7 +62,7 @@ function formatearPrecio(mixed $precio): string
 }
 
 /**
- * Obtiene la ruta o URL pública de la imagen de un evento con fallback temático.
+ * Obtiene la ruta o URL pública de la imagen de un evento con fallback local temático.
  */
 function obtenerImagenEvento(?string $imagen, string $categoriaSlug = ''): string
 {
@@ -71,21 +71,24 @@ function obtenerImagenEvento(?string $imagen, string $categoriaSlug = ''): strin
             return $imagen;
         }
 
-        $rutaPublica = 'img/eventos/' . basename($imagen);
-        if (file_exists(__DIR__ . '/../public/' . $rutaPublica)) {
-            return $rutaPublica;
+        $nombreArchivo = basename($imagen);
+        $rutaAssets = __DIR__ . '/../assets/img/' . $nombreArchivo;
+        if (is_file($rutaAssets)) {
+            return '../assets/img/' . rawurlencode($nombreArchivo);
         }
     }
 
     $fallbacks = [
-        'festivales'           => 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&auto=format&fit=crop&q=80',
-        'cineforum'            => 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&auto=format&fit=crop&q=80',
-        'musica-directo'       => 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=80',
-        'arte-urbano'          => 'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=600&auto=format&fit=crop&q=80',
-        'charlas-conferencias' => 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&auto=format&fit=crop&q=80',
+        'festivales'           => 'evento-festivales.jpg',
+        'cineforum'            => 'evento-cineforum.jpg',
+        'musica-directo'       => 'evento-musica.jpg',
+        'arte-urbano'          => 'evento-arte-urbano.jpg',
+        'charlas-conferencias' => 'evento-charlas.jpg',
     ];
 
-    return $fallbacks[$categoriaSlug] ?? 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=80';
+    $nombreFallback = $fallbacks[$categoriaSlug] ?? 'evento-general.jpg';
+
+    return '../assets/img/' . $nombreFallback;
 }
 /**
  * Emite cabecera HTTP 404 y muestra una pantalla amigable de no encontrado.

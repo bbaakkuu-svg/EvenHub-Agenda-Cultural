@@ -1,7 +1,7 @@
 
 <?php
-session_start();
-
+require_once __DIR__ . '/../includes/auth.php';
+requerirAutenticacion();
 require_once __DIR__ . '/../config/config.php';
 
 // ASIGNAMOS UNA IMAGEN SEGÚN LA CATEGORÍA
@@ -204,7 +204,7 @@ require_once __DIR__ . '/../views/layout/header.php';
         </p>
     <?php endif; ?>
 
-    <form method="POST">
+    <form method="POST" data-validate="evento" novalidate>
 
         <label for="categoria">Categoría del evento:</label>
 

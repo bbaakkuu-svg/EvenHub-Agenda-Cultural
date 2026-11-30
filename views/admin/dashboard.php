@@ -110,7 +110,13 @@ declare(strict_types=1);
     <div class="card border rounded-3 mb-4">
         <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
             <h2 class="h5 fw-bold mb-0 text-dark">Gestión de la Programación Cultural</h2>
-            <div class="d-flex gap-2">
+            <div class="d-flex flex-wrap gap-2">
+                <a href="../create-event.php" class="btn btn-primary btn-sm d-flex align-items-center gap-1">
+                    <i class="bi bi-plus-circle" aria-hidden="true"></i> Crear evento
+                </a>
+                <a href="../edit-event.php" class="btn btn-outline-primary btn-sm d-flex align-items-center gap-1">
+                    <i class="bi bi-pencil-square" aria-hidden="true"></i> Gestionar eventos
+                </a>
                 <a href="../eventos.php" class="btn btn-outline-primary btn-sm d-flex align-items-center gap-1">
                     <i class="bi bi-search" aria-hidden="true"></i> Explorar Catálogo
                 </a>

@@ -98,6 +98,114 @@ body {
     transform: scale(1.03);
 }
 
+.catalog-events[data-view="list"] > [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+.catalog-events[data-view="list"] .event-card {
+    flex-direction: row;
+}
+
+.catalog-events[data-view="list"] .event-card-img-wrapper {
+    flex: 0 0 32%;
+    width: 32%;
+    min-height: 160px;
+    aspect-ratio: auto;
+}
+
+@media (max-width: 575.98px) {
+    .catalog-events[data-view="list"] .event-card {
+        flex-direction: column;
+    }
+
+    .catalog-events[data-view="list"] .event-card-img-wrapper {
+        flex: 0 0 auto;
+        width: 100%;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+}
+
+.event-preview-open {
+    overflow: hidden;
+}
+
+.event-preview-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgba(15, 23, 42, 0.68);
+}
+
+.event-preview-dialog {
+    width: min(100%, 42rem);
+    max-height: min(90vh, 48rem);
+    overflow-y: auto;
+    padding: 1.5rem;
+    color: var(--color-text-main);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.28);
+}
+
+.event-preview-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.event-preview-close {
+    flex: 0 0 auto;
+}
+
+.event-preview-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+}
+
+.event-preview-detail {
+    padding: 0.75rem;
+    background: var(--color-bg-light);
+    border-radius: 0.5rem;
+}
+
+.event-preview-detail dt {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.event-preview-detail dd {
+    margin: 0.2rem 0 0;
+    overflow-wrap: anywhere;
+}
+
+.event-preview-estimator {
+    padding: 1rem;
+    background: var(--color-bg-light);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+}
+
+.event-preview-trigger.is-preview-active {
+    box-shadow: 0 0 0 0.2rem rgba(29, 53, 87, 0.25);
+}
+
+@media (max-width: 575.98px) {
+    .event-preview-dialog {
+        padding: 1.1rem;
+    }
+}
+
 /* Etiqueta redondeada para mostrar la categoría del evento */
 .badge-category {
     font-size: 0.75rem;

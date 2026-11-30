@@ -38,5 +38,3 @@ try {
     error_log('[FLOCK-DB] ' . $e->getMessage());
     throw new RuntimeException('No se ha podido conectar con la base de datos.');
 }
-
-

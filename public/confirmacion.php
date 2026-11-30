@@ -16,7 +16,7 @@ require_once __DIR__ . '/../models/Inscripcion.php';
 // ── Validar parámetro 'loc' ───────────────────────────────────────────────────
 $localizador = strtoupper(trim(filter_input(INPUT_GET, 'loc', FILTER_DEFAULT) ?? ''));
 
-if (!preg_match('/^FLK-\d{4}-[A-F0-9]{6}$/', $localizador)) {
+if (!preg_match('/^FLK-(?:\d{4}-[A-F0-9]{6}|[A-F0-9]{16})$/', $localizador)) {
     mostrar404('El localizador de inscripción no es válido o no existe.');
 }
 

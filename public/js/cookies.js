@@ -10,7 +10,7 @@ function setCookie(name, value, days) {
         date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
         expires = "; expires=" + date.toUTCString();
     }
-    document.cookie = name + "=" + encodeURIComponent(value || "") + expires + "; path=/; SameSite=Lax";
+    document.cookie = name + "=" + encodeURIComponent(String(value)) + expires + "; path=/; SameSite=Lax";
 }
 
 function getCookie(name) {
@@ -19,45 +19,71 @@ function getCookie(name) {
     for (let i = 0; i < ca.length; i++) {
         let c = ca[i];
         while (c.charAt(0) === ' ') c = c.substring(1, c.length);
-        if (c.indexOf(nameEQ) === 0) return decodeURIComponent(c.substring(nameEQ.length, c.length));
+        if (c.indexOf(nameEQ) === 0) {
+            try {
+                return decodeURIComponent(c.substring(nameEQ.length, c.length));
+            } catch (error) {
+                if (error.name !== 'URIError') {
+                    throw error;
+                }
+                deleteCookie(name);
+                return null;
+            }
+        }
     }
     return null;
 }
 
 function deleteCookie(name) {
-    document.cookie = name + '=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+    document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:01 GMT; path=/; SameSite=Lax';
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    const btnToggle = document.getElementById('btn-theme-toggle');
-    const darkStylesheet = document.getElementById('theme-dark-stylesheet');
+window.addEventListener('DOMContentLoaded', () => {
+    const catalog = document.getElementById('catalog-events');
+    const viewControls = document.getElementById('catalog-view-controls');
+    const viewButtons = document.querySelectorAll('[data-catalog-view]');
 
-    if (!btnToggle || !darkStylesheet) return;
+    if (catalog && viewControls && viewButtons.length > 0) {
+        const applyView = (view) => {
+            catalog.dataset.view = view;
+            viewButtons.forEach((button) => {
+                const isSelected = button.dataset.catalogView === view;
+                button.setAttribute('aria-pressed', String(isSelected));
+                button.classList.toggle('active', isSelected);
+            });
+        };
 
-    // 1. Al cargar la página: mirar si en la cookie guardamos 'dark'
-    const temaGuardado = getCookie('tema_visual');
+        applyView(getCookie('catalogView') === 'list' ? 'list' : 'grid');
+        viewButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                const selectedView = button.dataset.catalogView;
+                if (selectedView !== 'grid' && selectedView !== 'list') {
+                    return;
+                }
 
-    if (temaGuardado === 'dark') {
-        darkStylesheet.disabled = false; // Encendemos el modo oscuro
-        btnToggle.textContent = '☀️';     // Ponemos el icono de sol
-    } else {
-        darkStylesheet.disabled = true;  // Dejamos el modo claro
-        btnToggle.textContent = '🌙';     // Ponemos el icono de luna
+                applyView(selectedView);
+                setCookie('catalogView', selectedView, 180);
+            });
+        });
+        viewControls.hidden = false;
     }
 
-    // 2. Al hacer clic en el botón: cambiar de un modo a otro
+    const btnToggle = document.getElementById('btn-theme-toggle');
+    const darkStylesheet = document.getElementById('theme-dark-stylesheet');
+    if (!btnToggle || !darkStylesheet) {
+        return;
+    }
+
+    const applyTheme = (isDark) => {
+        darkStylesheet.disabled = !isDark;
+        btnToggle.textContent = isDark ? '☀️' : '🌙';
+        btnToggle.setAttribute('aria-pressed', String(isDark));
+    };
+
+    applyTheme(getCookie('tema_visual') === 'dark');
     btnToggle.addEventListener('click', () => {
-        // Si está apagado lo encendemos, y viceversa
         const activarOscuro = darkStylesheet.disabled;
-
-        darkStylesheet.disabled = !activarOscuro;
-
-        if (activarOscuro) {
-            btnToggle.textContent = '☀️';
-            setCookie('tema_visual', 'dark', 30); // Guardar por 30 días
-        } else {
-            btnToggle.textContent = '🌙';
-            setCookie('tema_visual', 'light', 30);
-        }
+        applyTheme(activarOscuro);
+        setCookie('tema_visual', activarOscuro ? 'dark' : 'light', 30);
     });
 });

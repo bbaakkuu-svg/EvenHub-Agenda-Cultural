@@ -21,21 +21,21 @@ Aplicación web tradicional de gestión y publicación de actividades culturales
 - `#10` (`open`, Sprint 1) — `feat(backend): event deletion with safety confirmation and referential integrity`
 
 ### 3. Inscripciones y Reserva de Plazas
-- `#11` (`open`, Sprint 1) — `feat(backend): attendee registration and seat reservation system`
+- `#11` (`closed`, Sprint 1) — `feat(backend): attendee registration and seat reservation system`
 
 ### 4. Seguridad y Control de Acceso
 - `#12` (`closed`, Sprint 1) — `security: session management and admin portal access control`
 - `#21` (`open`, Sprint 2) — `security: comprehensive security audit: XSS, SQLi and error handling`
 
 ### 5. Interactividad Cliente (Frontend DWC / JavaScript)
-- `#13` (`open`, Sprint 2) — `feat(frontend): client-side dynamic form validation with JavaScript and regex`
+- `#13` (`closed`, Sprint 2) — `feat(frontend): client-side dynamic form validation with JavaScript and regex`
 - `#14` (`open`, Sprint 2) — `feat(frontend): DOM manipulation and user interactivity using native objects`
 - `#15` (`open`, Sprint 2) — `feat(frontend): user preference persistence via browser cookies`
 - `#16` (`open`, Sprint 2) — `feat(frontend): custom management object and JavaScript modular design pattern`
 
 ### 6. Diseño UI/UX y Multimedia (DIW)
 - `#3` (`closed`, Sprint 1) — `ui/ux: design system specification, wireframes and visual style guide`
-- `#17` (`open`, Sprint 1) — `ui/ux: responsive layout using Bootstrap and custom CSS stylesheets`
+- `#17` (`closed`, Sprint 1) — `ui/ux: responsive layout using Bootstrap and custom CSS stylesheets`
 - `#18` (`open`, Sprint 2) — `ui/ux: alternative accessible theme (dark mode / high contrast)`
 - `#19` (`open`, Sprint 2) — `multimedia: web multimedia assets preparation, editing and optimization`
 - `#20` (`open`, Sprint 2) — `multimedia: accessible media players integration and visual state transitions`

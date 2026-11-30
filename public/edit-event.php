@@ -1,7 +1,6 @@
 <?php
-
-session_start();
-
+require_once __DIR__ . '/../includes/auth.php';
+requerirAutenticacion();
 require_once __DIR__ . '/../config/config.php';
 
 // ASIGNAMOS UNA IMAGEN SEGÚN LA CATEGORÍA
@@ -309,7 +308,7 @@ require_once __DIR__ . '/../views/layout/header.php';
                         <td><?= htmlspecialchars($eventoItem['estado']) ?></td>
 
                         <td>
-                            <a href="/DAW_Ilerna/EvenHub-Agenda-Cultural/public/edit-event.php?id=<?= $eventoItem['id'] ?>"
+                            <a href="edit-event.php?id=<?= (int) $eventoItem['id'] ?>"
                                 class="btn btn-primary btn-sm">
                                 Editar
                             </a>
@@ -345,7 +344,7 @@ require_once __DIR__ . '/../views/layout/header.php';
             </p>
         <?php } ?>
 
-        <form method="POST" action="edit-event.php?id=<?= $id ?>">
+        <form method="POST" action="edit-event.php?id=<?= $id ?>" data-validate="evento" novalidate>
 
             <!-- SELECCIONAMOS LA CATEGORÍA DEL EVENTO -->
             <label for="categoria">Categoría del evento:</label>
@@ -407,6 +406,7 @@ require_once __DIR__ . '/../views/layout/header.php';
 
             <input type="datetime-local" name="fechaHora" id="fechaHora"
                 value="<?= htmlspecialchars($_POST['fechaHora'] ?? date('Y-m-d\TH:i', strtotime($evento['fecha'] . ' ' . $evento['hora']))) ?>"
+                data-original-date="<?= htmlspecialchars(date('Y-m-d\TH:i', strtotime($evento['fecha'] . ' ' . $evento['hora']))) ?>"
                 required>
 
             <br><br>

@@ -125,15 +125,22 @@ declare(strict_types=1);
                 <label for="q" class="visually-hidden">Buscar</label>
                 <input type="search" id="q" name="q" class="form-control"
                        placeholder="Buscar por título, temática, descripción o recinto municipal..."
-                       maxlength="100" value="<?= e($q) ?>">
+                       maxlength="100" value="<?= e($q) ?>"
+                       aria-controls="catalog-events" aria-describedby="catalog-live-search-help">
+                <div class="form-text" id="catalog-live-search-help">
+                    El texto filtra al instante los eventos cargados. Pulsa Buscar para aplicar la consulta en el servidor.
+                </div>
             </div>
 
-            <div class="col-12 col-md-3 d-flex gap-2">
+            <div class="col-12 col-md-3 d-flex flex-wrap gap-2">
                 <button type="submit" class="btn btn-flock-accent flex-fill">
                     Buscar
                 </button>
+                <button type="button" class="btn btn-outline-secondary flex-fill" data-event-agenda-reset hidden>
+                    Restablecer
+                </button>
                 <?php if ($hayFiltros): ?>
-                    <a href="eventos.php" class="btn btn-outline-secondary" title="Limpiar todos los filtros">
+                    <a href="eventos.php" class="btn btn-outline-secondary flex-fill" title="Limpiar todos los filtros">
                         Limpiar
                     </a>
                 <?php endif; ?>
@@ -176,25 +183,42 @@ declare(strict_types=1);
     <?php else: ?>
         <!-- Contador de resultados -->
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <p class="text-muted small mb-0">
+            <p class="text-muted small mb-0" id="catalog-result-count" data-event-agenda-count aria-live="polite" aria-atomic="true">
                 Se <?= count($eventos) === 1 ? 'ha encontrado' : 'han encontrado' ?>
                 <strong><?= count($eventos) ?></strong>
                 <?= count($eventos) === 1 ? 'evento cultural' : 'eventos culturales' ?>
                 <?= $hayFiltros ? 'para tu selección' : 'en la programación activa' ?>.
             </p>
+            <div class="btn-group btn-group-sm" id="catalog-view-controls" role="group" aria-label="Presentación del catálogo" hidden>
+                <button type="button" class="btn btn-outline-primary active" data-catalog-view="grid" aria-pressed="true">
+                    Cuadrícula
+                </button>
+                <button type="button" class="btn btn-outline-primary" data-catalog-view="list" aria-pressed="false">
+                    Lista
+                </button>
+            </div>
         </div>
 
         <!-- Rejilla Responsive de Tarjetas FLOCK (Bootstrap: col-12 col-md-6 col-lg-4) -->
-        <div class="row g-4">
+        <div class="row g-4 catalog-events" id="catalog-events" data-view="grid" data-event-agenda-catalog>
             <?php foreach ($eventos as $ev): ?>
                 <?php
                 $imgUrl       = obtenerImagenEvento($ev['imagen_url'] ?? $ev['imagen'] ?? null, $ev['categoria_slug'] ?? '');
                 $colorBadge   = !empty($ev['color_badge']) ? $ev['color_badge'] : '#1d3557';
                 $aforoTotal   = (int) ($ev['aforo_total'] ?? $ev['aforo'] ?? 0);
                 $plazasLibres = isset($ev['plazas_disponibles']) ? (int) $ev['plazas_disponibles'] : $aforoTotal;
+                $precioPreview = $ev['precio'] ?? null;
+                $precioPreviewData = is_numeric($precioPreview) ? (string) $precioPreview : '';
+                $textoBusqueda = implode(' ', array_map('strval', [
+                    $ev['titulo'] ?? '',
+                    $ev['categoria'] ?? '',
+                    $ev['descripcion'] ?? '',
+                    $ev['lugar'] ?? '',
+                    formatearFecha($ev['fecha'], $ev['hora'] ?? null),
+                ]));
                 ?>
-                <div class="col-12 col-md-6 col-lg-4">
-                    <article class="event-card h-100">
+                <div class="col-12 col-md-6 col-lg-4" data-event-card>
+                    <article class="event-card h-100" data-event-search="<?= e($textoBusqueda) ?>">
                         <div class="event-card-img-wrapper">
                             <img src="<?= e($imgUrl) ?>"
                                  alt="Imagen del evento <?= e($ev['titulo']) ?>"
@@ -224,6 +248,20 @@ declare(strict_types=1);
                                 <span><i class="bi bi-people me-1" aria-hidden="true"></i> <strong><?= $plazasLibres ?> plazas disponibles</strong> (de <?= $aforoTotal ?>)</span>
                             </div>
 
+                            <button type="button"
+                                    class="btn btn-outline-primary w-100 mb-2 event-preview-trigger"
+                                    data-event-preview
+                                    data-preview-title="<?= e($ev['titulo']) ?>"
+                                    data-preview-description="<?= e($ev['descripcion'] ?? '') ?>"
+                                    data-preview-category="<?= e($ev['categoria']) ?>"
+                                    data-preview-date="<?= e(formatearFecha($ev['fecha'], $ev['hora'] ?? null)) ?>"
+                                    data-preview-place="<?= e($ev['lugar']) ?>"
+                                    data-preview-price="<?= e($precioPreviewData) ?>"
+                                    data-preview-available="<?= max(0, $plazasLibres) ?>"
+                                    aria-haspopup="dialog"
+                                    aria-expanded="false">
+                                Vista previa
+                            </button>
                             <a href="evento.php?id=<?= (int) $ev['id'] ?>" class="btn btn-flock-accent w-100 text-center">
                                 Detalles e Inscripción
                             </a>

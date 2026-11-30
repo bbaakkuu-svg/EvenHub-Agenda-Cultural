@@ -6,33 +6,18 @@
  */
 
 require_once __DIR__ . '/../config/config.php';
-require_once __DIR__ . '/../includes/conexion.php';
+require_once __DIR__ . '/../includes/helpers.php';
+require_once __DIR__ . '/../models/Evento.php';
 
 $pageTitle = 'Agenda Cultural y Calendario de Eventos';
 $activeNav = 'home';
 
-$pdo = obtenerConexion();
-// CONSULTAMOS LOS EVENTOS JUNTO CON SU CATEGORÍA Y ESPACIO
-$sql = "SELECT
-            eventos.id,
-            eventos.titulo,
-            eventos.descripcion,
-            eventos.fecha,
-            eventos.hora,
-            eventos.aforo_total,
-            eventos.precio,
-            eventos.imagen_url,
-            categorias.nombre AS categoria,
-            categorias.color_badge,
-            espacios_municipales.nombre AS espacio
-        FROM eventos
-        INNER JOIN categorias ON eventos.categoria_id = categorias.id
-        INNER JOIN espacios_municipales ON eventos.espacio_id = espacios_municipales.id
-        ORDER BY eventos.fecha, eventos.hora";
-
-$stmt = $pdo->prepare($sql);
-$stmt->execute();
-$eventos = $stmt->fetchAll();
+$eventosDestacados = [];
+try {
+    $eventosDestacados = Evento::proximos(6);
+} catch (Throwable $ex) {
+    error_log('[FLOCK Inicio] ' . $ex->getMessage());
+}
 
 require_once __DIR__ . '/../views/layout/header.php';
 ?>
@@ -48,9 +33,10 @@ require_once __DIR__ . '/../views/layout/header.php';
                 <div class="d-flex flex-wrap gap-2">
                     <a href="#catalogo" class="btn btn-flock-accent btn-lg px-4">Ver Próximos Eventos</a>
                     <a href="#calendario" class="btn btn-outline-light btn-lg px-4">Calendario del Mes</a>
-                    <!-- BOTÓN PARA CREAR EVENTOS -->
-                    <a href="create-event.php" class="btn btn-outline-light btn-lg px-4">Crear evento</a>
-                    <a href="edit-event.php" class="btn btn-outline-light btn-lg px-4">Gestionar eventos</a>
+                    <?php if ($usuarioActual !== null): ?>
+                        <a href="create-event.php" class="btn btn-outline-light btn-lg px-4">Crear evento</a>
+                        <a href="edit-event.php" class="btn btn-outline-light btn-lg px-4">Gestionar eventos</a>
+                    <?php endif; ?>
                 </div>
             </div>
             <div class="col-lg-4 text-center mt-4 mt-lg-0">
@@ -179,74 +165,40 @@ require_once __DIR__ . '/../views/layout/header.php';
             </form>
         </div>
 
-        <!-- Rejilla Responsive de Tarjetas -->
+        <!-- Rejilla dinámica basada en la base de datos -->
         <div class="row g-4">
-            <?php foreach ($eventos as $evento): ?>
+            <?php foreach ($eventosDestacados as $evento): ?>
                 <?php
-                // IMAGEN POR DEFECTO DEL EVENTO
-                $imagenEvento = '../assets/img/papafox-monkey-3507317_1920.jpg';
-
-                // COMPROBAMOS SI EXISTE LA IMAGEN GUARDADA EN LA BASE DE DATOS
-                if (
-                    !empty($evento['imagen_url']) &&
-                    file_exists(__DIR__ . '/' . $evento['imagen_url'])
-                ) {
-                    $imagenEvento = $evento['imagen_url'];
-                }
+                $idEvento = (int) $evento['id'];
+                $aforo = (int) $evento['aforo_total'];
+                $ocupadas = (int) $evento['plazas_ocupadas'];
+                $libres = max(0, $aforo - $ocupadas);
+                $imgUrl = obtenerImagenEvento(
+                    $evento['imagen_url'] ?? null,
+                    $evento['categoria_slug'] ?? ''
+                );
                 ?>
-
                 <div class="col-12 col-md-6 col-lg-4">
-                    <article class="event-card">
+                    <article class="event-card h-100">
                         <div class="event-card-img-wrapper">
-                            <img src="<?= htmlspecialchars($imagenEvento) ?>"
-                                 alt="<?= htmlspecialchars($evento['titulo']) ?>"
-                                 class="event-card-img">
-
+                            <img src="<?= e($imgUrl) ?>" alt="<?= e($evento['titulo']) ?>" class="event-card-img">
                             <div class="position-absolute top-0 start-0 p-3">
-                                <span class="badge-category"
-                                      style="background-color: <?= htmlspecialchars($evento['color_badge']) ?>;">
-                                    <?= htmlspecialchars($evento['categoria']) ?>
+                                <span class="badge-category" style="background-color: <?= e($evento['color_badge']) ?>;">
+                                    <?= e($evento['categoria_nombre']) ?>
                                 </span>
                             </div>
-
                             <div class="position-absolute bottom-0 end-0 p-3">
-                                <span class="badge-price">
-                                    <?= $evento['precio'] == 0
-                                        ? 'Gratuito'
-                                        : number_format($evento['precio'], 2, ',', '.') . ' €' ?>
-                                </span>
+                                <span class="badge-price"><?= e(formatearPrecio($evento['precio'])) ?></span>
                             </div>
                         </div>
-
                         <div class="p-3 d-flex flex-column flex-grow-1">
-                            <h3 class="h5 fw-bold mb-2">
-                                <?= htmlspecialchars($evento['titulo']) ?>
-                            </h3>
-
-                            <p class="text-muted fs-sm mb-3 flex-grow-1">
-                                <?= htmlspecialchars($evento['descripcion']) ?>
-                            </p>
-
+                            <h3 class="h5 fw-bold mb-2"><?= e($evento['titulo']) ?></h3>
                             <div class="fs-xs text-secondary mb-3 d-flex flex-column gap-1">
-                                <span>
-                                    <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>
-                                    <strong><?= date('d/m/Y', strtotime($evento['fecha'])) ?></strong>
-                                    — <?= substr($evento['hora'], 0, 5) ?>h
-                                </span>
-
-                                <span>
-                                    <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>
-                                    <?= htmlspecialchars($evento['espacio']) ?>
-                                </span>
-
-                                <span>
-                                    <i class="bi bi-people me-1" aria-hidden="true"></i>
-                                    <strong><?= $evento['aforo_total'] ?> plazas</strong>
-                                </span>
+                                <span>📅 <strong><?= e(formatearFecha($evento['fecha'], $evento['hora'])) ?></strong></span>
+                                <span>📍 <?= e($evento['espacio_nombre']) ?></span>
+                                <span>👥 <strong><?= $libres ?> plazas disponibles</strong> (de <?= $aforo ?>)</span>
                             </div>
-
-                            <a href="evento.php?id=<?= $evento['id'] ?>"
-                               class="btn btn-flock-accent w-100 text-center">
+                            <a href="evento.php?id=<?= $idEvento ?>" class="btn btn-flock-accent w-100 text-center mt-auto">
                                 Detalles e Inscripción
                             </a>
                         </div>
