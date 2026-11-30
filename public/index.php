@@ -24,6 +24,9 @@ require_once __DIR__ . '/../views/layout/header.php';
                 <div class="d-flex flex-wrap gap-2">
                     <a href="#catalogo" class="btn btn-flock-accent btn-lg px-4">Ver Próximos Eventos</a>
                     <a href="#calendario" class="btn btn-outline-light btn-lg px-4">Calendario del Mes</a>
+                <!-- BOTON QUE TENEMOS QUE ELIMINAR -->
+                    <a href="create-event.php" class="btn btn-outline-light btn-lg px-4">Crear evento</a>
+                    <a href="edit-event.php" class="btn btn-outline-light btn-lg px-4">Gestionar eventos</a>
                 </div>
             </div>
             <div class="col-lg-4 text-center mt-4 mt-lg-0">
@@ -201,20 +204,13 @@ require_once __DIR__ . '/../views/layout/header.php';
                         </div>
                         <a href="evento.php?id=2" class="btn btn-flock-accent w-100 text-center">Detalles e Inscripción</a>
                     </div>
-                </article>
-            </div>
 
-            <!-- Tarjeta 3: Música -->
-            <div class="col-12 col-md-6 col-lg-4">
-                <article class="event-card">
-                    <div class="event-card-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=80" alt="Noche de Música Acústica" class="event-card-img">
-                        <div class="position-absolute top-0 start-0 p-3">
-                            <span class="badge-category" style="background-color: #2a9d8f;">Música</span>
-                        </div>
-                        <div class="position-absolute bottom-0 end-0 p-3">
-                            <span class="badge-price">3.50 €</span>
-                        </div>
+                    <div class="position-absolute bottom-0 end-0 p-3">
+                        <span class="badge-price">
+                            <?= $evento['precio'] == 0
+                                ? 'Gratuito'
+                                : number_format($evento['precio'], 2, ',', '.') . ' €' ?>
+                        </span>
                     </div>
                     <div class="p-3 d-flex flex-column flex-grow-1">
                         <h3 class="h5 fw-bold mb-2">Noche de Música Acústica Emergente</h3>
@@ -226,9 +222,20 @@ require_once __DIR__ . '/../views/layout/header.php';
                         </div>
                         <a href="evento.php?id=3" class="btn btn-flock-accent w-100 text-center">Detalles e Inscripción</a>
                     </div>
-                </article>
-            </div>
+
+                    <a href="evento.php?id=<?= $evento['id'] ?>"
+                       class="btn btn-flock-accent w-100 text-center">
+                        Detalles e Inscripción
+                    </a>
+
+                </div>
+
+            </article>
         </div>
+
+    <?php endforeach; ?>
+
+</div>
     </section>
 </div>
 
