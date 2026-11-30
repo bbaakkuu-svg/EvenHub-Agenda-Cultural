@@ -5,7 +5,7 @@ declare(strict_types=1);
  * FLOCK — Agenda Cultural Municipal
  * Módulo centralizado de conexión a base de datos (src/Database.php)
  * 
- * Requisitos DWS RA6 (a, b) y Seguridad:
+ * Requisitos y Seguridad:
  * 1. Conexión centralizada mediante PDO (Patrón Singleton).
  * 2. Manejo de errores por excepción: PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION.
  * 3. Modo de fetch asociativo por defecto: PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC.

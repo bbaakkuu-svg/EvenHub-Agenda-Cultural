@@ -61,7 +61,7 @@ fecha, resultado observado y evidencia al ejecutar cada caso.
 | CAT-03 | Buscar un término existente. | La búsqueda devuelve coincidencias sin error. | Aprobada (HTTP, búsqueda) | Registro CAT-03 |
 | CAT-04 | Abrir `eventos.php` sin parámetros. | Se recupera el catálogo completo sin filtros. | Aprobada (HTTP) | Registro CAT-04 |
 | CAT-05 | Enviar una categoría o un término de búsqueda inválido. | Se presenta una respuesta controlada, sin error fatal ni resultados engañosos. | Aprobada (HTTP, categoría inválida) | Registro CAT-05 |
-| CAT-06 | Usar la acción visible para limpiar filtros aplicados. | Se eliminan los filtros y vuelve a mostrarse el catálogo completo. | Pendiente | — |
+| CAT-06 | Usar la acción visible para limpiar filtros aplicados. | Se eliminan los filtros y vuelve a mostrarse el catálogo completo. | Aprobada (HTTP) | Ejecución de catálogo y CRUD, 2026-11-30 |
 | CAL-01 | Navegar desde la portada al mes anterior y siguiente, incluidos cambios de año. | El encabezado y los días del calendario corresponden al mes elegido, y sus eventos enlazan al detalle correcto. | Aprobada (Playwright) | Registro CAL-01 |
 | DET-01 | Abrir `evento.php?id=1` con los datos semilla. | Se muestra la ficha del evento solicitado. | Aprobada (HTTP) | Registro DET-01 |
 | DET-02 | Abrir un identificador inexistente o inválido. | Se presenta la página 404 y no se muestra un error PHP. | Aprobada (HTTP) | Registro DET-02 |
@@ -80,11 +80,11 @@ fecha, resultado observado y evidencia al ejecutar cada caso.
 | PAY-04 | Abrir la gestión de pagos sin iniciar sesión y enviar un token CSRF inválido. | El acceso no autenticado redirige al login y el POST con token inválido se rechaza. | Aprobada (Playwright) | Ejecución de pagos, 2026-11-30 |
 | DB-01 | Aplicar la migración a una copia de la base anterior al cambio. | Se conservan las filas existentes y se añaden los campos e índice de pago sin modificar su estado confirmado. | Aprobada (aislada) | Ejecución de pagos, 2026-11-30 |
 | UI-PAY-01 | Revisar tarjetas de pago y gratuitas, detalle y formulario en 390, 768 y 1366 px. | Avisos visibles y diferenciados, con instrucciones coherentes y sin desbordamiento horizontal. | Aprobada (Playwright) | Navegador integrado; sin captura exportada |
-| CRUD-01 | Crear un evento con datos válidos y volver a consultarlo en el listado. | El evento queda guardado una vez y sus datos se muestran correctamente. | Pendiente | Ruta `create-event.php` disponible; falta ejecutar en base desechable |
-| CRUD-02 | Intentar el alta con campos obligatorios o valores fuera de rango. | El alta se rechaza con errores comprensibles y sin insertar datos. | Pendiente | — |
-| CRUD-03 | Editar un evento existente y comprobar el cambio en detalle/listado. | Se guarda el cambio una sola vez y se conservan los datos no modificados. | Pendiente | — |
-| CRUD-04 | Intentar una edición con datos inválidos. | Se rechaza la edición y el registro conserva sus datos previos. | Pendiente | — |
-| CRUD-05 | Eliminar un evento de prueba con confirmación y comprobar sus inscripciones relacionadas. | La acción requiere confirmación y elimina solo los datos asociados al evento desechable. | Pendiente | Ruta `eliminar-evento.php` disponible; probar solo en una base desechable porque elimina inscripciones |
+| CRUD-01 | Crear un evento con datos válidos y volver a consultarlo en el listado. | El evento queda guardado una vez y sus datos se muestran correctamente. | Aprobada (HTTP/PDO) | Ejecución de catálogo y CRUD, 2026-11-30 |
+| CRUD-02 | Intentar el alta con campos obligatorios o valores fuera de rango. | El alta se rechaza con errores comprensibles y sin insertar datos. | Aprobada (HTTP/PDO) | Ejecución de catálogo y CRUD, 2026-11-30 |
+| CRUD-03 | Editar un evento existente y comprobar el cambio en detalle/listado. | Se guarda el cambio una sola vez y se conservan los datos no modificados. | Aprobada (HTTP/PDO) | Ejecución de catálogo y CRUD, 2026-11-30 |
+| CRUD-04 | Intentar una edición con datos inválidos. | Se rechaza la edición y el registro conserva sus datos previos. | Aprobada (HTTP/PDO) | Ejecución de catálogo y CRUD, 2026-11-30 |
+| CRUD-05 | Eliminar un evento de prueba con confirmación y comprobar sus inscripciones relacionadas. | La acción requiere confirmación y elimina solo los datos asociados al evento desechable. | Aprobada (HTTP/PDO) | Ejecución de catálogo y CRUD, 2026-11-30 |
 
 ## Matriz responsive y cross-browser
 
@@ -195,6 +195,25 @@ en el viewport móvil comprobado.
 |---|---|---|---|---|---|---|
 | 2026-11-30 | CAL-01 | Playwright, Chromium 150.0.7871.250 / localhost | 320 × 740, 390 × 844 | Navegación Nov 2026 → Oct 2026 → Nov 2026 → Dic 2026 → Ene 2027 → Dic 2026; los eventos de diciembre abrieron su detalle y la cabecera no desbordó a 320 px. Un mes inválido volvió al mes actual. | Aprobada (Playwright) | Aserciones de navegador; sin captura |
 
+### Ejecución de catálogo y CRUD — 2026-11-30
+
+Se ejecutaron CAT-06 y CRUD-01–CRUD-05 mediante HTTP y consultas PDO contra
+una copia temporal del commit `33aba60` y una base desechable importada desde
+`docs/sql/schema.sql` con un nombre aislado. Entorno: PHP 8.2.12 y MariaDB
+10.4.32. Se inició sesión con la cuenta local de demostración. No se usó
+Firefox ni se realizaron comprobaciones visuales de navegador en esta tanda;
+estos resultados no cuentan como evidencia responsive o cross-browser. No se
+usaron datos personales reales ni se modificó `flock_db`.
+
+| Fecha | ID | Método / navegador y versión | Viewport | Resultado observado | Estado | Evidencia |
+|---|---|---|---|---|---|---|
+| 2026-11-30 | CAT-06 | HTTP, copia temporal / MariaDB 10.4.32 | No aplica | Con categoría y búsqueda aplicadas se mostró el enlace para limpiar filtros; al abrir su destino, el catálogo volvió a mostrar los 10 eventos semilla. | Aprobada (HTTP) | Aserciones HTTP; sin captura |
+| 2026-11-30 | CRUD-01 | HTTP/PDO, PHP 8.2.12 / MariaDB 10.4.32 | No aplica | El evento ficticio se insertó una sola vez y apareció en el catálogo al buscarlo por título. | Aprobada | Base desechable; sin captura |
+| 2026-11-30 | CRUD-02 | HTTP/PDO, PHP 8.2.12 / MariaDB 10.4.32 | No aplica | El alta sin título mostró un error de campo obligatorio y no aumentó el número de eventos. | Aprobada | Base desechable; sin captura |
+| 2026-11-30 | CRUD-03 | HTTP/PDO, PHP 8.2.12 / MariaDB 10.4.32 | No aplica | Se actualizaron título y descripción del evento desechable; los nuevos datos aparecieron en el detalle y en el catálogo, con un único registro. | Aprobada | Base desechable; sin captura |
+| 2026-11-30 | CRUD-04 | HTTP/PDO, PHP 8.2.12 / MariaDB 10.4.32 | No aplica | Se rechazó el precio fuera del máximo y se conservaron los valores guardados antes del intento. | Aprobada | Base desechable; sin captura |
+| 2026-11-30 | CRUD-05 | HTTP/PDO, PHP 8.2.12 / MariaDB 10.4.32 | No aplica | El GET mostró la confirmación sin borrar; el POST con token CSRF eliminó el evento desechable y su inscripción asociada mediante la relación de cascada. | Aprobada | Base desechable; sin captura |
+
 ### Plantilla para nuevas ejecuciones
 
 | Fecha | ID | Método / navegador y versión | Viewport | Resultado observado | Estado | Evidencia |
@@ -210,12 +229,11 @@ una imagen que no corresponda a la ejecución descrita.
 
 ## Cobertura pendiente y bloqueos conocidos
 
-- Los casos están diseñados, pero la matriz funcional de este documento aún no
-  está completa: se registraron los smoke tests HTTP indicados arriba; siguen
-  pendientes las interacciones visuales y los casos no ejecutados de la tabla.
-- La ruta de baja ya existe; la prueba CRUD-05 sigue pendiente y solo debe
-  ejecutarse con un evento y una base de datos desechables, porque eliminar un
-  evento también elimina sus inscripciones asociadas.
+- CAT-06 y CRUD-01–CRUD-05 se aprobaron mediante HTTP/PDO en una copia y una
+  base de datos desechables. No son pruebas visuales ni cross-browser; siguen
+  pendientes las interacciones de navegador y los demás casos no ejecutados.
+- CRUD-05 confirmó que la baja elimina las inscripciones asociadas; repetir
+  esta comprobación solo con un evento y una base de datos desechables.
 - La integración de multimedia no está terminada: existen archivos de vídeo en
   `assets/video/`, pero no se encontraron elementos `<audio>`/`<video>` en las
   vistas. Los casos de audio, vídeo y animación no se consideran aprobados.

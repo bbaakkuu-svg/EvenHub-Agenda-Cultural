@@ -3,6 +3,7 @@
 **Corte:** 2026-11-30
 **Rama revisada:** `feature/Documentation,-QA,-DevOps-&-Delivery-(Transversal)`
 **Commit sincronizado con `develop`:** `fd98f07`
+**Commit de rama revisado:** `33aba60` (coincide con la rama remota al revisar)
 
 Esta revisión contrasta los entregables disponibles, el estado del repositorio
 y las comprobaciones que se pudieron ejecutar. No sustituye la rúbrica oficial
@@ -35,7 +36,7 @@ La columna de estado evalúa la evidencia observable, no predice la calificació
 | Módulo / criterio documentado | Evidencia encontrada | Estado y brecha |
 |---|---|---|
 | **DWC — Cliente**: validación, DOM, preferencias y estructura JavaScript | `public/js/validator.js`, `public/js/dom-interactions.js`, `public/js/cookies.js` y `public/js/EventAgendaManager.js`; los cuatro archivos pasan `node --check`. | Implementación presente. No se encontró una suite automatizada de JavaScript ni una rúbrica oficial con ponderaciones para puntuar cada resultado. |
-| **DWS — Servidor y persistencia**: PHP, formularios, PDO y operaciones de negocio | `src/Database.php`, controladores y modelos; 42 archivos PHP pasan `php -l`. El registro de QA contiene pruebas HTTP de catálogo, detalle e inscripción y pruebas aisladas del flujo de pago presencial. | Evidencia técnica presente. Las pruebas CRUD de alta, edición y baja aún están pendientes; gestión permite consultar reservas pendientes de pago, pero no ofrece un historial completo de asistentes. |
+| **DWS — Servidor y persistencia**: PHP, formularios, PDO y operaciones de negocio | `src/Database.php`, controladores y modelos; 44 archivos PHP pasan `php -l`. El registro de QA incluye pruebas HTTP de catálogo, detalle, inscripción, pago presencial y CRUD-01–CRUD-05 en una copia y base desechables. | Evidencia técnica presente. Las operaciones CRUD y sus validaciones negativas pasaron a nivel HTTP/PDO; no equivalen a revisión visual. Gestión permite consultar reservas pendientes de pago, pero no ofrece un historial completo de asistentes. |
 | **DIW — Diseño y responsive**: guía visual y estilos adaptables | `docs/diseno.md`, `public/css/styles.css`, tema alternativo y capturas reales de portada en Chrome y Edge, en tres viewports. | Portada comprobada sin desbordamiento horizontal. Catálogo, detalle y formulario necesitan revisión visual; Firefox no está instalado. |
 | **DIW — Preparación e interacción multimedia** | Inventario en `docs/multimedia.md` y archivos de imagen/vídeo bajo `assets/`. | Parcial: no hay reproductor de audio/vídeo integrado ni evidencia de reproducción; falta validar procedencia/licencias y las pruebas multimedia. |
 | **Entrega y puesta en marcha** | `docs/instalacion.md`; prueba de clonación y arranque descrita más abajo. | Verificado en este entorno local. |
@@ -90,8 +91,9 @@ retener aforo y evita depender de un cobro online. Aun así, hace falta una
 operativa real de taquilla que permita registrar pagos dentro del plazo.
 
 La implementación se verificó en la base de datos de prueba aislada descrita
-en `docs/pruebas.md`; los cambios funcionales siguen en el árbol de trabajo y
-no forman parte del commit `fd98f07` auditado ni de una entrega desplegada.
+en `docs/pruebas.md` y se integró en la rama documental mediante el commit
+`a915e01`, posterior al corte `fd98f07`. Esta revisión no acredita un despliegue
+en producción.
 
 ### Requisitos y límites antes de desplegar
 
@@ -136,15 +138,16 @@ de producción.
 - La rama sigue el prefijo `feature/` y contiene commits descriptivos. El
   commit `fd98f07` integra el `develop` actual mediante merge, sin conflictos
   pendientes.
-- En el corte del commit `fd98f07`, el diff contra `develop` se limitaba a
-  documentación y evidencias visuales. Después de esa auditoría, el árbol de
-  trabajo recibió los cambios funcionales del flujo de pago presencial y su
-  documentación; siguen sin commit ni publicación.
-- No se encontró un PR abierto para esta rama al hacer la revisión.
-- Se revisaron 84 rutas versionadas. No aparecen `config/config.php`,
-  archivos `.env`, `.DS_Store`, `Thumbs.db`, logs, temporales, respaldos ni
-  archivos `.pem`/`.key`. `config/config.php` y `scratch/` están ignorados por
-  Git en la copia local.
+- Los cambios del flujo de pago presencial están comprometidos en `a915e01`;
+  la navegación del calendario, en `33aba60`. En la revisión, `HEAD` coincidía
+  con `origin/feature/Documentation,-QA,-DevOps-&-Delivery-(Transversal)`.
+- GitHub mostraba cero PR abiertos en el repositorio al revisar. El cambio
+  local previo a esta actualización era únicamente un comentario en
+  `src/Database.php`; se preserva y no afecta a la ejecución.
+- Se revisaron las 90 rutas versionadas actuales. No hay rutas versionadas para
+  `config/config.php`, `.env`, `.DS_Store`, `Thumbs.db`, logs, temporales,
+  respaldos ni archivos `.pem`/`.key`; `config/config.php` y `scratch/` están
+  ignorados por Git en la copia local.
 - Las contraseñas de demostración están documentadas y sus hashes bcrypt
   corresponden a `admin123` y `cultura2026`; son solo para instalaciones
   locales de prueba y deben cambiarse antes de publicar una instancia.
@@ -153,11 +156,11 @@ de producción.
 
 | Issue | Estado de aceptación observado | Siguiente paso |
 |---|---|---|
-| **#22 — Plan y registro de pruebas** | Parcial. Casos y pruebas HTTP documentados; hay capturas de portada en Chrome y Edge. Faltan CRUD, Firefox, revisión visual de otras páginas y reproducción multimedia. | Mantener abierta; completar después de disponer de las funciones multimedia de #19/#20 y de los navegadores/casos pendientes. |
+| **#22 — Plan y registro de pruebas** | Parcial. CAT-06 y CRUD-01–CRUD-05 pasaron mediante HTTP/PDO en entorno desechable; hay capturas de portada en Chrome y Edge. Faltan Firefox, revisión visual de otras páginas y reproducción multimedia. | Mantener abierta; completar la matriz visual/cross-browser y las pruebas multimedia dependientes de #19/#20. |
 | **#23 — Instalación** | Criterios de la guía cubiertos y arranque desde clon limpio comprobado. | Se puede cerrar después de integrar el cambio. |
 | **#24 — Guía y modelo de datos** | Parcial. Guía, entidades y diagrama incluidos; no existe filtro de fecha en servidor ni historial completo de inscripciones. La gestión individual añadida en la rama local solo cubre reservas pendientes de pago. | Mantener abierta hasta que el producto cubra esos flujos o se ajuste formalmente su alcance. |
 | **#25 — README** | Criterios cubiertos: título, descripción modular, requisitos, índice, autoría y situación de licencia. | Se puede cerrar después de integrar el cambio. |
-| **#26 — Auditoría transversal** | Parcial. Clon limpio, arranque, historial y limpieza comprobados. El hallazgo de reservas impagadas tiene una respuesta funcional implementada y probada en la rama local, aún no publicada; falta la rúbrica oficial con puntuaciones. | Solicitar/añadir la rúbrica docente para completar la comprobación y revisar la implementación al integrarla. |
+| **#26 — Auditoría transversal** | Parcial. Clon limpio, arranque, historial y limpieza comprobados; la política de reservas de pago está integrada en `a915e01` y tiene pruebas aisladas documentadas. No se encontró la rúbrica docente con puntuaciones. | Solicitar la rúbrica oficial y contrastar criterio por criterio sin inferir notas. |
 | **#27 — Defensa** | Guion, justificaciones y ejemplos de commits preparados; el equipo debe confirmar las atribuciones y ensayar las respuestas. | Mantener abierta hasta confirmar autoría y completar el ensayo individual/grupal. |
 
 ## Orden recomendado
@@ -168,6 +171,6 @@ de producción.
 3. Conseguir la rúbrica oficial y completar #26 sin inferir puntuaciones.
 4. Confirmar con cada integrante las atribuciones y ensayar #27.
 5. Resolver las carencias funcionales de #24 y las dependencias multimedia
-   antes de completar #22; después ejecutar y registrar los casos restantes.
+   de #19/#20; completar después la matriz visual y los casos restantes de #22.
 6. Eliminar la rama solo después de que su PR se haya fusionado y las tareas
    abiertas estén preservadas en sus issues.
