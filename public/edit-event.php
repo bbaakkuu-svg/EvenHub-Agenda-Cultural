@@ -342,7 +342,7 @@ require_once __DIR__ . '/../views/layout/header.php';
 
                     <tr>
 
-                        <td><?= htmlspecialchars($eventoItem['id']) ?></td>
+                        <td><?= e((string) $eventoItem['id']) ?></td>
                         <td><?= htmlspecialchars($eventoItem['titulo']) ?></td>
                         <td><?= date('d/m/Y', strtotime($eventoItem['fecha'])) ?></td>
                         <td><?= substr($eventoItem['hora'], 0, 5) ?></td>

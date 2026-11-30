@@ -73,7 +73,7 @@ require_once __DIR__ . '/../views/layout/header.php';
                     <h2 class="h5 fw-bold mb-1"><i class="bi bi-building me-1" aria-hidden="true"></i> Espacios Abiertos</h2>
                     <p class="fs-sm text-white-50 mb-0">
                         <?php if ($errorEspacios === null): ?>
-                            <?= count($espacios) ?> <?= count($espacios) === 1 ? 'recinto municipal' : 'recintos municipales' ?> con aforos controlados y reservas gratuitas o a precios populares.
+                            <?= count($espacios) ?> recintos municipales con aforos controlados y reservas gratuitas o a precios populares.
                         <?php else: ?>
                             Consulta los espacios municipales y sus aforos en la sección inferior.
                         <?php endif; ?>
