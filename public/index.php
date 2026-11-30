@@ -1,3 +1,4 @@
+
 <?php
 /**
  * FLOCK — Agenda Cultural Municipal
@@ -9,6 +10,36 @@ require_once __DIR__ . '/../config/config.php';
 $pageTitle = 'Agenda Cultural y Calendario de Eventos';
 $activeNav = 'home';
 
+// CONSULTAMOS LOS EVENTOS JUNTO CON SU CATEGORÍA Y ESPACIO
+$sql = "SELECT
+            eventos.id,
+            eventos.titulo,
+            eventos.descripcion,
+            eventos.fecha,
+            eventos.hora,
+            eventos.aforo_total,
+            eventos.precio,
+            categorias.id AS categoria_id,
+            categorias.nombre AS categoria,
+            categorias.color_badge,
+            espacios_municipales.nombre AS espacio
+        FROM eventos
+        INNER JOIN categorias ON eventos.categoria_id = categorias.id
+        INNER JOIN espacios_municipales ON eventos.espacio_id = espacios_municipales.id
+        ORDER BY eventos.fecha, eventos.hora";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute();
+$eventos = $stmt->fetchAll();
+
+// ASIGNAMOS UNA IMAGEN SEGÚN EL ID DE LA CATEGORÍA
+$imagenesCategorias = [
+    1 => '../assets/img/evento-festivales.webp',
+    2 => '../assets/img/evento-cineforum.webp',
+    3 => '../assets/img/evento-musica.webp',
+    4 => '../assets/img/evento-arte-urbano.webp',
+    5 => '../assets/img/evento-charlas.webp'
+];
 
 require_once __DIR__ . '/../views/layout/header.php';
 ?>
@@ -24,8 +55,6 @@ require_once __DIR__ . '/../views/layout/header.php';
                 <div class="d-flex flex-wrap gap-2">
                     <a href="#catalogo" class="btn btn-flock-accent btn-lg px-4">Ver Próximos Eventos</a>
                     <a href="#calendario" class="btn btn-outline-light btn-lg px-4">Calendario del Mes</a>
-                <!-- BOTON QUE TENEMOS QUE ELIMINAR -->
-                    <a href="create-event.php" class="btn btn-outline-light btn-lg px-4">Crear evento</a>
                     <a href="edit-event.php" class="btn btn-outline-light btn-lg px-4">Gestionar eventos</a>
                 </div>
             </div>
@@ -155,87 +184,86 @@ require_once __DIR__ . '/../views/layout/header.php';
             </form>
         </div>
 
-        <!-- Rejilla Responsive de Tarjetas (Bootstrap: col-12 col-md-6 col-lg-4) -->
+        <!-- Rejilla Responsive de Tarjetas -->
         <div class="row g-4">
-            <!-- Tarjeta 1: Festival -->
-            <div class="col-12 col-md-6 col-lg-4">
-                <article class="event-card">
-                    <div class="event-card-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&auto=format&fit=crop&q=80" alt="Festival Urbano de Otoño" class="event-card-img">
-                        <div class="position-absolute top-0 start-0 p-3">
-                            <span class="badge-category" style="background-color: #e63946;">Festivales</span>
-                        </div>
-                        <div class="position-absolute bottom-0 end-0 p-3">
-                            <span class="badge-price">Gratuito</span>
-                        </div>
-                    </div>
-                    <div class="p-3 d-flex flex-column flex-grow-1">
-                        <h3 class="h5 fw-bold mb-2">Festival Urbano de Otoño</h3>
-                        <p class="text-muted fs-sm mb-3 flex-grow-1">Música en directo, creadores emergentes locales y actividades comunitarias al aire libre.</p>
-                        <div class="fs-xs text-secondary mb-3 d-flex flex-column gap-1">
-                            <span><i class="bi bi-calendar3 me-1" aria-hidden="true"></i> <strong>20 de Noviembre 2026</strong> — 18:00h</span>
-                            <span><i class="bi bi-geo-alt me-1" aria-hidden="true"></i> Plaza de las Artes</span>
-                            <span><i class="bi bi-people me-1" aria-hidden="true"></i> <strong>320 plazas disponibles</strong> (de 400)</span>
-                        </div>
-                        <a href="evento.php?id=1" class="btn btn-flock-accent w-100 text-center">Detalles e Inscripción</a>
-                    </div>
-                </article>
-            </div>
 
-            <!-- Tarjeta 2: Cinefórum -->
-            <div class="col-12 col-md-6 col-lg-4">
-                <article class="event-card">
-                    <div class="event-card-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&auto=format&fit=crop&q=80" alt="Ciclo Cine Social" class="event-card-img">
-                        <div class="position-absolute top-0 start-0 p-3">
-                            <span class="badge-category" style="background-color: #457b9d;">Cinefórum</span>
-                        </div>
-                        <div class="position-absolute bottom-0 end-0 p-3">
-                            <span class="badge-price">Gratuito</span>
-                        </div>
-                    </div>
-                    <div class="p-3 d-flex flex-column flex-grow-1">
-                        <h3 class="h5 fw-bold mb-2">Ciclo Cine Social: "Voces Vecinales"</h3>
-                        <p class="text-muted fs-sm mb-3 flex-grow-1">Proyección del documental y mesa redonda posterior con asociaciones locales.</p>
-                        <div class="fs-xs text-secondary mb-3 d-flex flex-column gap-1">
-                            <span><i class="bi bi-calendar3 me-1" aria-hidden="true"></i> <strong>21 de Noviembre 2026</strong> — 19:30h</span>
-                            <span><i class="bi bi-geo-alt me-1" aria-hidden="true"></i> Cinefórum Central</span>
-                            <span><i class="bi bi-people me-1" aria-hidden="true"></i> <strong>65 plazas disponibles</strong> (de 80)</span>
-                        </div>
-                        <a href="evento.php?id=2" class="btn btn-flock-accent w-100 text-center">Detalles e Inscripción</a>
-                    </div>
+            <?php foreach ($eventos as $evento): ?>
 
-                    <div class="position-absolute bottom-0 end-0 p-3">
-                        <span class="badge-price">
-                            <?= $evento['precio'] == 0
-                                ? 'Gratuito'
-                                : number_format($evento['precio'], 2, ',', '.') . ' €' ?>
-                        </span>
-                    </div>
-                    <div class="p-3 d-flex flex-column flex-grow-1">
-                        <h3 class="h5 fw-bold mb-2">Noche de Música Acústica Emergente</h3>
-                        <p class="text-muted fs-sm mb-3 flex-grow-1">Concierto íntimo con tres cantautores y bandas locales en formato desenchufado.</p>
-                        <div class="fs-xs text-secondary mb-3 d-flex flex-column gap-1">
-                            <span><i class="bi bi-calendar3 me-1" aria-hidden="true"></i> <strong>22 de Noviembre 2026</strong> — 20:00h</span>
-                            <span><i class="bi bi-geo-alt me-1" aria-hidden="true"></i> Espacio Joven "La Nave"</span>
-                            <span><i class="bi bi-people me-1" aria-hidden="true"></i> <strong>85 plazas disponibles</strong> (de 100)</span>
+                <?php
+                // OBTENEMOS LA IMAGEN SEGÚN LA CATEGORÍA DEL EVENTO
+                $imagenEvento = $imagenesCategorias[$evento['categoria_id']]
+                    ?? '../assets/img/papafox-monkey-3507317_1920.jpg';
+                ?>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <article class="event-card">
+
+                        <div class="event-card-img-wrapper">
+
+                            <img src="<?= htmlspecialchars($imagenEvento) ?>"
+                                 alt="<?= htmlspecialchars($evento['titulo']) ?>"
+                                 class="event-card-img">
+
+                            <div class="position-absolute top-0 start-0 p-3">
+                                <span class="badge-category"
+                                      style="background-color: <?= htmlspecialchars($evento['color_badge']) ?>;">
+                                    <?= htmlspecialchars($evento['categoria']) ?>
+                                </span>
+                            </div>
+
+                            <div class="position-absolute bottom-0 end-0 p-3">
+                                <span class="badge-price">
+                                    <?= $evento['precio'] == 0
+                                        ? 'Gratuito'
+                                        : number_format($evento['precio'], 2, ',', '.') . ' €' ?>
+                                </span>
+                            </div>
+
                         </div>
-                        <a href="evento.php?id=3" class="btn btn-flock-accent w-100 text-center">Detalles e Inscripción</a>
-                    </div>
 
-                    <a href="evento.php?id=<?= $evento['id'] ?>"
-                       class="btn btn-flock-accent w-100 text-center">
-                        Detalles e Inscripción
-                    </a>
+                        <div class="p-3 d-flex flex-column flex-grow-1">
 
+                            <h3 class="h5 fw-bold mb-2">
+                                <?= htmlspecialchars($evento['titulo']) ?>
+                            </h3>
+
+                            <p class="text-muted fs-sm mb-3 flex-grow-1">
+                                <?= htmlspecialchars($evento['descripcion']) ?>
+                            </p>
+
+                            <div class="fs-xs text-secondary mb-3 d-flex flex-column gap-1">
+
+                                <span>
+                                    <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>
+                                    <strong><?= date('d/m/Y', strtotime($evento['fecha'])) ?></strong>
+                                    — <?= substr($evento['hora'], 0, 5) ?>h
+                                </span>
+
+                                <span>
+                                    <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>
+                                    <?= htmlspecialchars($evento['espacio']) ?>
+                                </span>
+
+                                <span>
+                                    <i class="bi bi-people me-1" aria-hidden="true"></i>
+                                    <strong><?= $evento['aforo_total'] ?> plazas</strong>
+                                </span>
+
+                            </div>
+
+                            <a href="evento.php?id=<?= $evento['id'] ?>"
+                               class="btn btn-flock-accent w-100 text-center">
+                                Detalles e Inscripción
+                            </a>
+
+                        </div>
+
+                    </article>
                 </div>
 
-            </article>
+            <?php endforeach; ?>
+
         </div>
-
-    <?php endforeach; ?>
-
-</div>
     </section>
 </div>
 
