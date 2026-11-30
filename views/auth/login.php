@@ -83,14 +83,15 @@ declare(strict_types=1);
                         </button>
                     </form>
 
-                    <!-- Aviso de credenciales de prueba para evaluadores -->
-                    <div class="mt-4 p-3 bg-light rounded-3 border fs-xs text-muted">
-                        <strong class="text-dark d-block mb-1"><i class="bi bi-key me-1" aria-hidden="true"></i> Credenciales de demostración:</strong>
-                        <ul class="list-unstyled mb-0 ps-1">
-                            <li>• <strong>admin</strong> / <code>admin123</code> (Rol Administrador General)</li>
-                            <li>• <strong>gestor_cultura</strong> / <code>cultura2026</code> (Rol Técnica de Cultura)</li>
-                        </ul>
-                    </div>
+                    <?php if (defined('APP_DEBUG') && APP_DEBUG): ?>
+                        <div class="mt-4 p-3 bg-light rounded-3 border fs-xs text-muted">
+                            <strong class="text-dark d-block mb-1"><i class="bi bi-key me-1" aria-hidden="true"></i> Credenciales de demostración:</strong>
+                            <ul class="list-unstyled mb-0 ps-1">
+                                <li>• <strong>admin</strong> / <code>admin123</code> (Rol Administrador General)</li>
+                                <li>• <strong>gestor_cultura</strong> / <code>cultura2026</code> (Rol Técnica de Cultura)</li>
+                            </ul>
+                        </div>
+                    <?php endif; ?>
 
                     <div class="text-center mt-3">
                         <a href="index.php" class="text-decoration-none fs-xs text-muted">

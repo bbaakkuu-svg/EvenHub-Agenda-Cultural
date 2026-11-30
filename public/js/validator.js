@@ -9,9 +9,9 @@
 
 const FlockValidator = (() => {
     const REGEX = {
-        nombre: /^[a-zA-ZÀ-ÿ\u00f1\u00d1\s'.-]{2,100}$/,
+        nombre: /^[\p{L}\p{M}][\p{L}\p{M} .'-]{1,99}$/u,
         email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-        telefono: /^[0-9+\s()-]{6,20}$/,
+        telefono: /^\+?[0-9\s().-]{7,20}$/,
         soloDigitos: /\d/g,
         hora: /^([01]\d|2[0-3]):[0-5]\d$/
     };
@@ -113,24 +113,24 @@ const FlockValidator = (() => {
                     return 'El teléfono de contacto es obligatorio.';
                 }
                 const digitos = (valor.match(REGEX.soloDigitos) || []).length;
-                if (!REGEX.telefono.test(valor) || digitos < 6) {
-                    return 'Introduce un teléfono válido con al menos 6 dígitos.';
+                if (!REGEX.telefono.test(valor) || digitos < 7) {
+                    return 'Introduce un teléfono válido con al menos 7 dígitos.';
                 }
                 return '';
             }
 
             case 'plazas': {
-                const plazas = Number.parseInt(valor, 10);
+                const plazas = Number(valor);
                 const maxPlazas = Number.parseInt(campo.dataset.maxPlazas || '5', 10);
-                if (Number.isNaN(plazas) || plazas < 1 || plazas > maxPlazas) {
+                if (!Number.isInteger(plazas) || plazas < 1 || plazas > maxPlazas) {
                     return `Selecciona un número de plazas válido (entre 1 y ${maxPlazas}).`;
                 }
                 return '';
             }
 
             case 'observaciones':
-                if (valor.length > 500) {
-                    return 'Las observaciones no pueden superar los 500 caracteres.';
+                if (valor.length > 1000) {
+                    return 'Las observaciones no pueden superar los 1000 caracteres.';
                 }
                 return '';
 
@@ -147,26 +147,31 @@ const FlockValidator = (() => {
 
         switch (campo.name) {
             case 'titulo':
-                if (valor.length < 3 || valor.length > 150) {
-                    return 'El título debe tener entre 3 y 150 caracteres.';
+                if (valor === '') {
+                    return 'El título es obligatorio.';
+                }
+                if (valor.length > 150) {
+                    return 'El título no puede superar los 150 caracteres.';
                 }
                 return '';
 
             case 'descripcion':
-                if (valor.length < 10) {
-                    return 'La descripción debe tener al menos 10 caracteres.';
+                if (valor === '') {
+                    return 'La descripción es obligatoria.';
                 }
                 return '';
 
-            case 'fecha': {
+            case 'fecha':
+            case 'fechaHora': {
                 if (valor === '') {
                     return 'La fecha del evento es obligatoria.';
                 }
-                const hoy = new Date();
-                hoy.setHours(0, 0, 0, 0);
-                const fechaEvento = new Date(`${valor}T00:00:00`);
-                if (Number.isNaN(fechaEvento.getTime()) || fechaEvento < hoy) {
-                    return 'La fecha del evento debe ser igual o posterior a hoy.';
+                const fechaEvento = new Date(valor);
+                const fechaOriginalPasadaSinCambios = campo.dataset.originalDate !== undefined
+                    && valor === campo.dataset.originalDate;
+                if (Number.isNaN(fechaEvento.getTime())
+                    || (fechaEvento <= new Date() && !fechaOriginalPasadaSinCambios)) {
+                    return 'La fecha y hora del evento deben ser futuras.';
                 }
                 return '';
             }
@@ -177,9 +182,10 @@ const FlockValidator = (() => {
                 }
                 return '';
 
-            case 'aforo_total': {
-                const aforo = Number.parseInt(valor, 10);
-                if (Number.isNaN(aforo) || aforo < 1) {
+            case 'aforo_total':
+            case 'aforo': {
+                const aforo = Number(valor);
+                if (!Number.isInteger(aforo) || aforo < 1) {
                     return 'El aforo debe ser un número entero mayor que 0.';
                 }
                 return '';
@@ -187,16 +193,22 @@ const FlockValidator = (() => {
 
             case 'precio': {
                 if (valor === '') {
-                    return '';
+                    return 'El precio del evento es obligatorio.';
                 }
                 const precio = Number.parseFloat(valor);
-                if (Number.isNaN(precio) || precio < 0) {
-                    return 'El precio no puede ser negativo.';
+                if (!/^\d+(\.\d{1,2})?$/.test(valor)
+                    || Number.isNaN(precio)
+                    || precio < 0
+                    || precio > 9999.99) {
+                    return 'Introduce un precio entre 0 y 9999.99, con un máximo de dos decimales.';
                 }
                 return '';
             }
 
             default:
+                if (campo.required && valor === '') {
+                    return 'Este campo es obligatorio.';
+                }
                 return '';
         }
     }

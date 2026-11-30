@@ -69,29 +69,47 @@ fecha, resultado observado y evidencia al ejecutar cada caso.
 | INS-03 | Enviar datos válidos y reservar una plaza en la base de pruebas. | Se crea una sola reserva y se muestra su localizador de confirmación. | Aprobada (HTTP) | Registro INS-03 |
 | INS-04 | Preparar un evento de prueba con una plaza libre y enviar una solicitud de dos plazas. | La operación se rechaza por aforo insuficiente y el número de reservas no aumenta. | Aprobada (HTTP) | Registro INS-04 |
 | INS-05 | Reutilizar un token CSRF inválido o caducado al enviar una inscripción. | El servidor rechaza el envío y muestra el aviso de sesión/token no válido. | Aprobada (HTTP, token inválido) | Registro INS-05 |
-| CRUD-01 | Crear un evento con datos válidos y volver a consultarlo en el listado. | El evento queda guardado una vez y sus datos se muestran correctamente. | Bloqueada | #9: completar el flujo de alta |
+| CRUD-01 | Crear un evento con datos válidos y volver a consultarlo en el listado. | El evento queda guardado una vez y sus datos se muestran correctamente. | Pendiente | Ruta `create-event.php` disponible; falta ejecutar en base desechable |
 | CRUD-02 | Intentar el alta con campos obligatorios o valores fuera de rango. | El alta se rechaza con errores comprensibles y sin insertar datos. | Pendiente | — |
 | CRUD-03 | Editar un evento existente y comprobar el cambio en detalle/listado. | Se guarda el cambio una sola vez y se conservan los datos no modificados. | Pendiente | — |
 | CRUD-04 | Intentar una edición con datos inválidos. | Se rechaza la edición y el registro conserva sus datos previos. | Pendiente | — |
-| CRUD-05 | Eliminar/cancelar un evento con confirmación; después consultar sus reservas relacionadas. | La acción requiere confirmación y mantiene la integridad esperada de los datos. | Bloqueada | #10: no se encontró aún un flujo de baja disponible |
+| CRUD-05 | Eliminar un evento de prueba con confirmación y comprobar sus inscripciones relacionadas. | La acción requiere confirmación y elimina solo los datos asociados al evento desechable. | Pendiente | Ruta `eliminar-evento.php` disponible; probar solo en una base desechable porque elimina inscripciones |
 
 ## Matriz responsive y cross-browser
 
 Ejecutar los casos visuales y funcionales aplicables en cada combinación.
 Registrar versión exacta del navegador, sistema operativo, resultado y ruta de
-la captura. Todas las combinaciones están pendientes; no se han realizado
-capturas de esta matriz todavía.
+la captura. El diseño responsive está integrado (#17), pero todas las
+combinaciones de esta matriz siguen pendientes; todavía no hay capturas.
 
 | Navegador | Smartphone 390 × 844 | Tablet 768 × 1024 | Escritorio 1366 × 768 | Versión |
 |---|---|---|---|---|
-| Chrome | Pendiente | Pendiente | Pendiente | Pendiente |
-| Firefox | Pendiente | Pendiente | Pendiente | Pendiente |
-| Edge | Pendiente | Pendiente | Pendiente | Pendiente |
+| Chrome | Portada capturada; revisión visual pendiente | Portada capturada; revisión visual pendiente | Portada capturada; revisión visual pendiente | 158.0.8127.37 |
+| Firefox | No ejecutada | No ejecutada | No ejecutada | No instalado en el entorno |
+| Edge | Portada capturada; revisión visual pendiente | Portada capturada; revisión visual pendiente | Portada capturada; revisión visual pendiente | 158.0.4370.45 |
+
+### Capturas responsive de portada — 2026-11-30
+
+Se capturó la portada real servida por Apache en Chrome y Edge, usando las tres
+resoluciones de la matriz. En ambas pruebas el ancho del documento no superó
+el viewport configurado. Las capturas son evidencia de la portada, no una
+aprobación visual de toda la aplicación: el catálogo, el detalle, el formulario
+de inscripción y las interacciones todavía necesitan revisión. Firefox no está
+instalado, por lo que no se marca como probado.
+
+| Fecha | ID | Navegador / entorno | Viewport | Resultado observado | Estado | Evidencia |
+|---|---|---|---|---|---|---|
+| 2026-11-30 | RESP-01 | Chrome 158.0.8127.37, Windows | 390 × 844 | Portada renderizada; ancho del documento igual al viewport, sin desbordamiento horizontal. | Aprobada (portada) | [Captura](img/pruebas/HOME_Chrome_390x844.png) |
+| 2026-11-30 | RESP-02 | Chrome 158.0.8127.37, Windows | 768 × 1024 | Portada renderizada; ancho del documento no supera el viewport. | Aprobada (portada) | [Captura](img/pruebas/HOME_Chrome_768x1024.png) |
+| 2026-11-30 | RESP-03 | Chrome 158.0.8127.37, Windows | 1366 × 768 | Portada renderizada; ancho del documento no supera el viewport. | Aprobada (portada) | [Captura](img/pruebas/HOME_Chrome_1366x768.png) |
+| 2026-11-30 | RESP-04 | Edge 158.0.4370.45, Windows | 390 × 844 | Portada renderizada; ancho del documento igual al viewport, sin desbordamiento horizontal. | Aprobada (portada) | [Captura](img/pruebas/HOME_Edge_390x844.png) |
+| 2026-11-30 | RESP-05 | Edge 158.0.4370.45, Windows | 768 × 1024 | Portada renderizada; ancho del documento no supera el viewport. | Aprobada (portada) | [Captura](img/pruebas/HOME_Edge_768x1024.png) |
+| 2026-11-30 | RESP-06 | Edge 158.0.4370.45, Windows | 1366 × 768 | Portada renderizada; ancho del documento no supera el viewport. | Aprobada (portada) | [Captura](img/pruebas/HOME_Edge_1366x768.png) |
 
 En cada combinación revisar, como mínimo, navegación, catálogo, detalle y
 formulario de inscripción: sin desbordamiento horizontal, controles legibles y
-operables, contenido completo y navegación funcional. Ejecutar esta matriz
-cuando el responsive esté integrado (#17).
+operables, contenido completo y navegación funcional. Registrar por separado
+cada resultado; una prueba HTTP no sustituye una comprobación visual.
 
 ## Multimedia e interacción visual
 
@@ -152,11 +170,16 @@ una imagen que no corresponda a la ejecución descrita.
 - Los casos están diseñados, pero la matriz funcional de este documento aún no
   está completa: se registraron los smoke tests HTTP indicados arriba; siguen
   pendientes las interacciones visuales y los casos no ejecutados de la tabla.
-- La baja está bloqueada hasta que #10 proporcione un flujo comprobable.
+- La ruta de baja ya existe; la prueba CRUD-05 sigue pendiente y solo debe
+  ejecutarse con un evento y una base de datos desechables, porque eliminar un
+  evento también elimina sus inscripciones asociadas.
 - La integración de multimedia no está terminada: existen archivos de vídeo en
   `assets/video/`, pero no se encontraron elementos `<audio>`/`<video>` en las
   vistas. Los casos de audio, vídeo y animación no se consideran aprobados.
-- La matriz de navegador/viewport y las capturas quedan pendientes hasta que
-  las funcionalidades responsive y multimedia necesarias estén integradas.
-- Las respuestas HTTP de una prueba automatizada o del servidor local no
-  sustituyen la comprobación visual en los tres navegadores solicitados.
+- La matriz visual contiene capturas de la portada en Chrome y Edge; falta
+  Firefox (no instalado) y revisar visualmente catálogo, detalle y formulario
+  de inscripción. La funcionalidad responsive ya está integrada.
+- Las respuestas HTTP y las capturas de la portada no sustituyen la
+  comprobación visual y funcional completa en los tres navegadores solicitados.
+- #22 permanece abierta: los casos multimedia siguen bloqueados por #19/#20,
+  además de la cobertura visual y los casos funcionales pendientes.

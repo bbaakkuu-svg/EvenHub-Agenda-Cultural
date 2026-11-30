@@ -17,6 +17,7 @@ try {
 } catch (Throwable $ex) {
     error_log('[FLOCK-Categorias] ' . $ex->getMessage());
     $error = 'No fue posible cargar las categorías en este momento.';
+    http_response_code(500);
 }
 
 $pageTitle = 'Categorías Culturales';

@@ -9,6 +9,13 @@ declare(strict_types=1);
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/helpers.php';
 
+try {
+    require_once __DIR__ . '/../config/config.php';
+} catch (Throwable $ex) {
+    error_log('[FLOCK Configuración] ' . $ex->getMessage());
+    $errorConfiguracion = true;
+}
+
 iniciarSesionSegura();
 
 if (estaAutenticado()) {
@@ -16,7 +23,11 @@ if (estaAutenticado()) {
     exit;
 }
 
-$error = $_SESSION['flash_error'] ?? null;
+$error = $_SESSION['flash_error'] ?? (
+    !empty($errorConfiguracion)
+        ? 'No se pudo cargar la configuración de la aplicación.'
+        : null
+);
 $aviso = $_SESSION['flash_aviso'] ?? null;
 unset($_SESSION['flash_error'], $_SESSION['flash_aviso']);
 

@@ -1,174 +1,142 @@
 <?php
 declare(strict_types=1);
-
-/**
- * FLOCK — Agenda Cultural Municipal
- * Vista del Formulario de Inscripción (views/inscripciones/formulario.php)
- *
- * Variables disponibles desde public/inscribirse.php:
- * @var array<string, mixed> $evento
- * @var int $plazasDisponibles
- * @var bool $estaAgotado
- * @var array<int, string> $errores
- * @var array{nombre: string, email: string, telefono: string, plazas: int, observaciones: string} $formData
- * @var string $csrfToken
- */
-
-$maxPlazasSeleccionables = min(5, max(1, $plazasDisponibles));
-$colorBadge = !empty($evento['color_badge']) ? $evento['color_badge'] : '#1d3557';
 ?>
 
 <div class="container my-4">
-    <nav class="mb-4" aria-label="Navegación de retorno">
+    <nav class="mb-4" aria-label="Navegación de migas">
         <a href="evento.php?id=<?= (int) $evento['id'] ?>" class="btn btn-outline-secondary btn-sm">
-            ← Volver al detalle del evento
+            ← Volver al evento
         </a>
     </nav>
 
-    <div class="row g-4">
-        <!-- Formulario de Inscripción -->
+    <div class="row justify-content-center">
         <div class="col-12 col-lg-8">
-            <div class="card border rounded-3 bg-white">
+            <section class="card border-0 shadow-sm rounded-4">
                 <div class="card-body p-4 p-md-5">
-                    <div class="mb-4">
-                        <span class="badge text-white fw-semibold mb-2" style="background-color: <?= e($colorBadge) ?>;">
-                            <?= e($evento['categoria']) ?>
-                        </span>
-                        <h1 class="h3 fw-bold text-flock-primary mb-1">Reserva de Plazas</h1>
-                        <p class="text-muted mb-0">
-                            Actividad: <strong><?= e($evento['titulo']) ?></strong>
-                        </p>
-                    </div>
+                    <h1 class="h3 fw-bold text-flock-primary mb-2">Inscripción a <?= e($evento['titulo']) ?></h1>
+                    <p class="text-muted mb-4">
+                        <?= e(formatearFecha($evento['fecha'], $evento['hora'])) ?>
+                        · <?= e($evento['espacio_nombre']) ?>
+                        · <?= $plazasDisponibles ?> plazas disponibles
+                    </p>
 
-                    <?php if (!empty($errores)): ?>
-                        <div class="alert alert-danger fs-sm" role="alert">
-                            <div class="fw-bold mb-1">No se pudo procesar la inscripción:</div>
-                            <ul class="mb-0 ps-3">
-                                <?php foreach ($errores as $err): ?>
-                                    <li><?= e($err) ?></li>
-                                <?php endforeach; ?>
-                            </ul>
+                    <?php if ($error !== null): ?>
+                        <div class="alert alert-warning" role="alert" aria-live="polite">
+                            <?= e($error) ?>
                         </div>
                     <?php endif; ?>
 
-                    <?php if ($estaAgotado): ?>
-                        <div class="alert alert-warning py-3" role="alert">
-                            <h2 class="h6 fw-bold mb-1">Aforo completo</h2>
-                            <p class="mb-0 fs-sm">
-                                Lo sentimos, todas las plazas para este evento ya han sido reservadas.
-                            </p>
-                        </div>
-                        <a href="eventos.php" class="btn btn-primary mt-2">Explorar otros eventos</a>
-                    <?php else: ?>
-                        <form method="POST" action="inscribirse.php?evento_id=<?= (int) $evento['id'] ?>" class="needs-validation" data-validate="inscripcion" novalidate>
-                            <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
+                    <?php if ($eventoReservable): ?>
+                        <form
+                            action="inscribirse.php?evento_id=<?= (int) $evento['id'] ?>"
+                            method="post"
+                            data-validate="inscripcion"
+                            novalidate
+                        >
                             <input type="hidden" name="evento_id" value="<?= (int) $evento['id'] ?>">
+                            <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
 
-                            <div class="row g-3">
-                                <div class="col-12">
-                                    <label for="nombre" class="form-label fw-semibold fs-sm">Nombre y apellidos <span class="text-danger">*</span></label>
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        id="nombre"
-                                        name="nombre"
-                                        value="<?= e($formData['nombre']) ?>"
-                                        placeholder="Ej. María López García"
-                                        minlength="2"
-                                        maxlength="100"
-                                        required>
-                                </div>
-
-                                <div class="col-12 col-md-7">
-                                    <label for="email" class="form-label fw-semibold fs-sm">Correo electrónico <span class="text-danger">*</span></label>
-                                    <input
-                                        type="email"
-                                        class="form-control"
-                                        id="email"
-                                        name="email"
-                                        value="<?= e($formData['email']) ?>"
-                                        placeholder="nombre@correo.com"
-                                        maxlength="120"
-                                        required>
-                                    <div class="form-text fs-xs">Solo se permite una reserva activa por correo y evento.</div>
-                                </div>
-
-                                <div class="col-12 col-md-5">
-                                    <label for="telefono" class="form-label fw-semibold fs-sm">Teléfono de contacto <span class="text-danger">*</span></label>
-                                    <input
-                                        type="tel"
-                                        class="form-control"
-                                        id="telefono"
-                                        name="telefono"
-                                        value="<?= e($formData['telefono']) ?>"
-                                        placeholder="600 123 456"
-                                        maxlength="20"
-                                        required>
-                                </div>
-
-                                <div class="col-12 col-md-6">
-                                    <label for="plazas" class="form-label fw-semibold fs-sm">Número de plazas (1 a <?= $maxPlazasSeleccionables ?>) <span class="text-danger">*</span></label>
-                                    <select class="form-select" id="plazas" name="plazas" data-max-plazas="<?= $maxPlazasSeleccionables ?>" required>
-                                        <?php for ($n = 1; $n <= $maxPlazasSeleccionables; $n++): ?>
-                                            <option value="<?= $n ?>" <?= ((int) $formData['plazas'] === $n) ? 'selected' : '' ?>>
-                                                <?= $n ?> <?= ($n === 1) ? 'plaza' : 'plazas' ?>
-                                            </option>
-                                        <?php endfor; ?>
-                                    </select>
-                                </div>
-
-                                <div class="col-12">
-                                    <label for="observaciones" class="form-label fw-semibold fs-sm">Observaciones o necesidades de accesibilidad</label>
-                                    <textarea
-                                        class="form-control"
-                                        id="observaciones"
-                                        name="observaciones"
-                                        rows="3"
-                                        maxlength="500"
-                                        placeholder="Indica si necesitas plaza PMR, acceso con carrito infantil u otra información relevante (opcional)."><?= e($formData['observaciones']) ?></textarea>
-                                </div>
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">Nombre y apellidos</label>
+                                <input
+                                    type="text"
+                                    class="form-control <?= isset($errores['nombre']) ? 'is-invalid' : '' ?>"
+                                    id="nombre"
+                                    name="nombre"
+                                    value="<?= e($datos['nombre']) ?>"
+                                    minlength="2"
+                                    maxlength="100"
+                                    autocomplete="name"
+                                    required
+                                    <?= isset($errores['nombre']) ? 'aria-invalid="true"' : '' ?>
+                                >
+                                <?php if (isset($errores['nombre'])): ?>
+                                    <div class="invalid-feedback"><?= e($errores['nombre']) ?></div>
+                                <?php endif; ?>
                             </div>
 
-                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4 pt-3 border-top">
-                                <a href="evento.php?id=<?= (int) $evento['id'] ?>" class="btn btn-outline-secondary">
-                                    Cancelar
-                                </a>
-                                <button type="submit" class="btn btn-flock-accent btn-lg px-4">
-                                    Confirmar Inscripción
-                                </button>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Correo electrónico</label>
+                                <input
+                                    type="email"
+                                    class="form-control <?= isset($errores['email']) ? 'is-invalid' : '' ?>"
+                                    id="email"
+                                    name="email"
+                                    value="<?= e($datos['email']) ?>"
+                                    maxlength="120"
+                                    autocomplete="email"
+                                    required
+                                    <?= isset($errores['email']) ? 'aria-invalid="true"' : '' ?>
+                                >
+                                <?php if (isset($errores['email'])): ?>
+                                    <div class="invalid-feedback"><?= e($errores['email']) ?></div>
+                                <?php endif; ?>
                             </div>
+
+                            <div class="mb-3">
+                                <label for="telefono" class="form-label">Teléfono</label>
+                                <input
+                                    type="tel"
+                                    class="form-control <?= isset($errores['telefono']) ? 'is-invalid' : '' ?>"
+                                    id="telefono"
+                                    name="telefono"
+                                    value="<?= e($datos['telefono']) ?>"
+                                    minlength="7"
+                                    maxlength="20"
+                                    pattern="\+?[0-9\s().-]{7,20}"
+                                    autocomplete="tel"
+                                    required
+                                    <?= isset($errores['telefono']) ? 'aria-invalid="true"' : '' ?>
+                                >
+                                <?php if (isset($errores['telefono'])): ?>
+                                    <div class="invalid-feedback"><?= e($errores['telefono']) ?></div>
+                                <?php endif; ?>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="plazas" class="form-label">Número de plazas</label>
+                                <input
+                                    type="number"
+                                    class="form-control <?= isset($errores['plazas']) ? 'is-invalid' : '' ?>"
+                                    id="plazas"
+                                    name="plazas"
+                                    value="<?= e($datos['plazas']) ?>"
+                                    data-max-plazas="<?= min(5, $plazasDisponibles) ?>"
+                                    min="1"
+                                    max="<?= min(5, $plazasDisponibles) ?>"
+                                    step="1"
+                                    required
+                                    <?= isset($errores['plazas']) ? 'aria-invalid="true"' : '' ?>
+                                >
+                                <?php if (isset($errores['plazas'])): ?>
+                                    <div class="invalid-feedback"><?= e($errores['plazas']) ?></div>
+                                <?php endif; ?>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="observaciones" class="form-label">Observaciones <span class="text-muted">(opcional)</span></label>
+                                <textarea
+                                    class="form-control <?= isset($errores['observaciones']) ? 'is-invalid' : '' ?>"
+                                    id="observaciones"
+                                    name="observaciones"
+                                    rows="4"
+                                    maxlength="1000"
+                                    <?= isset($errores['observaciones']) ? 'aria-invalid="true"' : '' ?>
+                                ><?= e($datos['observaciones']) ?></textarea>
+                                <?php if (isset($errores['observaciones'])): ?>
+                                    <div class="invalid-feedback"><?= e($errores['observaciones']) ?></div>
+                                <?php endif; ?>
+                            </div>
+
+                            <button type="submit" class="btn btn-flock-accent w-100">
+                                Confirmar inscripción
+                            </button>
                         </form>
+                    <?php else: ?>
+                        <a href="eventos.php" class="btn btn-outline-primary">Volver a la agenda</a>
                     <?php endif; ?>
                 </div>
-            </div>
-        </div>
-
-        <!-- Resumen Lateral del Evento -->
-        <div class="col-12 col-lg-4">
-            <aside class="card border rounded-3 p-4 bg-white">
-                <h2 class="h5 fw-bold text-dark mb-3">Resumen de la actividad</h2>
-
-                <dl class="mb-0 fs-sm">
-                    <dt class="text-muted fw-normal">Fecha y hora</dt>
-                    <dd class="fw-semibold text-dark mb-3">
-                        <?= e(formatearFecha((string) $evento['fecha'], (string) $evento['hora'])) ?>
-                    </dd>
-
-                    <dt class="text-muted fw-normal">Espacio municipal</dt>
-                    <dd class="fw-semibold text-dark mb-1"><?= e($evento['espacio_nombre']) ?></dd>
-                    <dd class="text-muted fs-xs mb-3"><?= e($evento['direccion'] ?? '') ?></dd>
-
-                    <dt class="text-muted fw-normal">Precio por plaza</dt>
-                    <dd class="fw-bold text-dark fs-5 mb-3"><?= e(formatearPrecio($evento['precio'])) ?></dd>
-
-                    <dt class="text-muted fw-normal">Disponibilidad actual</dt>
-                    <dd class="mb-0">
-                        <span class="badge <?= $estaAgotado ? 'bg-danger' : 'bg-success' ?>">
-                            <?= $estaAgotado ? 'Agotado' : $plazasDisponibles . ' plazas disponibles' ?>
-                        </span>
-                    </dd>
-                </dl>
-            </aside>
+            </section>
         </div>
     </div>
 </div>

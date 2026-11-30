@@ -11,7 +11,10 @@ Para instalar la aplicación localmente, sigue primero la
 1. Abre la aplicación con la URL local indicada en la guía de instalación.
 2. En la navegación, selecciona **Eventos** para abrir el catálogo.
 3. Usa las categorías para limitar la programación a una disciplina. También
-   puedes escribir un término en el buscador y pulsar **Buscar**.
+   puedes escribir un término en el buscador y pulsar **Buscar**. El filtro
+   instantáneo del navegador también encuentra coincidencias de fecha entre
+   los eventos cargados; no existe un filtro de calendario o rango de fechas
+   en el servidor.
 4. Para quitar los filtros, usa **Limpiar** cuando esté disponible o vuelve a
    **Eventos** sin parámetros.
 5. Pulsa **Detalles e Inscripción** en una actividad para consultar su
@@ -46,13 +49,33 @@ en las instalaciones de evaluación; no uses datos personales reales.
 4. Usa **Ver Catálogo Público** para consultar la agenda como visitante y
    **Cerrar sesión** para salir del panel.
 
-### Funciones de gestión pendientes
+### Crear un evento
 
-Actualmente el panel permite consultar sus métricas y próximos eventos, pero
-no ofrece una pantalla para crear o editar eventos ni para consultar la lista
-de asistentes de una reserva. Por tanto, esta guía no describe esos pasos como
-si ya estuvieran disponibles. La gestión completa de eventos y la consulta de
-inscripciones quedan pendientes de integrar y verificar en la aplicación.
+1. Inicia sesión y abre **Crear evento** desde el panel de gestión o desde los
+   accesos de gestión de la portada.
+2. Selecciona la categoría y el espacio municipal. El formulario muestra el
+   aforo máximo del espacio.
+3. Completa el título, la descripción, la fecha y hora, el aforo y el precio.
+   Los campos obligatorios están señalados en el formulario.
+4. Pulsa **Crear evento**. Si los datos no son válidos, corrígelos siguiendo
+   los mensajes que aparecen; al guardar correctamente, el sistema confirma
+   la operación.
+
+### Gestionar eventos existentes
+
+1. Abre **Gestionar eventos** para consultar la tabla de eventos.
+2. Pulsa **Editar** en la fila correspondiente para modificar sus datos y
+   guardar los cambios.
+3. La fila también ofrece **Eliminar**. Esa acción solicita confirmación y
+   elimina las inscripciones asociadas al evento; úsala con cuidado.
+
+### Consultar inscripciones
+
+El panel muestra el número agregado de reservas confirmadas y las plazas
+ocupadas, pero no ofrece una pantalla para consultar los datos individuales de
+las inscripciones. La consulta de asistentes no está disponible en la
+aplicación y, por tanto, no se puede seguir un procedimiento de administración
+para esa función todavía.
 
 ## Ayuda ante problemas habituales
 

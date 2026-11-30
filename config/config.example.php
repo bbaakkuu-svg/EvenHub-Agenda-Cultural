@@ -20,23 +20,5 @@ define('APP_NAME', 'FLOCK — Agenda Cultural');
 define('APP_CITY', 'Villaverde de la Ribera');
 define('APP_URL', 'http://localhost/EvenHub-Agenda-Cultural/public');
 
-// Modo depuración (true en desarrollo local, false en producción/entrega final)
-define('APP_DEBUG', true);
-
-try {
-    $pdo = new PDO(
-        'mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';dbname=' . DB_NAME . ';charset=' . DB_CHARSET,
-        DB_USER,
-        DB_PASS,
-        [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false,
-        ]
-    );
-} catch (PDOException $e) {
-    error_log('[FLOCK-DB] ' . $e->getMessage());
-    throw new RuntimeException('No se ha podido conectar con la base de datos.');
-}
-
-
+// Mantener desactivado salvo que se necesite depurar en un entorno local.
+define('APP_DEBUG', false);

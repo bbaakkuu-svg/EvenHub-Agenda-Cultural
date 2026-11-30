@@ -25,13 +25,17 @@ function leerFiltros(): array
 
     $categoria = null;
     if ($categoriaBruta !== '') {
-        $catStr = trim((string) $categoriaBruta);
-        if (ctype_digit($catStr) && (int) $catStr > 0) {
-            $categoria = (int) $catStr;
-        } elseif (preg_match('/^[a-z0-9-]+$/i', $catStr)) {
-            $categoria = strtolower($catStr);
-        } else {
+        if (!is_string($categoriaBruta)) {
             $avisos[] = 'La categoría indicada no es válida; se muestran todas.';
+        } else {
+            $catStr = trim($categoriaBruta);
+            if (ctype_digit($catStr) && (int) $catStr > 0) {
+                $categoria = (int) $catStr;
+            } elseif (preg_match('/^[a-z0-9-]+$/i', $catStr)) {
+                $categoria = strtolower($catStr);
+            } else {
+                $avisos[] = 'La categoría indicada no es válida; se muestran todas.';
+            }
         }
     }
 
@@ -66,6 +70,7 @@ try {
 } catch (Throwable $ex) {
     error_log('[FLOCK-Eventos] ' . $ex->getMessage());
     $error = 'No hemos podido cargar los eventos en este momento. Inténtalo de nuevo más tarde.';
+    http_response_code(500);
 }
 
 $pageTitle = 'Agenda cultural';
