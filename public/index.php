@@ -33,7 +33,7 @@ require_once __DIR__ . '/../views/layout/header.php';
                 <div class="d-flex flex-wrap gap-2">
                     <a href="#catalogo" class="btn btn-flock-accent btn-lg px-4">Ver Próximos Eventos</a>
                     <a href="#calendario" class="btn btn-outline-light btn-lg px-4">Calendario del Mes</a>
-                    <?php if ($usuarioActual !== null): ?>
+                    <?php if (isset($usuarioActual)): ?>
                         <a href="create-event.php" class="btn btn-outline-light btn-lg px-4">Crear evento</a>
                         <a href="edit-event.php" class="btn btn-outline-light btn-lg px-4">Gestionar eventos</a>
                     <?php endif; ?>
