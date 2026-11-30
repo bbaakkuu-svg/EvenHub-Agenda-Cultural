@@ -62,6 +62,7 @@ fecha, resultado observado y evidencia al ejecutar cada caso.
 | CAT-04 | Abrir `eventos.php` sin parámetros. | Se recupera el catálogo completo sin filtros. | Aprobada (HTTP) | Registro CAT-04 |
 | CAT-05 | Enviar una categoría o un término de búsqueda inválido. | Se presenta una respuesta controlada, sin error fatal ni resultados engañosos. | Aprobada (HTTP, categoría inválida) | Registro CAT-05 |
 | CAT-06 | Usar la acción visible para limpiar filtros aplicados. | Se eliminan los filtros y vuelve a mostrarse el catálogo completo. | Pendiente | — |
+| CAL-01 | Navegar desde la portada al mes anterior y siguiente, incluidos cambios de año. | El encabezado y los días del calendario corresponden al mes elegido, y sus eventos enlazan al detalle correcto. | Aprobada (Playwright) | Registro CAL-01 |
 | DET-01 | Abrir `evento.php?id=1` con los datos semilla. | Se muestra la ficha del evento solicitado. | Aprobada (HTTP) | Registro DET-01 |
 | DET-02 | Abrir un identificador inexistente o inválido. | Se presenta la página 404 y no se muestra un error PHP. | Aprobada (HTTP) | Registro DET-02 |
 | INS-01 | Abrir `inscribirse.php?evento_id=1`. | Se muestra el formulario de inscripción y el token CSRF de la sesión. | Aprobada (HTTP) | Registro INS-01 |
@@ -183,6 +184,16 @@ Firefox y Edge.
 | 2026-11-30 | PAY-04 | Playwright, Chromium 150.0.7871.250 / copia temporal | No aplica | El acceso sin sesión redirigió al login y el POST autenticado con token CSRF incorrecto respondió HTTP 403. | Aprobada | Aserciones de navegador; sin captura |
 | 2026-11-30 | DB-01 | PDO / MariaDB 10.4.32, esquema anterior aislado | No aplica | La migración conservó las seis inscripciones de prueba y añadió los campos de pago; todas permanecieron confirmadas con pago `no_aplica`. | Aprobada | Bases temporales eliminadas |
 | 2026-11-30 | UI-PAY-01 | Playwright, Chromium 150.0.7871.250 / copia temporal | 390 × 844, 768 × 1024, 1366 × 768 | Las tarjetas gratuitas y de pago mostraron el aviso correcto; detalle y formulario explicaron el pago; no hubo desbordamiento horizontal en esos tamaños. | Aprobada (Playwright) | Aserciones sin captura; la exportación de screencast falló |
+
+### Navegación del calendario cultural — 2026-11-30
+
+Se probaron los controles de mes desde la portada, incluidos los cambios de
+año y un mes con eventos. La navegación no presentó desbordamiento horizontal
+en el viewport móvil comprobado.
+
+| Fecha | ID | Método / navegador y versión | Viewport | Resultado observado | Estado | Evidencia |
+|---|---|---|---|---|---|---|
+| 2026-11-30 | CAL-01 | Playwright, Chromium 150.0.7871.250 / localhost | 320 × 740, 390 × 844 | Navegación Nov 2026 → Oct 2026 → Nov 2026 → Dic 2026 → Ene 2027 → Dic 2026; los eventos de diciembre abrieron su detalle y la cabecera no desbordó a 320 px. Un mes inválido volvió al mes actual. | Aprobada (Playwright) | Aserciones de navegador; sin captura |
 
 ### Plantilla para nuevas ejecuciones
 

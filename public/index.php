@@ -15,6 +15,17 @@ $activeNav = 'home';
 $eventosDestacados = [];
 $errorCatalogo = null;
 $mesActual = new DateTimeImmutable('first day of this month');
+$mesSolicitado = $_GET['mes'] ?? null;
+if (
+    is_string($mesSolicitado)
+    && preg_match('/^\d{4}-(0[1-9]|1[0-2])$/D', $mesSolicitado) === 1
+    && (int) substr($mesSolicitado, 0, 4) >= 1
+) {
+    $mesParseado = DateTimeImmutable::createFromFormat('!Y-m', $mesSolicitado);
+    if ($mesParseado !== false && $mesParseado->format('Y-m') === $mesSolicitado) {
+        $mesActual = $mesParseado;
+    }
+}
 $inicioCalendario = $mesActual->modify('-' . ((int) $mesActual->format('N') - 1) . ' days');
 $eventosCalendario = [];
 $eventosPorFecha = [];
@@ -100,10 +111,26 @@ require_once __DIR__ . '/../views/layout/header.php';
                     5 => 'Mayo', 6 => 'Junio', 7 => 'Julio', 8 => 'Agosto',
                     9 => 'Septiembre', 10 => 'Octubre', 11 => 'Noviembre', 12 => 'Diciembre',
                 ];
+                $mesAnterior = $mesActual->modify('-1 month');
+                $mesSiguiente = $mesActual->modify('+1 month');
                 ?>
-                <h3 class="h5 fw-bold mb-0">
+                <h3 class="h5 fw-bold mb-0" id="calendar-month">
                     <?= e($meses[(int) $mesActual->format('n')]) ?> <?= e($mesActual->format('Y')) ?>
                 </h3>
+                <nav class="d-flex gap-2" aria-label="Navegación por meses del calendario">
+                    <a class="btn btn-outline-secondary btn-sm"
+                       href="?mes=<?= e($mesAnterior->format('Y-m')) ?>#calendario"
+                       aria-label="Ir al mes anterior: <?= e($meses[(int) $mesAnterior->format('n')]) ?> <?= e($mesAnterior->format('Y')) ?>">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                        <span class="d-none d-sm-inline">Anterior</span>
+                    </a>
+                    <a class="btn btn-outline-secondary btn-sm"
+                       href="?mes=<?= e($mesSiguiente->format('Y-m')) ?>#calendario"
+                       aria-label="Ir al mes siguiente: <?= e($meses[(int) $mesSiguiente->format('n')]) ?> <?= e($mesSiguiente->format('Y')) ?>">
+                        <span class="d-none d-sm-inline">Siguiente</span>
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </a>
+                </nav>
             </div>
             
             <?php if ($errorCalendario !== null): ?>

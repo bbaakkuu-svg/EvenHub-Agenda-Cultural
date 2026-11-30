@@ -9,15 +9,17 @@ Para instalar la aplicación localmente, sigue primero la
 ### Explorar y filtrar actividades
 
 1. Abre la aplicación con la URL local indicada en la guía de instalación.
-2. En la navegación, selecciona **Eventos** para abrir el catálogo.
-3. Usa las categorías para limitar la programación a una disciplina. También
+2. En **Calendario Cultural**, usa **Anterior** y **Siguiente** para recorrer
+   los meses; los días señalados enlazan a los eventos programados.
+3. En la navegación, selecciona **Eventos** para abrir el catálogo.
+4. Usa las categorías para limitar la programación a una disciplina. También
    puedes escribir un término en el buscador y pulsar **Buscar**. El filtro
    instantáneo del navegador también encuentra coincidencias de fecha entre
    los eventos cargados; no existe un filtro de calendario o rango de fechas
    en el servidor.
-4. Para quitar los filtros, usa **Limpiar** cuando esté disponible o vuelve a
+5. Para quitar los filtros, usa **Limpiar** cuando esté disponible o vuelve a
    **Eventos** sin parámetros.
-5. Cada tarjeta identifica si la actividad es gratuita o de pago. Pulsa
+6. Cada tarjeta identifica si la actividad es gratuita o de pago. Pulsa
    **Detalles e Inscripción** para consultar su descripción, fecha, hora,
    espacio, precio y disponibilidad de plazas.
 
