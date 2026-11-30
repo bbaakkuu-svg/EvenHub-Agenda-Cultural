@@ -6,10 +6,12 @@
  */
 
 require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../includes/conexion.php';
 
 $pageTitle = 'Agenda Cultural y Calendario de Eventos';
 $activeNav = 'home';
 
+$pdo = obtenerConexion();
 // CONSULTAMOS LOS EVENTOS JUNTO CON SU CATEGORÍA Y ESPACIO
 $sql = "SELECT
             eventos.id,
