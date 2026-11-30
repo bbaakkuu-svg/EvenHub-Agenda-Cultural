@@ -79,16 +79,16 @@ function obtenerImagenEvento(?string $imagen, string $categoriaSlug = ''): strin
     }
 
     $fallbacks = [
-        'festivales'           => 'evento-festivales.jpg',
-        'cineforum'            => 'evento-cineforum.jpg',
-        'musica-directo'       => 'evento-musica.jpg',
-        'arte-urbano'          => 'evento-arte-urbano.jpg',
-        'charlas-conferencias' => 'evento-charlas.jpg',
-    ];
+    'festivales'           => 'evento-festival-urbano.webp',
+    'cineforum'            => 'evento-cineforum-juvenil.webp',
+    'musica-directo'       => 'evento-musica-acustica.webp',
+    'arte-urbano'          => 'evento-expo-arte-urbano.webp',
+    'charlas-conferencias' => 'evento-conferencia-sostenibilidad.webp',
+];
 
-    $nombreFallback = $fallbacks[$categoriaSlug] ?? 'evento-general.jpg';
+$nombreFallback = $fallbacks[$categoriaSlug] ?? 'evento-feria-fanzines.webp';
 
-    return '../assets/img/' . $nombreFallback;
+return '../assets/img/' . $nombreFallback;
 }
 /**
  * Emite cabecera HTTP 404 y muestra una pantalla amigable de no encontrado.
