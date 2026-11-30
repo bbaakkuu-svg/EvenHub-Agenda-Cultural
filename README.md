@@ -1,6 +1,6 @@
-# EvenHub — Agenda Cultural
+# FLOCK — Agenda Cultural
 
-EvenHub es una aplicación web municipal para publicar y consultar actividades
+FLOCK es una aplicación web municipal para publicar y consultar actividades
 culturales, filtrar eventos y reservar plazas. Incluye un panel de gestión
 para la programación cultural.
 

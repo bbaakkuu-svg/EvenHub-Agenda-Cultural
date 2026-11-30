@@ -96,12 +96,16 @@ CREATE TABLE `inscripciones` (
   `plazas_reservadas` TINYINT UNSIGNED NOT NULL DEFAULT 1,
   `observaciones` TEXT NULL,
   `fecha_registro` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  `estado` ENUM('confirmada', 'cancelada') NOT NULL DEFAULT 'confirmada',
+  `estado` ENUM('pendiente_pago', 'confirmada', 'cancelada') NOT NULL DEFAULT 'confirmada',
+  `estado_pago` ENUM('no_aplica', 'pendiente', 'pagado', 'caducado', 'cancelado') NOT NULL DEFAULT 'no_aplica',
+  `fecha_limite_pago` DATETIME NULL,
+  `importe_total` DECIMAL(8,2) NULL,
   CONSTRAINT `fk_inscripciones_evento` 
     FOREIGN KEY (`evento_id`) REFERENCES `eventos` (`id`) 
     ON UPDATE CASCADE ON DELETE CASCADE,
   INDEX `idx_inscripciones_evento` (`evento_id`),
-  INDEX `idx_inscripciones_email` (`email_asistente`)
+  INDEX `idx_inscripciones_email` (`email_asistente`),
+  INDEX `idx_inscripciones_pago_expira` (`estado`, `estado_pago`, `fecha_limite_pago`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- =============================================================================

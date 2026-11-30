@@ -28,7 +28,14 @@ try {
                 e.aforo_total, e.imagen_url, e.estado,
                 c.nombre AS categoria, c.slug AS categoria_slug, c.color_badge,
                 em.nombre AS espacio_nombre, em.direccion AS espacio_direccion, em.aforo_maximo,
-                COALESCE(SUM(CASE WHEN i.estado = "confirmada" THEN i.plazas_reservadas ELSE 0 END), 0) AS plazas_reservadas
+                COALESCE(SUM(CASE
+                    WHEN i.estado = "confirmada"
+                      OR (
+                          i.estado = "pendiente_pago"
+                          AND i.estado_pago = "pendiente"
+                          AND i.fecha_limite_pago > NOW()
+                      )
+                    THEN i.plazas_reservadas ELSE 0 END), 0) AS plazas_reservadas
             FROM eventos e
             INNER JOIN categorias c ON c.id = e.categoria_id
             INNER JOIN espacios_municipales em ON em.id = e.espacio_id

@@ -6,7 +6,7 @@ El modelo relacional descrito aquí corresponde al script
 
 ## Diagrama entidad-relación
 
-![Diagrama entidad-relación de EvenHub](img/diagrama_er.png)
+![Diagrama entidad-relación de FLOCK](img/diagrama_er.png)
 
 ```mermaid
 erDiagram
@@ -62,6 +62,9 @@ erDiagram
         text observaciones
         timestamp fecha_registro
         string estado
+        string estado_pago
+        datetime fecha_limite_pago
+        decimal importe_total
     }
 
     CATEGORIAS ||--o{ EVENTOS : clasifica
@@ -140,7 +143,10 @@ defecto, se indica `—`.
 | `plazas_reservadas` | `TINYINT UNSIGNED` | No | `1` |
 | `observaciones` | `TEXT` | Sí | `NULL` |
 | `fecha_registro` | `TIMESTAMP` | No | `CURRENT_TIMESTAMP` |
-| `estado` | `ENUM('confirmada','cancelada')` | No | `'confirmada'` |
+| `estado` | `ENUM('pendiente_pago','confirmada','cancelada')` | No | `'confirmada'` |
+| `estado_pago` | `ENUM('no_aplica','pendiente','pagado','caducado','cancelado')` | No | `'no_aplica'` |
+| `fecha_limite_pago` | `DATETIME` | Sí | `NULL`; fecha límite para reservas de pago |
+| `importe_total` | `DECIMAL(8,2)` | Sí | `NULL`; total calculado al reservar |
 
 ## Relaciones y reglas de integridad
 
@@ -152,7 +158,8 @@ defecto, se indica `—`.
 
 El esquema crea índices adicionales en `eventos.fecha`, `eventos.categoria_id`,
 `eventos.espacio_id`, `inscripciones.evento_id` e
-`inscripciones.email_asistente`. Además de las claves foráneas, establece
+`inscripciones.email_asistente`; el índice compuesto de estado y vencimiento
+facilita encontrar y liberar reservas pendientes. Además de las claves foráneas, establece
 restricciones únicas en los nombres y slugs de categoría, el nombre del
 espacio, el nombre de usuario y correo del usuario y el localizador de
 inscripción.
@@ -161,3 +168,13 @@ La aplicación comprueba que no se repita una inscripción activa con el mismo
 correo para un evento, pero el esquema no declara una restricción `UNIQUE` sobre
 la combinación de esas dos columnas. Esa regla de negocio se valida en la
 lógica de aplicación, no como clave única de la base de datos.
+
+Las inscripciones gratuitas se crean como `confirmada` con pago `no_aplica`.
+Las actividades de pago se crean como `pendiente_pago`, con pago `pendiente`,
+importe total y vencimiento como máximo 24 horas después de la reserva, pero
+nunca posterior al inicio del evento. El personal puede marcar el pago como
+`pagado` (la reserva pasa a `confirmada`) o cancelarla. Al vencer el plazo, la
+reserva pasa a `cancelada` con pago `caducado` y deja de ocupar aforo. Las
+instalaciones existentes deben aplicar la migración aditiva
+[`sql/migrations/20261130_add_cash_payment_holds.sql`](sql/migrations/20261130_add_cash_payment_holds.sql);
+no se debe volver a importar el esquema destructivo sobre una base existente.

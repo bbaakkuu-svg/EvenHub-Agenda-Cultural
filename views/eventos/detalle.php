@@ -92,6 +92,19 @@ $aforoTotal = (int) $evento['aforo_total'];
                     </span>
                 </div>
 
+                <?php if ((float) $evento['precio'] > 0): ?>
+                    <div class="alert alert-warning border-warning-subtle fs-sm" role="note">
+                        <i class="bi bi-cash-coin me-1" aria-hidden="true"></i>
+                        <strong>Pago presencial en efectivo.</strong>
+                        La plaza queda retenida hasta 24 horas, como máximo hasta el inicio del evento; si no se paga en taquilla municipal antes del límite, se libera.
+                    </div>
+                <?php else: ?>
+                    <div class="alert alert-success border-success-subtle fs-sm" role="note">
+                        <i class="bi bi-check-circle me-1" aria-hidden="true"></i>
+                        <strong>Evento gratuito.</strong> La reserva se confirma inmediatamente.
+                    </div>
+                <?php endif; ?>
+
                 <!-- CRITERIO EVALUADO: Estado de aforo y plazas libres -->
                 <div class="mb-4">
                     <div class="d-flex justify-content-between align-items-center mb-1">
@@ -134,11 +147,8 @@ $aforoTotal = (int) $evento['aforo_total'];
                     </button>
                 <?php else: ?>
                     <!-- Caso Plazas Disponibles -->
-                    <div class="alert alert-success py-2 px-3 text-center fs-sm mb-3" role="alert">
-                         Plazas disponibles con confirmación inmediata.
-                    </div>
                     <a href="inscribirse.php?evento_id=<?= (int)$evento['id'] ?>" class="btn btn-flock-accent btn-lg w-100 text-center">
-                        Reservar Mi Plaza
+                        <?= (float) $evento['precio'] > 0 ? 'Iniciar reserva' : 'Reservar mi plaza' ?>
                     </a>
                 <?php endif; ?>
 

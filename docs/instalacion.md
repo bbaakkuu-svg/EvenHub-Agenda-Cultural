@@ -1,6 +1,6 @@
 # Instalación local en XAMPP
 
-Guía para instalar EvenHub — Agenda Cultural en Windows con Apache, PHP y
+Guía para instalar FLOCK — Agenda Cultural en Windows con Apache, PHP y
 MariaDB/MySQL. Los comandos presuponen la ruta estándar `C:\xampp`.
 
 ## Requisitos
@@ -62,6 +62,24 @@ C:\xampp\mysql\bin\mysql.exe --default-character-set=utf8mb4 -u root < docs\sql\
 Si el usuario de la base de datos tiene contraseña, añade `-p` al comando; el
 cliente la solicitará. Si la importación muestra un error, revisa las
 credenciales de MySQL y que el servicio esté iniciado.
+
+### Actualizar una instalación existente
+
+No vuelvas a importar `schema.sql` sobre una base con datos que quieras
+conservar: el script elimina y vuelve a crear las tablas. Para añadir el flujo
+de reservas con pago presencial, haz primero una copia de seguridad y aplica
+una sola vez la migración aditiva a la base configurada en `config/config.php`:
+
+```bat
+C:\xampp\mysql\bin\mysql.exe -u root flock_db < docs\sql\migrations\20261130_add_cash_payment_holds.sql
+```
+
+Sustituye `flock_db` por el valor configurado en `DB_NAME`. Si el usuario de
+MySQL tiene contraseña, añade `-p` para que el cliente la solicite. En
+phpMyAdmin, selecciona la base existente antes de importar el archivo de
+migración. Las inscripciones anteriores se conservan confirmadas; su pago se
+marca como `no_aplica` porque no es posible deducir retrospectivamente si
+fueron pagadas. No ejecutes la migración más de una vez sobre la misma base.
 
 ## 3. Configurar la conexión
 

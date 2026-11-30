@@ -1,13 +1,13 @@
 # Guion de defensa y preparación
 
-Documento de apoyo para preparar la demostración de EvenHub y justificar
+Documento de apoyo para preparar la demostración de FLOCK y justificar
 decisiones técnicas. Las atribuciones siguientes se basan en mensajes del
 historial Git y deben contrastarse con el equipo antes de presentarlas como
 una descripción completa de la autoría.
 
 ## Guion de demostración
 
-1. **Presentación (1 min):** explicar que EvenHub publica la agenda cultural
+1. **Presentación (1 min):** explicar que FLOCK publica la agenda cultural
    municipal y permite consultar eventos y reservar plazas.
 2. **Recorrido de visitante (2 min):** navegar por el catálogo, filtrar
    actividades, abrir el detalle de un evento y mostrar la disponibilidad.

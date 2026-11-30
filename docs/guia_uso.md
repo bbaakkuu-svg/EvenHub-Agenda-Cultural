@@ -1,6 +1,6 @@
 # Guía de uso
 
-Guía de las funciones disponibles actualmente en EvenHub — Agenda Cultural.
+Guía de las funciones disponibles actualmente en FLOCK — Agenda Cultural.
 Para instalar la aplicación localmente, sigue primero la
 [guía de instalación](instalacion.md).
 
@@ -17,19 +17,28 @@ Para instalar la aplicación localmente, sigue primero la
    en el servidor.
 4. Para quitar los filtros, usa **Limpiar** cuando esté disponible o vuelve a
    **Eventos** sin parámetros.
-5. Pulsa **Detalles e Inscripción** en una actividad para consultar su
-   descripción, fecha, hora, espacio, precio y disponibilidad de plazas.
+5. Cada tarjeta identifica si la actividad es gratuita o de pago. Pulsa
+   **Detalles e Inscripción** para consultar su descripción, fecha, hora,
+   espacio, precio y disponibilidad de plazas.
 
 ### Reservar plazas
 
-1. En la ficha de un evento activo con plazas disponibles, pulsa
-   **Reservar Mi Plaza**.
+1. En la ficha de un evento activo con plazas disponibles, revisa el aviso de
+   pago y pulsa **Reservar mi plaza** si es gratuito o **Iniciar reserva** si
+   tiene precio.
 2. Completa nombre completo, correo electrónico, teléfono y número de
    plazas. Las observaciones o necesidades de accesibilidad son opcionales.
 3. Elige entre una y cinco plazas, sin superar las que queden disponibles, y
-   pulsa **Confirmar mi reserva**.
-4. Si el envío es válido, se muestra una confirmación con los datos de la
-   reserva y un **localizador**. Anótalo o imprime la página para conservarlo.
+   envía el formulario. La pantalla indica el precio por plaza y la política
+   aplicable antes de crear la reserva.
+4. Las actividades gratuitas se confirman inmediatamente. En las actividades
+   de pago, la plaza queda pendiente y retenida hasta un máximo de 24 horas o
+   hasta el inicio del evento, lo que ocurra antes. Paga en efectivo en la
+   taquilla municipal antes de la hora límite. La confirmación muestra el
+   importe, el localizador y esa hora; si vence, la reserva se cancela y las
+   plazas se liberan.
+5. Conserva el localizador para consultar el estado de la reserva desde su
+   página de confirmación.
 
 El sistema no admite una nueva inscripción activa para el mismo evento y
 correo. Si el formulario señala que quedan menos plazas de las solicitadas,
@@ -48,6 +57,18 @@ en las instalaciones de evaluación; no uses datos personales reales.
    ocupadas y espacios culturales, además de una tabla de próximos eventos.
 4. Usa **Ver Catálogo Público** para consultar la agenda como visitante y
    **Cerrar sesión** para salir del panel.
+
+### Registrar pagos presenciales
+
+1. Desde el panel, abre **Gestionar pagos**. La pantalla lista las reservas de
+   pago pendientes y vigentes, con los datos de contacto, evento, plazas,
+   importe y hora límite.
+2. Después de recibir el efectivo en la taquilla, pulsa **Registrar cobro en
+   efectivo**. La reserva pasa a confirmada y el estado del pago queda
+   registrado.
+3. Si la persona no va a completar la reserva, pulsa **Cancelar reserva** para
+   liberar sus plazas. Las reservas cuyo plazo venció dejan de ocupar aforo y
+   no se pueden confirmar como pagadas.
 
 ### Crear un evento
 
@@ -72,10 +93,9 @@ en las instalaciones de evaluación; no uses datos personales reales.
 ### Consultar inscripciones
 
 El panel muestra el número agregado de reservas confirmadas y las plazas
-ocupadas, pero no ofrece una pantalla para consultar los datos individuales de
-las inscripciones. La consulta de asistentes no está disponible en la
-aplicación y, por tanto, no se puede seguir un procedimiento de administración
-para esa función todavía.
+ocupadas. La pantalla **Gestionar pagos** permite consultar únicamente las
+reservas pendientes de pago; no es un historial completo de asistentes ni
+incluye búsqueda de reservas confirmadas.
 
 ## Ayuda ante problemas habituales
 

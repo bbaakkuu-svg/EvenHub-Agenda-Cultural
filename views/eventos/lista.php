@@ -248,6 +248,18 @@ declare(strict_types=1);
                                 <span><i class="bi bi-people me-1" aria-hidden="true"></i> <strong><?= $plazasLibres ?> plazas disponibles</strong> (de <?= $aforoTotal ?>)</span>
                             </div>
 
+                            <?php if ((float) $ev['precio'] > 0): ?>
+                                <div class="alert alert-warning border-warning-subtle py-2 px-3 fs-sm mb-3" role="note">
+                                    <i class="bi bi-cash-coin me-1" aria-hidden="true"></i>
+                                    <strong>Pago en taquilla:</strong> plazo máximo de 24 h o hasta el inicio; si no se paga, se libera la plaza.
+                                </div>
+                            <?php else: ?>
+                                <div class="alert alert-success border-success-subtle py-2 px-3 fs-sm mb-3" role="note">
+                                    <i class="bi bi-check-circle me-1" aria-hidden="true"></i>
+                                    <strong>Evento gratuito:</strong> confirmación inmediata.
+                                </div>
+                            <?php endif; ?>
+
                             <button type="button"
                                     class="btn btn-outline-primary w-100 mb-2 event-preview-trigger"
                                     data-event-preview

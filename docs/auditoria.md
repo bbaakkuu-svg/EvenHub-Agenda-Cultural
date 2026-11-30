@@ -35,7 +35,7 @@ La columna de estado evalúa la evidencia observable, no predice la calificació
 | Módulo / criterio documentado | Evidencia encontrada | Estado y brecha |
 |---|---|---|
 | **DWC — Cliente**: validación, DOM, preferencias y estructura JavaScript | `public/js/validator.js`, `public/js/dom-interactions.js`, `public/js/cookies.js` y `public/js/EventAgendaManager.js`; los cuatro archivos pasan `node --check`. | Implementación presente. No se encontró una suite automatizada de JavaScript ni una rúbrica oficial con ponderaciones para puntuar cada resultado. |
-| **DWS — Servidor y persistencia**: PHP, formularios, PDO y operaciones de negocio | `src/Database.php`, controladores y modelos; 42 archivos PHP pasan `php -l`. El registro de QA contiene pruebas HTTP de catálogo, detalle e inscripción. | Evidencia técnica presente. Las pruebas CRUD de alta, edición y baja aún están pendientes; el panel no incluye una pantalla para consultar inscripciones individuales. |
+| **DWS — Servidor y persistencia**: PHP, formularios, PDO y operaciones de negocio | `src/Database.php`, controladores y modelos; 42 archivos PHP pasan `php -l`. El registro de QA contiene pruebas HTTP de catálogo, detalle e inscripción y pruebas aisladas del flujo de pago presencial. | Evidencia técnica presente. Las pruebas CRUD de alta, edición y baja aún están pendientes; gestión permite consultar reservas pendientes de pago, pero no ofrece un historial completo de asistentes. |
 | **DIW — Diseño y responsive**: guía visual y estilos adaptables | `docs/diseno.md`, `public/css/styles.css`, tema alternativo y capturas reales de portada en Chrome y Edge, en tres viewports. | Portada comprobada sin desbordamiento horizontal. Catálogo, detalle y formulario necesitan revisión visual; Firefox no está instalado. |
 | **DIW — Preparación e interacción multimedia** | Inventario en `docs/multimedia.md` y archivos de imagen/vídeo bajo `assets/`. | Parcial: no hay reproductor de audio/vídeo integrado ni evidencia de reproducción; falta validar procedencia/licencias y las pruebas multimedia. |
 | **Entrega y puesta en marcha** | `docs/instalacion.md`; prueba de clonación y arranque descrita más abajo. | Verificado en este entorno local. |
@@ -43,6 +43,67 @@ La columna de estado evalúa la evidencia observable, no predice la calificació
 Los criterios enumerados en esta tabla se basan en el resumen de resultados de
 aprendizaje de `docs/propuesta_inicial.md`; no equivalen a una rúbrica de
 puntuación confirmada por el docente.
+
+## Hallazgo: reservas de actividades con precio
+
+### Situación observada en el commit auditado
+
+El commit `fd98f07` no registraba el pago ni su vencimiento. El flujo de esa
+versión creaba las inscripciones como `confirmada`, sin distinguir actividades
+gratuitas de las que tienen precio, y no ofrecía una pantalla para que gestión
+registrara el cobro. Por tanto, una reserva de una actividad de pago no
+demostraba que se hubiera pagado y podía ocupar aforo aunque la persona no se
+presentara.
+
+### Alternativas sencillas
+
+| Alternativa | Ventaja | Riesgo o coste |
+|---|---|---|
+| Pagar en el recinto el día del evento | No requiere pasarela ni pago previo. | Las reservas fantasma pueden bloquear plazas hasta el día del evento. |
+| Pago presencial anticipado con retención temporal | No requiere pasarela y libera automáticamente las plazas impagadas tras el plazo. | Requiere que la taquilla pueda atender y que gestión registre el pago. |
+| Pasarela de pago online | La reserva puede confirmarse al completar el cobro. | Añade integración, configuración de comercio, confirmaciones, devoluciones y pruebas de webhooks. |
+| Reserva sin pago para todos los eventos | Es el flujo más simple de operar. | No resuelve el cobro de eventos con precio y conserva el riesgo de no presentación. |
+
+### Respuesta funcional implementada en la rama local
+
+La rama de trabajo implementa la política acordada, sin pasarela online ni
+almacenamiento de datos de tarjeta:
+
+1. Las reservas de actividades gratuitas se confirman inmediatamente, como
+   antes.
+2. Las reservas de actividades con precio quedan pendientes y bloquean sus
+   plazas durante un máximo de 24 horas desde su creación, sin superar el
+   inicio del evento.
+3. El personal confirma el pago en efectivo desde una vista protegida de
+   gestión. Si vence el plazo sin pago, la reserva caduca y deja de contar
+   contra el aforo; la ciudadanía tendría que reservar de nuevo si quedan
+   plazas.
+4. La confirmación inicial indica que la plaza está retenida, no pagada, y
+   muestra el importe, el localizador y la hora límite de pago.
+5. Las tarjetas de eventos, la ficha y el formulario distinguen claramente
+   eventos gratuitos y de pago, y explican el plazo y la liberación de plazas.
+6. La migración aditiva conserva los datos anteriores; sus pagos quedan como
+   `no_aplica` porque no es posible inferir su estado histórico.
+
+Esta política limita el tiempo durante el cual una reserva impagada puede
+retener aforo y evita depender de un cobro online. Aun así, hace falta una
+operativa real de taquilla que permita registrar pagos dentro del plazo.
+
+La implementación se verificó en la base de datos de prueba aislada descrita
+en `docs/pruebas.md`; los cambios funcionales siguen en el árbol de trabajo y
+no forman parte del commit `fd98f07` auditado ni de una entrega desplegada.
+
+### Requisitos y límites antes de desplegar
+
+- Definir dirección y horario de la taquilla, así como qué ocurre si cierra
+  durante el plazo de 24 horas.
+- Acordar cómo se gestionan cancelaciones, devoluciones y eventos cancelados.
+- La capacidad deja de contar una reserva al vencer su fecha límite aunque su
+  fila se marque como caducada al consultarla o gestionar pagos; no hay una
+  tarea programada de limpieza.
+- Probar la migración en cada entorno antes de desplegar. No ejecutar el
+  esquema destructivo sobre una base existente ni importar el esquema sobre
+  `flock_db` si contiene datos que se quieran conservar.
 
 ## Prueba de clonación limpia y arranque
 
@@ -75,8 +136,10 @@ de producción.
 - La rama sigue el prefijo `feature/` y contiene commits descriptivos. El
   commit `fd98f07` integra el `develop` actual mediante merge, sin conflictos
   pendientes.
-- El diff de la rama contra `develop` se limita a documentación y evidencias
-  visuales; no contiene cambios funcionales ajenos a esta entrega.
+- En el corte del commit `fd98f07`, el diff contra `develop` se limitaba a
+  documentación y evidencias visuales. Después de esa auditoría, el árbol de
+  trabajo recibió los cambios funcionales del flujo de pago presencial y su
+  documentación; siguen sin commit ni publicación.
 - No se encontró un PR abierto para esta rama al hacer la revisión.
 - Se revisaron 84 rutas versionadas. No aparecen `config/config.php`,
   archivos `.env`, `.DS_Store`, `Thumbs.db`, logs, temporales, respaldos ni
@@ -92,9 +155,9 @@ de producción.
 |---|---|---|
 | **#22 — Plan y registro de pruebas** | Parcial. Casos y pruebas HTTP documentados; hay capturas de portada en Chrome y Edge. Faltan CRUD, Firefox, revisión visual de otras páginas y reproducción multimedia. | Mantener abierta; completar después de disponer de las funciones multimedia de #19/#20 y de los navegadores/casos pendientes. |
 | **#23 — Instalación** | Criterios de la guía cubiertos y arranque desde clon limpio comprobado. | Se puede cerrar después de integrar el cambio. |
-| **#24 — Guía y modelo de datos** | Parcial. Guía, entidades y diagrama incluidos; no existe filtro de fecha en servidor ni pantalla de consulta individual de inscripciones. | Mantener abierta hasta que el producto cubra esos flujos o se ajuste formalmente su alcance. |
+| **#24 — Guía y modelo de datos** | Parcial. Guía, entidades y diagrama incluidos; no existe filtro de fecha en servidor ni historial completo de inscripciones. La gestión individual añadida en la rama local solo cubre reservas pendientes de pago. | Mantener abierta hasta que el producto cubra esos flujos o se ajuste formalmente su alcance. |
 | **#25 — README** | Criterios cubiertos: título, descripción modular, requisitos, índice, autoría y situación de licencia. | Se puede cerrar después de integrar el cambio. |
-| **#26 — Auditoría transversal** | Parcial. Clon limpio, arranque, historial y limpieza comprobados; no está disponible la rúbrica oficial con puntuaciones. | Solicitar/añadir la rúbrica docente para completar la comprobación y no inventar una nota. |
+| **#26 — Auditoría transversal** | Parcial. Clon limpio, arranque, historial y limpieza comprobados. El hallazgo de reservas impagadas tiene una respuesta funcional implementada y probada en la rama local, aún no publicada; falta la rúbrica oficial con puntuaciones. | Solicitar/añadir la rúbrica docente para completar la comprobación y revisar la implementación al integrarla. |
 | **#27 — Defensa** | Guion, justificaciones y ejemplos de commits preparados; el equipo debe confirmar las atribuciones y ensayar las respuestas. | Mantener abierta hasta confirmar autoría y completar el ensayo individual/grupal. |
 
 ## Orden recomendado

@@ -1,4 +1,4 @@
-# EvenHub — Agenda Cultural · Project Rules
+# FLOCK — Agenda Cultural · Project Rules
 
 ## Git & GitHub Naming Conventions
 

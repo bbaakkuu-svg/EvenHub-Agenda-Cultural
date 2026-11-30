@@ -1,6 +1,6 @@
 # Plan y registro de pruebas
 
-Documento vivo de QA para EvenHub — Agenda Cultural. Separa los casos
+Documento vivo de QA para FLOCK — Agenda Cultural. Separa los casos
 definidos, las pruebas ejecutadas y las comprobaciones que todavía están
 bloqueadas por funcionalidades pendientes.
 
@@ -69,6 +69,16 @@ fecha, resultado observado y evidencia al ejecutar cada caso.
 | INS-03 | Enviar datos válidos y reservar una plaza en la base de pruebas. | Se crea una sola reserva y se muestra su localizador de confirmación. | Aprobada (HTTP) | Registro INS-03 |
 | INS-04 | Preparar un evento de prueba con una plaza libre y enviar una solicitud de dos plazas. | La operación se rechaza por aforo insuficiente y el número de reservas no aumenta. | Aprobada (HTTP) | Registro INS-04 |
 | INS-05 | Reutilizar un token CSRF inválido o caducado al enviar una inscripción. | El servidor rechaza el envío y muestra el aviso de sesión/token no válido. | Aprobada (HTTP, token inválido) | Registro INS-05 |
+| INS-06 | Reservar plazas en una actividad con precio que empieza más de 24 horas después. | Se crea `pendiente_pago` con total correcto y vencimiento a 24 horas; no se presenta como confirmada. | Aprobada (aislada) | Ejecución de pagos, 2026-11-30 |
+| INS-07 | En una actividad de pago, repetir la reserva activa o intentar superar el aforo con reservas pendientes vigentes. | Se rechazan el duplicado y la solicitud que excede el aforo. | Aprobada (aislada) | Ejecución de pagos, 2026-11-30 |
+| INS-08 | Completar una reserva gratuita. | Se crea `confirmada` con estado de pago `no_aplica`, sin fecha límite y sin espera. | Aprobada (aislada) | Ejecución de pagos, 2026-11-30 |
+| INS-09 | Reservar un evento de pago cuyo inicio es anterior al límite de 24 horas. | La fecha límite de pago se fija en el inicio del evento, no después. | Aprobada (aislada) | Ejecución de pagos, 2026-11-30 |
+| PAY-01 | Registrar desde gestión el cobro en efectivo de una reserva pendiente vigente. | La reserva pasa a `confirmada` y el pago a `pagado`; el aforo sigue ocupado. | Aprobada (Playwright) | Ejecución de pagos, 2026-11-30 |
+| PAY-02 | Intentar confirmar una reserva cuyo vencimiento ya pasó. | Se marca como caducada y no se confirma; la plaza deja de contar contra el aforo. | Aprobada (aislada) | Ejecución de pagos, 2026-11-30 |
+| PAY-03 | Cancelar desde gestión una reserva pendiente vigente. | La reserva pasa a cancelada y sus plazas se liberan. | Aprobada (Playwright) | Ejecución de pagos, 2026-11-30 |
+| PAY-04 | Abrir la gestión de pagos sin iniciar sesión y enviar un token CSRF inválido. | El acceso no autenticado redirige al login y el POST con token inválido se rechaza. | Aprobada (Playwright) | Ejecución de pagos, 2026-11-30 |
+| DB-01 | Aplicar la migración a una copia de la base anterior al cambio. | Se conservan las filas existentes y se añaden los campos e índice de pago sin modificar su estado confirmado. | Aprobada (aislada) | Ejecución de pagos, 2026-11-30 |
+| UI-PAY-01 | Revisar tarjetas de pago y gratuitas, detalle y formulario en 390, 768 y 1366 px. | Avisos visibles y diferenciados, con instrucciones coherentes y sin desbordamiento horizontal. | Aprobada (Playwright) | Navegador integrado; sin captura exportada |
 | CRUD-01 | Crear un evento con datos válidos y volver a consultarlo en el listado. | El evento queda guardado una vez y sus datos se muestran correctamente. | Pendiente | Ruta `create-event.php` disponible; falta ejecutar en base desechable |
 | CRUD-02 | Intentar el alta con campos obligatorios o valores fuera de rango. | El alta se rechaza con errores comprensibles y sin insertar datos. | Pendiente | — |
 | CRUD-03 | Editar un evento existente y comprobar el cambio en detalle/listado. | Se guarda el cambio una sola vez y se conservan los datos no modificados. | Pendiente | — |
@@ -151,6 +161,28 @@ evidencia visual, viewport ni resultado cross-browser.
 | 2026-11-30 | INS-03 | HTTP, POST válido con email ficticio | No aplica | Se creó la reserva aislada y se mostró la confirmación con localizador. | Aprobada (HTTP) | Sin captura de navegador |
 | 2026-11-30 | INS-04 | HTTP, POST con 1 plaza libre y 2 solicitadas | No aplica | El servidor rechazó la reserva por aforo insuficiente y no insertó filas. | Aprobada (HTTP) | Sin captura de navegador |
 | 2026-11-30 | INS-05 | HTTP, POST con token CSRF inválido | No aplica | El servidor rechazó el envío por token inválido. | Aprobada (HTTP) | Sin captura de navegador |
+
+### Ejecución del flujo de pago presencial — 2026-11-30
+
+Se usaron bases de datos desechables independientes de `flock_db`, creadas
+desde el esquema actual y desde la versión anterior del esquema para probar la
+migración. La prueba web se sirvió desde una copia temporal con PHP 8.2.12 y
+MariaDB 10.4.32. La comprobación de interfaz usó el navegador integrado
+Chromium 150.0.7871.250 en Windows; no sustituye la matriz completa de Chrome,
+Firefox y Edge.
+
+| Fecha | ID | Método / navegador y versión | Viewport | Resultado observado | Estado | Evidencia |
+|---|---|---|---|---|---|---|
+| 2026-11-30 | INS-06 | PHP CLI, integración PDO / MariaDB 10.4.32 | No aplica | Reserva de pago creada pendiente con el importe total correcto y límite calculado a 24 horas; el flujo web mostró el estado pendiente y el total. | Aprobada | Base temporal; sin captura |
+| 2026-11-30 | INS-07 | PHP CLI, integración PDO / MariaDB 10.4.32 | No aplica | Se rechazó el correo duplicado y una reserva adicional que excedía el aforo ocupado por una retención activa. | Aprobada | Base temporal; sin captura |
+| 2026-11-30 | INS-08 | PHP CLI, integración PDO / MariaDB 10.4.32 | No aplica | La reserva gratuita quedó confirmada, con `no_aplica` y sin fecha límite. | Aprobada | Base temporal; sin captura |
+| 2026-11-30 | INS-09 | PHP CLI, integración PDO / MariaDB 10.4.32 | No aplica | Con evento a dos horas, el vencimiento coincidió con su inicio y no superó el límite. | Aprobada | Base temporal eliminada |
+| 2026-11-30 | PAY-01 | Playwright, Chromium 150.0.7871.250 / copia temporal | No aplica | Tras autenticarse, la reserva apareció en gestión; el registro del cobro en efectivo la confirmó y la retiró de la lista pendiente. | Aprobada | Aserciones de navegador; sin captura |
+| 2026-11-30 | PAY-02 | PHP CLI, integración PDO / MariaDB 10.4.32 | No aplica | Una reserva con vencimiento pasado no pudo confirmarse; quedó `cancelada`/`caducado` y liberó aforo. | Aprobada | Base temporal; sin captura |
+| 2026-11-30 | PAY-03 | PHP CLI, integración PDO / MariaDB 10.4.32 | No aplica | La cancelación administrativa de una reserva pendiente liberó sus plazas. | Aprobada | Base temporal; sin captura |
+| 2026-11-30 | PAY-04 | Playwright, Chromium 150.0.7871.250 / copia temporal | No aplica | El acceso sin sesión redirigió al login y el POST autenticado con token CSRF incorrecto respondió HTTP 403. | Aprobada | Aserciones de navegador; sin captura |
+| 2026-11-30 | DB-01 | PDO / MariaDB 10.4.32, esquema anterior aislado | No aplica | La migración conservó las seis inscripciones de prueba y añadió los campos de pago; todas permanecieron confirmadas con pago `no_aplica`. | Aprobada | Bases temporales eliminadas |
+| 2026-11-30 | UI-PAY-01 | Playwright, Chromium 150.0.7871.250 / copia temporal | 390 × 844, 768 × 1024, 1366 × 768 | Las tarjetas gratuitas y de pago mostraron el aviso correcto; detalle y formulario explicaron el pago; no hubo desbordamiento horizontal en esos tamaños. | Aprobada (Playwright) | Aserciones sin captura; la exportación de screencast falló |
 
 ### Plantilla para nuevas ejecuciones
 
