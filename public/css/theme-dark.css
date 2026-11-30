@@ -53,3 +53,93 @@ h6 {
     color: var(--color-text-main);
     border-color: var(--color-border);
 }
+
+/* Franjas blancas de Bootstrap */
+.bg-white,
+.bg-light {
+    background-color: var(--color-surface) !important;
+    color: var(--color-text-main) !important;
+}
+
+/* Campo de búsqueda */
+.form-control {
+    background-color: #18181b;
+    color: var(--color-text-main);
+    border-color: var(--color-border);
+}
+
+.form-control::placeholder {
+    color: #adb5bd;
+}
+
+/* Etiqueta "DISCIPLINAS:" */
+.text-uppercase.text-muted,
+.text-body-secondary {
+    color: var(--color-text-muted) !important;
+}
+
+/* Tarjetas (formulario y resumen) */
+.card,
+.bg-white,
+.bg-light {
+    background-color: var(--color-surface) !important;
+    color: var(--color-text-main) !important;
+    border-color: var(--color-border) !important;
+}
+
+/* Bootstrap fuerza text-dark con !important: sobre fondo oscuro no se lee */
+.text-dark {
+    color: var(--color-text-main) !important;
+}
+
+/* Campos del formulario */
+.form-control,
+.form-select {
+    background-color: #18181b;
+    color: var(--color-text-main);
+    border-color: var(--color-border);
+}
+
+.form-control::placeholder {
+    color: #adb5bd;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #18181b;
+    color: var(--color-text-main);
+}
+
+/* Textos de ayuda y labels */
+.form-label,
+.form-text {
+    color: var(--color-text-muted);
+}
+
+/* Barra de aforo */
+.progress {
+    background-color: #2d3748;
+}
+
+/* Botón "Volver" */
+.btn-outline-secondary {
+    color: var(--color-text-muted);
+    border-color: var(--color-border);
+}
+
+/* Botón "Ver actividades" de las tarjetas de categoría */
+.card a.btn,
+.categoria-card .btn,
+.card .btn-categoria {
+    background-color: #2a2d36;
+    color: var(--color-text-main) !important;
+    border: 1px solid #4a5568;
+}
+
+.card a.btn:hover,
+.categoria-card .btn:hover,
+.card .btn-categoria:hover {
+    background-color: #3a4252;
+    color: #ffffff !important;
+    border-color: #718096;
+}
