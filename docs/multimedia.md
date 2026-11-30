@@ -9,6 +9,8 @@ interfaz. No acredita por sí solo permisos, licencias ni derechos de uso.
 | Ruta | Contenido | Estado |
 |---|---|---|
 | `assets/img/` | Imágenes de categorías y eventos en formatos JPG y WebP. | Se utilizan como imágenes de portada o respaldo visual. |
+| `assets/img/Logo-FLOCK.webp` | Logotipo FLOCK con versiones sobre fondos claro y coral en el mismo lienzo. | La versión sobre fondo claro se muestra recortada en la navegación principal. |
+| `assets/img/Escudo-Ayuntamiento_Villaverde-de-la-Ribera.jpg` | Escudo del Ayuntamiento de Villaverde de la Ribera. | Se muestra junto al logotipo en la navegación principal. |
 | `assets/video/concierto1-Pixabay-Josh_Malic.mp4` | Archivo de vídeo de concierto. | Archivo disponible; no se encontró un reproductor integrado en las vistas. |
 | `assets/video/concierto2-Pixabay-ablink1234.mp4` | Archivo de vídeo de concierto. | Archivo disponible; no se encontró un reproductor integrado en las vistas. |
 
