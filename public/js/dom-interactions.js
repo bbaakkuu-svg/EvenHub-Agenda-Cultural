@@ -101,20 +101,19 @@ window.addEventListener('DOMContentLoaded', () => {
             total.textContent = 'Total estimado: Gratuito';
         } else {
             const updateTotal = () => {
-                const requestedSeats = Number.parseInt(quantityInput.value, 10);
-                if (!Number.isFinite(requestedSeats)) {
+                const requestedSeats = Number(quantityInput.value);
+                if (!Number.isInteger(requestedSeats) || requestedSeats < 1 || requestedSeats > maxSeats) {
                     total.textContent = 'Introduce una cantidad de plazas entre 1 y ' + maxSeats + '.';
                     return;
                 }
 
-                const safeSeats = Math.min(maxSeats, Math.max(1, requestedSeats));
-                quantityInput.value = String(safeSeats);
-                total.textContent = 'Total estimado: ' + formatPrice(unitPrice * safeSeats);
+                total.textContent = 'Total estimado: ' + formatPrice(unitPrice * requestedSeats);
             };
 
             quantityInput.addEventListener('input', updateTotal);
             quantityInput.addEventListener('change', () => {
-                if (!Number.isFinite(Number.parseInt(quantityInput.value, 10))) {
+                const requestedSeats = Number(quantityInput.value);
+                if (!Number.isInteger(requestedSeats) || requestedSeats < 1 || requestedSeats > maxSeats) {
                     quantityInput.value = '1';
                 }
                 updateTotal();

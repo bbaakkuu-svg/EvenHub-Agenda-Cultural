@@ -1,3 +1,4 @@
+
 <?php
 /**
  * FLOCK — Agenda Cultural Municipal
@@ -23,7 +24,7 @@ require_once __DIR__ . '/../views/layout/header.php';
 
 <div class="container">
     <!-- Hero Banner Institucional -->
-    <section class="hero-banner p-4 p-md-5 mb-4 rounded-4 text-white bg-flock-primary shadow-sm">
+    <section class="hero-banner p-4 p-md-5 mb-4 rounded-3 text-white bg-flock-primary border">
         <div class="row align-items-center">
             <div class="col-lg-8">
                 <span class="badge bg-danger text-uppercase px-3 py-2 mb-2">Programación Oficial 2026</span>
@@ -32,11 +33,15 @@ require_once __DIR__ . '/../views/layout/header.php';
                 <div class="d-flex flex-wrap gap-2">
                     <a href="#catalogo" class="btn btn-flock-accent btn-lg px-4">Ver Próximos Eventos</a>
                     <a href="#calendario" class="btn btn-outline-light btn-lg px-4">Calendario del Mes</a>
+                    <?php if ($usuarioActual !== null): ?>
+                        <a href="create-event.php" class="btn btn-outline-light btn-lg px-4">Crear evento</a>
+                        <a href="edit-event.php" class="btn btn-outline-light btn-lg px-4">Gestionar eventos</a>
+                    <?php endif; ?>
                 </div>
             </div>
             <div class="col-lg-4 text-center mt-4 mt-lg-0">
                 <div class="p-3 bg-white bg-opacity-10 rounded-3 border border-light border-opacity-25">
-                    <h2 class="h5 fw-bold mb-1">🏛️ Espacios Abiertos</h2>
+                    <h2 class="h5 fw-bold mb-1"><i class="bi bi-building me-1" aria-hidden="true"></i> Espacios Abiertos</h2>
                     <p class="fs-sm text-white-50 mb-0">5 recintos municipales con aforos controlados y reservas gratuitas o a precios populares.</p>
                 </div>
             </div>

@@ -6,7 +6,7 @@ EventHub se ha construido con una **arquitectura web tradicional multipágina**:
 
 | Capa | Tecnología | Dónde se ejecuta |
 |---|---|---|
-| Presentación | HTML5, CSS3, Bootstrap `[VERIFICAR]` | Navegador |
+| Presentación | HTML5, CSS3, Bootstrap 5.3.2 | Navegador |
 | Comportamiento | JavaScript (vanilla) | Navegador |
 | Servidor web | Apache (XAMPP) | Servidor |
 | Lógica de aplicación | PHP con PDO | Servidor |
@@ -21,22 +21,23 @@ Navegador ──GET/POST──► Apache ──► PHP (PDO) ──► MySQL
 
 ## 2. Recorrido de una petición HTTP
 
-**Ejemplo GET: listado de actividades.**
+**Ejemplo GET: listado de eventos.**
 
-1. El usuario pulsa un enlace. El navegador resuelve el host, abre la conexión TCP y envía `GET /index.php?categoria=musica HTTP/1.1` con las cabeceras `Host`, `Cookie` y `Accept`. 
+1. El usuario pulsa un enlace. El navegador resuelve el host, abre la conexión TCP y envía `GET /eventos.php?categoria=3&q=musica HTTP/1.1` con las cabeceras `Host`, `Cookie` y `Accept`.
 2. **Apache** recibe la petición, la asocia al `DocumentRoot` del proyecto y, al tratarse de un `.php`, la entrega al intérprete de PHP.
-3. **PHP** se ejecuta en el servidor: lee `$_GET`, recupera la sesión si procede (`session_start()`) y abre la conexión **PDO**.
-4. Lanza una consulta preparada sobre **MySQL** (`SELECT ... FROM actividades WHERE categoria = :c`) y recibe las filas. `[VERIFICAR nombres de tabla]`
+3. **PHP** se ejecuta en el servidor: lee `$_GET`, recupera la sesión si procede y abre la conexión **PDO**.
+4. `EventoCatalogo` lanza una consulta preparada sobre `eventos`, `categorias`, `espacios_municipales` e `inscripciones`, aplica los filtros y recibe las filas.
 5. PHP recorre los resultados con un bucle y los inserta en la plantilla HTML, escapando la salida con `htmlspecialchars()`.
 6. Apache responde `200 OK` con `Content-Type: text/html` y el documento ya completo.
 7. El navegador construye el DOM, solicita los recursos enlazados (CSS, JS, imágenes, audio, vídeo) con nuevas peticiones GET y ejecuta el JavaScript.
 
-**Ejemplo POST: crear una actividad o inscribirse.**
+**Ejemplo POST: gestionar un evento o inscribirse.**
 
 1. El navegador envía el formulario (`method="post"`) con los datos en el cuerpo de la petición.
-2. PHP los recibe en `$_POST`, **valida en el servidor**, comprueba sesión y permisos y ejecuta un `INSERT` con consulta preparada.
-3. Responde con una **redirección** (`header('Location: ...')`, código 302) al listado o al detalle. Es el patrón *Post/Redirect/Get*: evita que al recargar se reenvíe el formulario.
-4. El navegador sigue la redirección con un GET y muestra la confirmación o el error.
+2. PHP los recibe en `$_POST` y **valida en el servidor**. La creación, edición y eliminación de eventos requieren una sesión autenticada; la inscripción es pública y usa un token CSRF de sesión.
+3. La aplicación ejecuta una operación preparada con PDO. Las reservas verifican de nuevo el estado del evento y el aforo dentro de una transacción.
+4. Tras guardar, PHP responde con una **redirección** (`header('Location: ...')`) siguiendo *Post/Redirect/Get*: se usa HTTP 303 en la inscripción y la redirección predeterminada en la gestión de eventos.
+5. El navegador sigue la redirección con un GET y muestra la confirmación o el error.
 
 ```mermaid
 sequenceDiagram
@@ -44,7 +45,7 @@ sequenceDiagram
     participant A as Apache
     participant P as PHP
     participant M as MySQL
-    N->>A: POST /crear.php (formulario)
+    N->>A: POST /create-event.php (formulario autenticado)
     A->>P: Ejecuta el script
     P->>M: INSERT (consulta preparada)
     M-->>P: OK
@@ -61,14 +62,14 @@ sequenceDiagram
 ### Servidor (Apache + PHP + MySQL)
 
 - **Procesamiento:** lógica de la aplicación, filtrado, generación de las vistas con PHP embebido en HTML.
-- **Persistencia:** CRUD de la entidad principal y consulta de la relacionada, mediante PDO. `[VERIFICAR entidades]`
-- **Sesiones y autenticación:** `session_start()`, contraseñas con `password_hash()` / `password_verify()`, protección de operaciones restringidas. `[VERIFICAR si hay cuentas]`
+- **Persistencia:** CRUD de `eventos` y consultas de `categorias`, `espacios_municipales`, `inscripciones` y `usuarios`, mediante PDO.
+- **Sesiones y autenticación:** las cuentas se almacenan en `usuarios`; las contraseñas se verifican con `password_verify()` y las operaciones de gestión requieren autenticación.
 - **Seguridad:** validación definitiva de todos los datos, consultas preparadas contra inyección SQL y escape de la salida contra XSS.
 
 ### Cliente (navegador)
 
 - **Renderizado:** el navegador interpreta HTML y CSS y construye el DOM.
-- **Interactividad:** JavaScript gestiona eventos y modifica el documento mediante `document` y `window`. `[VERIFICAR funcionalidades concretas]`
+- **Interactividad:** JavaScript gestiona eventos y modifica el documento mediante `document` y `window`. `dom-interactions.js` crea la vista previa accesible del evento y calcula el importe estimado según plazas.
 - **Validación:** el formulario se valida con JavaScript (expresiones regulares y control del evento `submit`) para dar respuesta inmediata.
 - **Preferencia del usuario:** la vista de cuadrícula/lista del catálogo se guarda en una cookie no sensible llamada `catalogView`; si falta o tiene otro valor, se usa la cuadrícula.
 
@@ -86,7 +87,7 @@ Tras confirmar la transacción, el controlador responde con una redirección HTT
 
 PHP se mezcla con el marcado dentro de los ficheros `.php`: Apache ejecuta los bloques `<?php ... ?>` y envía al navegador solo el HTML resultante, sin rastro del código PHP.
 
-Apache y PHP se integran mediante `mod_php` o PHP-FPM (según la configuración de XAMPP `[VERIFICAR]`). No se usa servidor de aplicaciones: el proyecto no lo necesita.
+Apache ejecuta PHP mediante la integración configurada por XAMPP. No se usa un servidor de aplicaciones adicional.
 
 Los modelos mantienen sus interfaces públicas y delegan responsabilidades específicas: `Evento` separa consultas de catálogo, resúmenes y persistencia; `Inscripcion` delega las lecturas en `InscripcionConsulta` y el registro en `InscripcionRegistrar`, que delega las comprobaciones de disponibilidad en `InscripcionDisponibilidad`. `Database` se limita a crear la conexión y la pantalla de error se mantiene en `views/errors/database-unavailable.php`.
 
@@ -94,7 +95,7 @@ Las imágenes de respaldo del catálogo se guardan en `assets/img/` y se sirven 
 
 ### JavaScript en el navegador
 
-- Se enlaza con `<script src="js/app.js" defer></script>`, de modo que no bloquea la carga del HTML. `[VERIFICAR ruta]`
+- Los scripts se cargan desde `views/layout/footer.php`: `cookies.js`, `validator.js`, `dom-interactions.js` y `EventAgendaManager.js`.
 - Opera sobre el DOM que PHP ya ha generado y sin JavaScript la aplicación sigue funcionando con enlaces y formularios; con él gana validación y comodidad.
 - El código se organiza en funciones reutilizables y clases pequeñas con responsabilidades diferenciadas. `public/js/EventAgendaManager.js` conecta los controles del catálogo con `EventAgendaFilter`, que filtra las tarjetas cargadas.
 - Particularidades de los scripts: se interpretan en el navegador, tipado dinámico, ejecución dirigida por eventos y acceso limitado por la seguridad del navegador.
@@ -105,6 +106,10 @@ Las imágenes de respaldo del catálogo se guardan en `assets/img/` y se sirven 
 `EventAgendaManager` se inicializa únicamente en páginas que contienen el catálogo de eventos; conecta la entrada y el botón de reinicio con el DOM. `EventAgendaFilter` guarda las tarjetas cargadas, normaliza el texto y aplica el filtro, devolviendo las estadísticas para actualizar el contador. La búsqueda ignora diferencias entre mayúsculas y minúsculas y acentos.
 
 El filtrado en vivo solo actúa sobre las tarjetas que PHP ya ha renderizado. El formulario GET y su botón Buscar siguen enviando la consulta al servidor; no se modifican las consultas ni se sustituyen los filtros de backend. Sin JavaScript, el formulario GET mantiene la búsqueda disponible.
+
+#### Vista previa y estimación de plazas
+
+`dom-interactions.js` construye la vista previa del evento con `document.createElement` y la añade al DOM. La ventana se cierra con el botón, al pulsar fuera o con Escape; gestiona el foco y limita la navegación por teclado. El estimador valida el número entero de plazas frente a la disponibilidad y muestra el total sin crear una reserva.
 
 ### HTML y CSS
 

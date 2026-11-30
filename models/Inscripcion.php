@@ -19,15 +19,29 @@ class Inscripcion
         return InscripcionConsulta::plazasOcupadasPorEvento($eventoId);
     }
 
-    /**
-     * @param int $eventoId
-     * @param string $nombre
-     * @param string $email
-     * @param string $telefono
-     * @param int $plazas Plazas solicitadas (1 a 5)
-     * @param string|null $observaciones
-     * @return string Código localizador generado (ej: FLK-0123456789ABCDEF)
-     */
+    public static function existeInscripcionActiva(int $eventoId, string $email): bool
+    {
+        return InscripcionConsulta::existeInscripcionActiva($eventoId, $email);
+    }
+
+    public static function reservarConValidacion(
+        int $eventoId,
+        string $nombre,
+        string $email,
+        string $telefono,
+        int $plazas = 1,
+        ?string $observaciones = null
+    ): string {
+        return InscripcionRegistrar::registrar(
+            $eventoId,
+            $nombre,
+            $email,
+            $telefono,
+            $plazas,
+            $observaciones
+        );
+    }
+
     public static function registrar(
         int $eventoId,
         string $nombre,

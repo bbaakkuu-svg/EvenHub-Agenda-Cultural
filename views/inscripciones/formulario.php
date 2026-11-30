@@ -27,7 +27,12 @@ declare(strict_types=1);
                     <?php endif; ?>
 
                     <?php if ($eventoReservable): ?>
-                        <form action="inscribirse.php?evento_id=<?= (int) $evento['id'] ?>" method="post">
+                        <form
+                            action="inscribirse.php?evento_id=<?= (int) $evento['id'] ?>"
+                            method="post"
+                            data-validate="inscripcion"
+                            novalidate
+                        >
                             <input type="hidden" name="evento_id" value="<?= (int) $evento['id'] ?>">
                             <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
 
@@ -96,6 +101,7 @@ declare(strict_types=1);
                                     id="plazas"
                                     name="plazas"
                                     value="<?= e($datos['plazas']) ?>"
+                                    data-max-plazas="<?= min(5, $plazasDisponibles) ?>"
                                     min="1"
                                     max="<?= min(5, $plazasDisponibles) ?>"
                                     step="1"
