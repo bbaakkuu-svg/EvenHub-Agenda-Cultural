@@ -1,29 +1,55 @@
-/* =============================================================================
-   FLOCK — Agenda Cultural Municipal
-   Hoja de Estilos Alternativa: Tema Accesible / Alto Contraste (theme-dark.css)
-   ============================================================================= */
-
 :root {
     --color-bg-light: #121212;
+    /* fondo de la página */
     --color-surface: #1e1e1e;
+    /* tarjetas, calendario */
     --color-text-main: #f8f9fa;
-    --color-text-muted: #adb5bd;
-    --color-border: #2d3748;
+    /* texto principal (≈17:1 sobre el fondo) */
+    --color-text-muted: #ced4da;
+    /* texto secundario (≈10:1) */
+    --color-border: #3a4252;
 }
 
 body {
-    background-color: #121212;
-    color: #f8f9fa;
+    background-color: var(--color-bg-light);
+    color: var(--color-text-main);
 }
 
 .calendar-container,
 .event-card {
-    background-color: #1e1e1e;
-    border-color: #2d3748;
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text-main);
 }
 
 .calendar-day-cell {
     background-color: #18181b;
     border-color: #27272a;
-    color: #f8f9fa;
+    color: var(--color-text-main);
+}
+
+/* Días del mes anterior/siguiente (los de .text-muted) */
+.calendar-day-cell.text-muted {
+    color: #8b949e !important;
+}
+
+/* Bootstrap fuerza estos colores con !important, hay que sobrescribirlos */
+.text-muted,
+.text-secondary {
+    color: var(--color-text-muted) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--color-text-main);
+}
+
+.form-select {
+    background-color: var(--color-surface);
+    color: var(--color-text-main);
+    border-color: var(--color-border);
 }
