@@ -43,34 +43,47 @@ window.addEventListener('DOMContentLoaded', () => {
     const viewControls = document.getElementById('catalog-view-controls');
     const viewButtons = document.querySelectorAll('[data-catalog-view]');
 
-    if (!catalog || !viewControls || viewButtons.length === 0) {
+    if (catalog && viewControls && viewButtons.length > 0) {
+        const applyView = (view) => {
+            catalog.dataset.view = view;
+            viewButtons.forEach((button) => {
+                const isSelected = button.dataset.catalogView === view;
+                button.setAttribute('aria-pressed', String(isSelected));
+                button.classList.toggle('active', isSelected);
+            });
+        };
+
+        applyView(getCookie('catalogView') === 'list' ? 'list' : 'grid');
+        viewButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                const selectedView = button.dataset.catalogView;
+                if (selectedView !== 'grid' && selectedView !== 'list') {
+                    return;
+                }
+
+                applyView(selectedView);
+                setCookie('catalogView', selectedView, 180);
+            });
+        });
+        viewControls.hidden = false;
+    }
+
+    const btnToggle = document.getElementById('btn-theme-toggle');
+    const darkStylesheet = document.getElementById('theme-dark-stylesheet');
+    if (!btnToggle || !darkStylesheet) {
         return;
     }
 
-    const applyView = (view) => {
-        catalog.dataset.view = view;
-        viewButtons.forEach((button) => {
-            const isSelected = button.dataset.catalogView === view;
-            button.setAttribute('aria-pressed', String(isSelected));
-            button.classList.toggle('active', isSelected);
-        });
+    const applyTheme = (isDark) => {
+        darkStylesheet.disabled = !isDark;
+        btnToggle.textContent = isDark ? '☀️' : '🌙';
+        btnToggle.setAttribute('aria-pressed', String(isDark));
     };
 
-    const savedView = getCookie('catalogView');
-    const initialView = savedView === 'list' ? 'list' : 'grid';
-    applyView(initialView);
-
-    viewButtons.forEach((button) => {
-        button.addEventListener('click', () => {
-            const selectedView = button.dataset.catalogView;
-            if (selectedView !== 'grid' && selectedView !== 'list') {
-                return;
-            }
-
-            applyView(selectedView);
-            setCookie('catalogView', selectedView, 180);
-        });
+    applyTheme(getCookie('tema_visual') === 'dark');
+    btnToggle.addEventListener('click', () => {
+        const activarOscuro = darkStylesheet.disabled;
+        applyTheme(activarOscuro);
+        setCookie('tema_visual', activarOscuro ? 'dark' : 'light', 30);
     });
-
-    viewControls.hidden = false;
 });

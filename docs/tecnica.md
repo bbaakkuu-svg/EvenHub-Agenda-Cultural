@@ -71,7 +71,7 @@ sequenceDiagram
 - **Renderizado:** el navegador interpreta HTML y CSS y construye el DOM.
 - **Interactividad:** JavaScript gestiona eventos y modifica el documento mediante `document` y `window`. `dom-interactions.js` crea la vista previa accesible del evento y calcula el importe estimado según plazas.
 - **Validación:** el formulario se valida con JavaScript (expresiones regulares y control del evento `submit`) para dar respuesta inmediata.
-- **Preferencia del usuario:** la vista de cuadrícula/lista del catálogo se guarda en una cookie no sensible llamada `catalogView`; si falta o tiene otro valor, se usa la cuadrícula.
+- **Preferencias del usuario:** la vista de cuadrícula/lista del catálogo (`catalogView`) y el tema (`tema_visual`) se guardan en cookies no sensibles; los valores no reconocidos restablecen la cuadrícula y el tema claro.
 
 **Regla de diseño:** el cliente mejora la experiencia, pero **nunca es de fiar**. Cualquier validación del navegador se repite en el servidor porque puede saltarse.
 
@@ -99,7 +99,7 @@ Las imágenes de respaldo del catálogo se guardan en `assets/img/` y se sirven 
 - Opera sobre el DOM que PHP ya ha generado y sin JavaScript la aplicación sigue funcionando con enlaces y formularios; con él gana validación y comodidad.
 - El código se organiza en funciones reutilizables y clases pequeñas con responsabilidades diferenciadas. `public/js/EventAgendaManager.js` conecta los controles del catálogo con `EventAgendaFilter`, que filtra las tarjetas cargadas.
 - Particularidades de los scripts: se interpretan en el navegador, tipado dinámico, ejecución dirigida por eventos y acceso limitado por la seguridad del navegador.
-- `public/js/cookies.js` expone `setCookie`, `getCookie` y `deleteCookie`. La preferencia `catalogView` acepta `grid` o `list`, expira en 180 días y usa `path=/` y `SameSite=Lax`. Se lee al cargar el DOM y solo contiene una opción visual, nunca credenciales ni datos personales.
+- `public/js/cookies.js` expone `setCookie`, `getCookie` y `deleteCookie`. `catalogView` acepta `grid` o `list` y expira en 180 días; `tema_visual` acepta `light` o `dark` y expira en 30 días. Ambas usan `path=/` y `SameSite=Lax`; solo contienen preferencias visuales, nunca credenciales ni datos personales.
 
 #### Gestión del catálogo con `EventAgendaManager`
 
