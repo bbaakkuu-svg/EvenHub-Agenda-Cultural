@@ -1,4 +1,3 @@
-
 <?php
 
 session_start();
@@ -7,6 +6,15 @@ require_once __DIR__ . '/../config/config.php';
 
 // ASIGNAMOS UNA IMAGEN SEGÚN LA CATEGORÍA
 $imagenesCategorias = [
+    'festivales' => '../assets/img/evento-festivales.webp',
+
+    'cineforum' => '../assets/img/cineforum.webp',
+
+    'musica-directo' => '../assets/img/musica-directo.webp',
+
+    'arte-urbano' => '../assets/img/evento-arte-urbano.webp',
+
+    'charlas-conferencias' => '../assets/img/conferencias.webp'
 ];
 
 // RECOGEMOS EL ID DEL EVENTO QUE QUEREMOS EDITAR
@@ -40,7 +48,6 @@ if ($id === "") {
     $stmt = $pdo->prepare($sql);
     $stmt->execute();
     $eventos = $stmt->fetchAll();
-
 } else {
 
     // SI HAY ID, COMPROBAMOS QUE SEA VÁLIDO
@@ -176,7 +183,7 @@ if ($id === "") {
             if ($aforo > $resultadoEspacio["aforo_maximo"]) {
                 throw new Exception(
                     "El aforo supera la capacidad máxima del espacio ("
-                    . $resultadoEspacio["aforo_maximo"] . " personas)."
+                        . $resultadoEspacio["aforo_maximo"] . " personas)."
                 );
             }
 
@@ -184,7 +191,6 @@ if ($id === "") {
             if ($categoria == $evento['categoria_id']) {
 
                 $imagen = $evento['imagen_url'];
-
             } else {
 
                 // SI CAMBIAMOS DE CATEGORÍA, ASIGNAMOS SU IMAGEN PREDETERMINADA
@@ -234,7 +240,6 @@ if ($id === "") {
 
             header("Location: edit-event.php?id=" . $id);
             exit;
-
         } catch (Throwable $e) {
 
             if ($pdo->inTransaction()) {
@@ -268,7 +273,7 @@ require_once __DIR__ . '/../views/layout/header.php';
         <!-- LISTADO DE TODOS LOS EVENTOS -->
         <h1>Gestionar eventos</h1>
 
-        <?php if ($mensaje != ""){ ?>
+        <?php if ($mensaje != "") { ?>
             <p style="color: green;">
                 <?= htmlspecialchars($mensaje) ?>
             </p>
@@ -291,7 +296,7 @@ require_once __DIR__ . '/../views/layout/header.php';
 
             <tbody>
 
-                <?php foreach ($eventos as $eventoItem){ ?>
+                <?php foreach ($eventos as $eventoItem) { ?>
 
                     <tr>
 
@@ -305,8 +310,13 @@ require_once __DIR__ . '/../views/layout/header.php';
 
                         <td>
                             <a href="/DAW_Ilerna/EvenHub-Agenda-Cultural/public/edit-event.php?id=<?= $eventoItem['id'] ?>"
-                               class="btn btn-primary btn-sm">
+                                class="btn btn-primary btn-sm">
                                 Editar
+                            </a>
+
+                            <a href="eliminar-evento.php?id=<?= $eventoItem['id'] ?>"
+                                class="btn btn-danger btn-sm">
+                                Eliminar
                             </a>
                         </td>
 
@@ -323,13 +333,13 @@ require_once __DIR__ . '/../views/layout/header.php';
         <!-- FORMULARIO PARA EDITAR EL EVENTO SELECCIONADO -->
         <h1>Editar evento</h1>
 
-        <?php if ($error != ""){ ?>
+        <?php if ($error != "") { ?>
             <p style="color: red;">
                 <?= htmlspecialchars($error) ?>
             </p>
         <?php } ?>
 
-        <?php if ($mensaje != ""){ ?>
+        <?php if ($mensaje != "") { ?>
             <p style="color: green;">
                 <?= htmlspecialchars($mensaje) ?>
             </p>
@@ -342,7 +352,7 @@ require_once __DIR__ . '/../views/layout/header.php';
 
             <select name="categoria" id="categoria" required>
 
-                <?php foreach ($categorias as $categoriaItem){ ?>
+                <?php foreach ($categorias as $categoriaItem) { ?>
 
                     <option value="<?= $categoriaItem['id'] ?>"
                         <?= ($_POST['categoria'] ?? $evento['categoria_id']) == $categoriaItem['id'] ? 'selected' : '' ?>>
@@ -360,7 +370,7 @@ require_once __DIR__ . '/../views/layout/header.php';
 
             <select name="espacioMunicipal" id="espacioMunicipal" required>
 
-                <?php foreach ($espacios as $espacioItem){ ?>
+                <?php foreach ($espacios as $espacioItem) { ?>
 
                     <option value="<?= $espacioItem['id'] ?>"
                         <?= ($_POST['espacioMunicipal'] ?? $evento['espacio_id']) == $espacioItem['id'] ? 'selected' : '' ?>>
@@ -378,8 +388,8 @@ require_once __DIR__ . '/../views/layout/header.php';
             <label for="titulo">Nombre del evento:</label>
 
             <input type="text" name="titulo" id="titulo"
-                   value="<?= htmlspecialchars($_POST['titulo'] ?? $evento['titulo']) ?>"
-                   maxlength="150" required>
+                value="<?= htmlspecialchars($_POST['titulo'] ?? $evento['titulo']) ?>"
+                maxlength="150" required>
 
             <br><br>
 
@@ -396,8 +406,8 @@ require_once __DIR__ . '/../views/layout/header.php';
             <label for="fechaHora">Fecha y hora:</label>
 
             <input type="datetime-local" name="fechaHora" id="fechaHora"
-                   value="<?= htmlspecialchars($_POST['fechaHora'] ?? date('Y-m-d\TH:i', strtotime($evento['fecha'] . ' ' . $evento['hora']))) ?>"
-                   required>
+                value="<?= htmlspecialchars($_POST['fechaHora'] ?? date('Y-m-d\TH:i', strtotime($evento['fecha'] . ' ' . $evento['hora']))) ?>"
+                required>
 
             <br><br>
 
@@ -405,8 +415,8 @@ require_once __DIR__ . '/../views/layout/header.php';
             <label for="aforo">Aforo del evento:</label>
 
             <input type="number" name="aforo" id="aforo" min="1"
-                   value="<?= htmlspecialchars($_POST['aforo'] ?? $evento['aforo_total']) ?>"
-                   required>
+                value="<?= htmlspecialchars($_POST['aforo'] ?? $evento['aforo_total']) ?>"
+                required>
 
             <br><br>
 
@@ -414,9 +424,9 @@ require_once __DIR__ . '/../views/layout/header.php';
             <label for="precio">Precio del evento (€):</label>
 
             <input type="number" name="precio" id="precio"
-                   min="0" max="9999.99" step="0.01"
-                   value="<?= htmlspecialchars($_POST['precio'] ?? $evento['precio']) ?>"
-                   required>
+                min="0" max="9999.99" step="0.01"
+                value="<?= htmlspecialchars($_POST['precio'] ?? $evento['precio']) ?>"
+                required>
 
             <br><br>
 

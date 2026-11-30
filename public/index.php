@@ -19,7 +19,7 @@ $sql = "SELECT
             eventos.hora,
             eventos.aforo_total,
             eventos.precio,
-            categorias.id AS categoria_id,
+            eventos.imagen_url,
             categorias.nombre AS categoria,
             categorias.color_badge,
             espacios_municipales.nombre AS espacio
@@ -31,15 +31,6 @@ $sql = "SELECT
 $stmt = $pdo->prepare($sql);
 $stmt->execute();
 $eventos = $stmt->fetchAll();
-
-// ASIGNAMOS UNA IMAGEN SEGÚN EL ID DE LA CATEGORÍA
-$imagenesCategorias = [
-    1 => '../assets/img/evento-festivales.webp',
-    2 => '../assets/img/evento-cineforum.webp',
-    3 => '../assets/img/evento-musica.webp',
-    4 => '../assets/img/evento-arte-urbano.webp',
-    5 => '../assets/img/evento-charlas.webp'
-];
 
 require_once __DIR__ . '/../views/layout/header.php';
 ?>
@@ -55,6 +46,8 @@ require_once __DIR__ . '/../views/layout/header.php';
                 <div class="d-flex flex-wrap gap-2">
                     <a href="#catalogo" class="btn btn-flock-accent btn-lg px-4">Ver Próximos Eventos</a>
                     <a href="#calendario" class="btn btn-outline-light btn-lg px-4">Calendario del Mes</a>
+                    <!-- BOTÓN PARA CREAR EVENTOS -->
+                    <a href="create-event.php" class="btn btn-outline-light btn-lg px-4">Crear evento</a>
                     <a href="edit-event.php" class="btn btn-outline-light btn-lg px-4">Gestionar eventos</a>
                 </div>
             </div>
@@ -186,20 +179,23 @@ require_once __DIR__ . '/../views/layout/header.php';
 
         <!-- Rejilla Responsive de Tarjetas -->
         <div class="row g-4">
-
             <?php foreach ($eventos as $evento): ?>
-
                 <?php
-                // OBTENEMOS LA IMAGEN SEGÚN LA CATEGORÍA DEL EVENTO
-                $imagenEvento = $imagenesCategorias[$evento['categoria_id']]
-                    ?? '../assets/img/papafox-monkey-3507317_1920.jpg';
+                // IMAGEN POR DEFECTO DEL EVENTO
+                $imagenEvento = '../assets/img/papafox-monkey-3507317_1920.jpg';
+
+                // COMPROBAMOS SI EXISTE LA IMAGEN GUARDADA EN LA BASE DE DATOS
+                if (
+                    !empty($evento['imagen_url']) &&
+                    file_exists(__DIR__ . '/' . $evento['imagen_url'])
+                ) {
+                    $imagenEvento = $evento['imagen_url'];
+                }
                 ?>
 
                 <div class="col-12 col-md-6 col-lg-4">
                     <article class="event-card">
-
                         <div class="event-card-img-wrapper">
-
                             <img src="<?= htmlspecialchars($imagenEvento) ?>"
                                  alt="<?= htmlspecialchars($evento['titulo']) ?>"
                                  class="event-card-img">
@@ -218,11 +214,9 @@ require_once __DIR__ . '/../views/layout/header.php';
                                         : number_format($evento['precio'], 2, ',', '.') . ' €' ?>
                                 </span>
                             </div>
-
                         </div>
 
                         <div class="p-3 d-flex flex-column flex-grow-1">
-
                             <h3 class="h5 fw-bold mb-2">
                                 <?= htmlspecialchars($evento['titulo']) ?>
                             </h3>
@@ -232,7 +226,6 @@ require_once __DIR__ . '/../views/layout/header.php';
                             </p>
 
                             <div class="fs-xs text-secondary mb-3 d-flex flex-column gap-1">
-
                                 <span>
                                     <i class="bi bi-calendar3 me-1" aria-hidden="true"></i>
                                     <strong><?= date('d/m/Y', strtotime($evento['fecha'])) ?></strong>
@@ -248,21 +241,16 @@ require_once __DIR__ . '/../views/layout/header.php';
                                     <i class="bi bi-people me-1" aria-hidden="true"></i>
                                     <strong><?= $evento['aforo_total'] ?> plazas</strong>
                                 </span>
-
                             </div>
 
                             <a href="evento.php?id=<?= $evento['id'] ?>"
                                class="btn btn-flock-accent w-100 text-center">
                                 Detalles e Inscripción
                             </a>
-
                         </div>
-
                     </article>
                 </div>
-
             <?php endforeach; ?>
-
         </div>
     </section>
 </div>
