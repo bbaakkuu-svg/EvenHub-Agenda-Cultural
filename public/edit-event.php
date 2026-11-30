@@ -1,7 +1,13 @@
 <?php
+declare(strict_types=1);
+
 require_once __DIR__ . '/../includes/auth.php';
 requerirAutenticacion();
-require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../includes/conexion.php';
+require_once __DIR__ . '/../includes/helpers.php';
+require_once __DIR__ . '/../models/Inscripcion.php';
+
+$pdo = obtenerConexion();
 
 // ASIGNAMOS UNA IMAGEN SEGÚN LA CATEGORÍA
 $imagenesCategorias = [
@@ -18,12 +24,17 @@ $imagenesCategorias = [
 
 // RECOGEMOS EL ID DEL EVENTO QUE QUEREMOS EDITAR
 $id = $_GET["id"] ?? "";
+$csrfToken = generarTokenCsrf();
 
 // RECOGEMOS LOS MENSAJES DE CONFIRMACIÓN
 $mensaje = $_SESSION["flash"] ?? "";
 unset($_SESSION["flash"]);
 
 $error = "";
+$valorFormulario = static function (string $nombre, mixed $predeterminado): string {
+    $valor = $_POST[$nombre] ?? $predeterminado;
+    return is_scalar($valor) ? (string) $valor : (string) $predeterminado;
+};
 
 // COMPROBAMOS SI HEMOS RECIBIDO UN ID
 if ($id === "") {
@@ -50,8 +61,9 @@ if ($id === "") {
 } else {
 
     // SI HAY ID, COMPROBAMOS QUE SEA VÁLIDO
-    if (!filter_var($id, FILTER_VALIDATE_INT) || $id <= 0) {
-        die("El identificador del evento no es válido.");
+    if (!is_string($id) || !filter_var($id, FILTER_VALIDATE_INT) || $id <= 0) {
+        http_response_code(400);
+        exit('El identificador del evento no es válido.');
     }
 
     // CONSULTAMOS LOS DATOS DEL EVENTO SELECCIONADO
@@ -68,16 +80,27 @@ if ($id === "") {
 
     // SI RECIBIMOS DATOS DEL FORMULARIO, LOS VALIDAMOS
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        if (!validarTokenCsrf($_POST['csrf_token'] ?? null)) {
+            http_response_code(403);
+            $error = 'La sesión del formulario ha caducado. Recarga la página e inténtalo de nuevo.';
+        } else {
+            try {
+            $leerCampo = static function (string $nombre): string {
+                $valor = $_POST[$nombre] ?? '';
+                if (!is_string($valor)) {
+                    throw new InvalidArgumentException('Los datos del formulario no son válidos.');
+                }
 
-        try {
+                return $valor;
+            };
 
-            $categoria = $_POST["categoria"] ?? "";
-            $espacioMunicipal = $_POST["espacioMunicipal"] ?? "";
-            $titulo = trim($_POST["titulo"] ?? "");
-            $descripcion = trim($_POST["descripcion"] ?? "");
-            $fechaHora = $_POST["fechaHora"] ?? "";
-            $aforo = $_POST["aforo"] ?? "";
-            $precio = trim($_POST["precio"] ?? "");
+            $categoria = $leerCampo("categoria");
+            $espacioMunicipal = $leerCampo("espacioMunicipal");
+            $titulo = trim($leerCampo("titulo"));
+            $descripcion = trim($leerCampo("descripcion"));
+            $fechaHora = $leerCampo("fechaHora");
+            $aforo = $leerCampo("aforo");
+            $precio = trim($leerCampo("precio"));
 
             // COMPROBAMOS QUE LOS CAMPOS OBLIGATORIOS ESTÉN COMPLETOS
             $campos = [
@@ -91,7 +114,7 @@ if ($id === "") {
 
             foreach ($campos as $nombre => $valor) {
                 if ($valor === "") {
-                    throw new Exception("El campo $nombre es obligatorio.");
+                    throw new InvalidArgumentException("El campo $nombre es obligatorio.");
                 }
             }
 
@@ -99,12 +122,12 @@ if ($id === "") {
             $longitudTitulo = function_exists('mb_strlen') ? mb_strlen($titulo) : strlen($titulo);
 
             if ($longitudTitulo > 150) {
-                throw new Exception("El título no puede superar los 150 caracteres.");
+                throw new InvalidArgumentException("El título no puede superar los 150 caracteres.");
             }
 
             // COMPROBAMOS QUE EL PRECIO SEA VÁLIDO
             if ($precio === "") {
-                throw new Exception("El precio del evento es obligatorio.");
+                throw new InvalidArgumentException("El precio del evento es obligatorio.");
             }
 
             if (
@@ -112,19 +135,19 @@ if ($id === "") {
                 $precio < 0 ||
                 $precio > 9999.99
             ) {
-                throw new Exception("El precio debe ser un número entre 0 y 9999.99 euros.");
+                throw new InvalidArgumentException("El precio debe ser un número entre 0 y 9999.99 euros.");
             }
 
             // COMPROBAMOS QUE EL PRECIO NO TENGA MÁS DE DOS DECIMALES
             if (!preg_match('/^\d+(\.\d{1,2})?$/', $precio)) {
-                throw new Exception("El precio no puede tener más de dos decimales.");
+                throw new InvalidArgumentException("El precio no puede tener más de dos decimales.");
             }
 
             // COMPROBAMOS QUE LA FECHA Y HORA SEAN VÁLIDAS
             $fechaEvento = DateTime::createFromFormat('Y-m-d\TH:i', $fechaHora);
 
             if (!$fechaEvento || $fechaEvento->format('Y-m-d\TH:i') != $fechaHora) {
-                throw new Exception("La fecha y hora introducidas no son válidas.");
+                throw new InvalidArgumentException("La fecha y hora introducidas no son válidas.");
             }
 
             // COMPROBAMOS QUE LA FECHA SEA FUTURA SI SE HA MODIFICADO
@@ -136,7 +159,7 @@ if ($id === "") {
             $fechaActual = new DateTime();
 
             if ($fechaHora != $fechaOriginal && $fechaEvento < $fechaActual) {
-                throw new Exception("No puedes cambiar la fecha a una fecha pasada.");
+                throw new InvalidArgumentException("No puedes cambiar la fecha a una fecha pasada.");
             }
 
             // SEPARAMOS LA FECHA Y LA HORA DEL EVENTO
@@ -145,7 +168,7 @@ if ($id === "") {
 
             // COMPROBAMOS QUE LA CATEGORÍA SELECCIONADA EXISTA
             if (!filter_var($categoria, FILTER_VALIDATE_INT) || $categoria <= 0) {
-                throw new Exception("La categoría seleccionada no es válida.");
+                throw new InvalidArgumentException("La categoría seleccionada no es válida.");
             }
 
             $sql = "SELECT id, slug FROM categorias WHERE id = ?";
@@ -155,12 +178,12 @@ if ($id === "") {
             $resultadoCategoria = $stmt->fetch();
 
             if (!$resultadoCategoria) {
-                throw new Exception("La categoría seleccionada no existe.");
+                throw new InvalidArgumentException("La categoría seleccionada no existe.");
             }
 
             // COMPROBAMOS QUE EL ESPACIO MUNICIPAL EXISTA
             if (!filter_var($espacioMunicipal, FILTER_VALIDATE_INT) || $espacioMunicipal <= 0) {
-                throw new Exception("El espacio municipal seleccionado no es válido.");
+                throw new InvalidArgumentException("El espacio municipal seleccionado no es válido.");
             }
 
             $sql = "SELECT aforo_maximo FROM espacios_municipales WHERE id = ?";
@@ -170,17 +193,17 @@ if ($id === "") {
             $resultadoEspacio = $stmt->fetch();
 
             if (!$resultadoEspacio) {
-                throw new Exception("El espacio municipal seleccionado no existe.");
+                throw new InvalidArgumentException("El espacio municipal seleccionado no existe.");
             }
 
             // COMPROBAMOS QUE EL AFORO SEA POSITIVO
             if (!filter_var($aforo, FILTER_VALIDATE_INT) || $aforo <= 0) {
-                throw new Exception("El aforo debe ser un número entero mayor que cero.");
+                throw new InvalidArgumentException("El aforo debe ser un número entero mayor que cero.");
             }
 
             // COMPROBAMOS QUE EL AFORO NO SUPERE LA CAPACIDAD DEL ESPACIO
             if ($aforo > $resultadoEspacio["aforo_maximo"]) {
-                throw new Exception(
+                throw new InvalidArgumentException(
                     "El aforo supera la capacidad máxima del espacio ("
                         . $resultadoEspacio["aforo_maximo"] . " personas)."
                 );
@@ -196,7 +219,7 @@ if ($id === "") {
                 $slugCategoria = $resultadoCategoria["slug"];
 
                 if (!isset($imagenesCategorias[$slugCategoria])) {
-                    throw new Exception("No hay una imagen predeterminada para esta categoría.");
+                    throw new InvalidArgumentException("No hay una imagen predeterminada para esta categoría.");
                 }
 
                 $imagen = $imagenesCategorias[$slugCategoria];
@@ -216,6 +239,18 @@ if ($id === "") {
                     WHERE id = ?";
 
             $pdo->beginTransaction();
+            $stmtBloqueo = $pdo->prepare('SELECT id FROM eventos WHERE id = ? FOR UPDATE');
+            $stmtBloqueo->execute([$id]);
+            if (!$stmtBloqueo->fetchColumn()) {
+                throw new InvalidArgumentException('El evento seleccionado ya no existe.');
+            }
+
+            $plazasOcupadas = Inscripcion::plazasOcupadasPorEvento((int) $id);
+            if ((int) $aforo < $plazasOcupadas) {
+                throw new InvalidArgumentException(
+                    "El aforo no puede ser menor que las {$plazasOcupadas} plazas ya reservadas."
+                );
+            }
 
             $stmt = $pdo->prepare($sql);
 
@@ -239,13 +274,21 @@ if ($id === "") {
 
             header("Location: edit-event.php?id=" . $id);
             exit;
-        } catch (Throwable $e) {
+            } catch (InvalidArgumentException $e) {
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                }
 
-            if ($pdo->inTransaction()) {
-                $pdo->rollBack();
+                $error = $e->getMessage();
+            } catch (Throwable $e) {
+
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                }
+
+                error_log('[FLOCK Editar Evento] ' . $e->getMessage());
+                $error = 'No se pudo actualizar el evento. Inténtalo de nuevo más tarde.';
             }
-
-            $error = $e->getMessage();
         }
     }
 
@@ -262,10 +305,10 @@ if ($id === "") {
     $espacios = $stmtEspacios->fetchAll();
 }
 
+$pageTitle = empty($id) ? 'Gestionar eventos' : 'Editar evento';
+$activeNav = 'admin';
 require_once __DIR__ . '/../views/layout/header.php';
 ?>
-
-<body>
 
     <?php if (empty($id)) { ?>
 
@@ -344,7 +387,8 @@ require_once __DIR__ . '/../views/layout/header.php';
             </p>
         <?php } ?>
 
-        <form method="POST" action="edit-event.php?id=<?= $id ?>" data-validate="evento" novalidate>
+        <form method="POST" action="edit-event.php?id=<?= (int) $id ?>" data-validate="evento" novalidate>
+            <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
 
             <!-- SELECCIONAMOS LA CATEGORÍA DEL EVENTO -->
             <label for="categoria">Categoría del evento:</label>
@@ -354,7 +398,7 @@ require_once __DIR__ . '/../views/layout/header.php';
                 <?php foreach ($categorias as $categoriaItem) { ?>
 
                     <option value="<?= $categoriaItem['id'] ?>"
-                        <?= ($_POST['categoria'] ?? $evento['categoria_id']) == $categoriaItem['id'] ? 'selected' : '' ?>>
+                        <?= $valorFormulario('categoria', $evento['categoria_id']) == $categoriaItem['id'] ? 'selected' : '' ?>>
                         <?= htmlspecialchars($categoriaItem['nombre']) ?>
                     </option>
 
@@ -372,7 +416,7 @@ require_once __DIR__ . '/../views/layout/header.php';
                 <?php foreach ($espacios as $espacioItem) { ?>
 
                     <option value="<?= $espacioItem['id'] ?>"
-                        <?= ($_POST['espacioMunicipal'] ?? $evento['espacio_id']) == $espacioItem['id'] ? 'selected' : '' ?>>
+                        <?= $valorFormulario('espacioMunicipal', $evento['espacio_id']) == $espacioItem['id'] ? 'selected' : '' ?>>
                         <?= htmlspecialchars($espacioItem['nombre']) ?>
                         (Max: <?= $espacioItem['aforo_maximo'] ?> personas)
                     </option>
@@ -387,7 +431,7 @@ require_once __DIR__ . '/../views/layout/header.php';
             <label for="titulo">Nombre del evento:</label>
 
             <input type="text" name="titulo" id="titulo"
-                value="<?= htmlspecialchars($_POST['titulo'] ?? $evento['titulo']) ?>"
+                value="<?= htmlspecialchars($valorFormulario('titulo', $evento['titulo'])) ?>"
                 maxlength="150" required>
 
             <br><br>
@@ -397,7 +441,7 @@ require_once __DIR__ . '/../views/layout/header.php';
 
             <br>
 
-            <textarea name="descripcion" id="descripcion" required><?= htmlspecialchars($_POST['descripcion'] ?? $evento['descripcion']) ?></textarea>
+            <textarea name="descripcion" id="descripcion" required><?= htmlspecialchars($valorFormulario('descripcion', $evento['descripcion'])) ?></textarea>
 
             <br><br>
 
@@ -405,7 +449,7 @@ require_once __DIR__ . '/../views/layout/header.php';
             <label for="fechaHora">Fecha y hora:</label>
 
             <input type="datetime-local" name="fechaHora" id="fechaHora"
-                value="<?= htmlspecialchars($_POST['fechaHora'] ?? date('Y-m-d\TH:i', strtotime($evento['fecha'] . ' ' . $evento['hora']))) ?>"
+                value="<?= htmlspecialchars($valorFormulario('fechaHora', date('Y-m-d\TH:i', strtotime($evento['fecha'] . ' ' . $evento['hora'])))) ?>"
                 data-original-date="<?= htmlspecialchars(date('Y-m-d\TH:i', strtotime($evento['fecha'] . ' ' . $evento['hora']))) ?>"
                 required>
 
@@ -415,7 +459,7 @@ require_once __DIR__ . '/../views/layout/header.php';
             <label for="aforo">Aforo del evento:</label>
 
             <input type="number" name="aforo" id="aforo" min="1"
-                value="<?= htmlspecialchars($_POST['aforo'] ?? $evento['aforo_total']) ?>"
+                value="<?= htmlspecialchars($valorFormulario('aforo', $evento['aforo_total'])) ?>"
                 required>
 
             <br><br>
@@ -425,7 +469,7 @@ require_once __DIR__ . '/../views/layout/header.php';
 
             <input type="number" name="precio" id="precio"
                 min="0" max="9999.99" step="0.01"
-                value="<?= htmlspecialchars($_POST['precio'] ?? $evento['precio']) ?>"
+                value="<?= htmlspecialchars($valorFormulario('precio', $evento['precio'])) ?>"
                 required>
 
             <br><br>
@@ -439,7 +483,5 @@ require_once __DIR__ . '/../views/layout/header.php';
         </form>
 
     <?php } ?>
-
-</body>
 
 <?php require_once __DIR__ . '/../views/layout/footer.php'; ?>
