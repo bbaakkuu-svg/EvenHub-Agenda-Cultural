@@ -58,32 +58,3 @@ Cabello** y **Faseisee**. La lista de contribuciones puede consultarse en
 El repositorio no contiene un archivo `LICENSE` ni declara una licencia
 explícita. No se debe asumir que el código está publicado bajo una licencia
 de uso o redistribución.
-
-## Estado de las issues por feature
-
-Estados consultados en GitHub el 1 de diciembre de 2026:
-
-### 1. Core, arquitectura y base de datos
-- Cerradas: #2, #4, #6
-
-### 2. Catálogo, detalle y gestión de eventos
-- Cerradas: #7, #8, #10
-- Abierta: #9
-
-### 3. Inscripciones y reservas
-- Cerrada: #11
-
-### 4. Seguridad y control de acceso
-- Cerrada: #12
-- Abierta: #21
-
-### 5. Interactividad cliente
-- Cerradas: #13, #14, #15, #16
-
-### 6. Diseño UI/UX y multimedia
-- Cerradas: #3, #17, #18
-- Abiertas: #19, #20
-
-### 7. Documentación, QA, DevOps y entrega
-- Cerradas: #1, #5
-- Abiertas: #22, #23, #24, #25, #26, #27

@@ -26,7 +26,6 @@ $basePath = $basePath ?? '';
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="<?= $basePath ?>../assets/img/favicon.ico">
-    <link rel="icon" type="image/png" sizes="64x64" href="<?= $basePath ?>../assets/img/favicon.png">
 </head>
 <body>
 <?php require_once __DIR__ . '/navbar.php'; ?>
