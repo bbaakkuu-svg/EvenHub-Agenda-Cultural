@@ -19,22 +19,31 @@ const FlockValidator = (() => {
     /**
      * Obtiene o crea el contenedor .invalid-feedback asociado al campo.
      */
-    function obtenerFeedbackElement(campo) {
+    function buscarFeedbackElement(campo) {
         const contenedor = campo.closest('.input-group')
             ? campo.closest('.input-group').parentElement
             : campo.parentElement;
 
-        let feedback = contenedor.querySelector(`.invalid-feedback[data-for="${campo.id}"]`);
+        return contenedor.querySelector(`.invalid-feedback[data-for="${campo.id || campo.name}"]`)
+            || contenedor.querySelector('.invalid-feedback');
+    }
+
+    function obtenerFeedbackElement(campo) {
+        const contenedor = campo.closest('.input-group')
+            ? campo.closest('.input-group').parentElement
+            : campo.parentElement;
+        let feedback = buscarFeedbackElement(campo);
+
         if (!feedback) {
             feedback = document.createElement('div');
             feedback.className = 'invalid-feedback';
-            feedback.dataset.for = campo.id || campo.name;
             if (campo.closest('.input-group')) {
                 campo.closest('.input-group').insertAdjacentElement('afterend', feedback);
             } else {
                 campo.insertAdjacentElement('afterend', feedback);
             }
         }
+        feedback.dataset.for = campo.id || campo.name;
         return feedback;
     }
 
@@ -70,10 +79,7 @@ const FlockValidator = (() => {
         }
         campo.classList.remove('is-invalid');
         campo.removeAttribute('aria-invalid');
-        const contenedor = campo.closest('.input-group')
-            ? campo.closest('.input-group').parentElement
-            : campo.parentElement;
-        const feedback = contenedor.querySelector(`.invalid-feedback[data-for="${campo.id || campo.name}"]`);
+        const feedback = buscarFeedbackElement(campo);
         if (feedback) {
             feedback.textContent = '';
             feedback.style.display = '';

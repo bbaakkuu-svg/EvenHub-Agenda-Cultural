@@ -9,15 +9,11 @@ $pdo = obtenerConexion();
 
 // ASIGNAMOS UNA IMAGEN SEGÚN LA CATEGORÍA
 $imagenesCategorias = [
-    'festivales' => '../assets/img/evento-festivales.webp',
-
-    'cineforum' => '../assets/img/cineforum.webp',
-
-    'musica-directo' => '../assets/img/musica-directo.webp',
-
-    'arte-urbano' => '../assets/img/evento-arte-urbano.webp',
-
-    'charlas-conferencias' => '../assets/img/conferencias.webp'
+    'festivales' => 'media/images/evento-festival-urbano.webp',
+    'cineforum' => 'media/images/evento-cine-social.webp',
+    'musica-directo' => 'media/images/evento-jazz-medianoche.webp',
+    'arte-urbano' => 'media/images/evento-expo-arte-urbano.webp',
+    'charlas-conferencias' => 'media/images/evento-conferencia-sostenibilidad.webp'
 ];
 
 // CONSULTAMOS LAS CATEGORÍAS DISPONIBLES
@@ -72,12 +68,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         ];
 
         foreach ($campos as $nombre => $valor) {
-            if (empty($valor)) {
+            if ($valor === '') {
                 throw new InvalidArgumentException("El campo $nombre es obligatorio.");
             }
         }
 
-        $longitudTitulo = function_exists('mb_strlen') ? mb_strlen($titulo) : strlen($titulo);
+        $longitudTitulo = longitudTexto($titulo);
 
         if ($longitudTitulo > 150) {
             throw new InvalidArgumentException("El título no puede superar los 150 caracteres.");

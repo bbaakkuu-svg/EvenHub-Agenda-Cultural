@@ -1,7 +1,10 @@
 # Instalación local en XAMPP
 
 Guía para instalar FLOCK — Agenda Cultural en Windows con Apache, PHP y
-MariaDB/MySQL. Los comandos presuponen la ruta estándar `C:\xampp`.
+MariaDB/MySQL. Los comandos presuponen la ruta estándar `C:\xampp` y clonan
+la rama de integración `develop`, una vez integrada la entrega con gestión de
+pagos presenciales; se registra el commit instalado para que la prueba sea
+reproducible.
 
 ## Requisitos
 
@@ -25,12 +28,16 @@ Apache 2.4.58 y MariaDB 10.4.32.
 
    ```powershell
    Set-Location C:\xampp\htdocs
-   git clone https://github.com/bbaakkuu-svg/EvenHub-Agenda-Cultural.git
+   git clone --branch develop --single-branch https://github.com/bbaakkuu-svg/EvenHub-Agenda-Cultural.git
    Set-Location .\EvenHub-Agenda-Cultural
+   git branch --show-current
+   git rev-parse --short HEAD
    ```
 
-La estructura resultante debe incluir `public`, `config`, `docs` e
-`includes` dentro de `C:\xampp\htdocs\EvenHub-Agenda-Cultural`.
+La primera orden de verificación debe mostrar `develop`; conserva el hash
+devuelto por la segunda junto al registro de la instalación. La estructura
+resultante debe incluir `public`, `config`, `docs` e `includes` dentro de
+`C:\xampp\htdocs\EvenHub-Agenda-Cultural`.
 
 ## 2. Crear e importar la base de datos
 
@@ -73,6 +80,11 @@ una sola vez la migración aditiva a la base configurada en `config/config.php`:
 ```bat
 C:\xampp\mysql\bin\mysql.exe -u root flock_db < docs\sql\migrations\20261130_add_cash_payment_holds.sql
 ```
+
+Este archivo solo se aplica a una base creada con una revisión anterior que no
+tenga las columnas de pago. Una instalación nueva debe importar únicamente el
+`schema.sql` de la revisión elegida, que ya incluye esos campos. No ejecutes la
+migración más de una vez sobre la misma base.
 
 Sustituye `flock_db` por el valor configurado en `DB_NAME`. Si el usuario de
 MySQL tiene contraseña, añade `-p` para que el cliente la solicite. En

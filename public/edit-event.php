@@ -11,15 +11,11 @@ $pdo = obtenerConexion();
 
 // ASIGNAMOS UNA IMAGEN SEGÚN LA CATEGORÍA
 $imagenesCategorias = [
-    'festivales' => '../assets/img/evento-festivales.webp',
-
-    'cineforum' => '../assets/img/cineforum.webp',
-
-    'musica-directo' => '../assets/img/musica-directo.webp',
-
-    'arte-urbano' => '../assets/img/evento-arte-urbano.webp',
-
-    'charlas-conferencias' => '../assets/img/conferencias.webp'
+    'festivales' => 'media/images/evento-festival-urbano.webp',
+    'cineforum' => 'media/images/evento-cine-social.webp',
+    'musica-directo' => 'media/images/evento-jazz-medianoche.webp',
+    'arte-urbano' => 'media/images/evento-expo-arte-urbano.webp',
+    'charlas-conferencias' => 'media/images/evento-conferencia-sostenibilidad.webp'
 ];
 
 // RECOGEMOS EL ID DEL EVENTO QUE QUEREMOS EDITAR
@@ -119,7 +115,7 @@ if ($id === "") {
             }
 
             // COMPROBAMOS QUE EL TÍTULO NO SUPERE LOS 150 CARACTERES
-            $longitudTitulo = function_exists('mb_strlen') ? mb_strlen($titulo) : strlen($titulo);
+            $longitudTitulo = longitudTexto($titulo);
 
             if ($longitudTitulo > 150) {
                 throw new InvalidArgumentException("El título no puede superar los 150 caracteres.");

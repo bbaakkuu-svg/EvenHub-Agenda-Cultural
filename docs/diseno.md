@@ -58,18 +58,15 @@ Se establece un emparejamiento tipográfico moderno y neutro disponible de forma
 ## 📐 3. Guía de Estilo y Componentes Reutilizables (RA1.3)
 
 ### 3.1. Botones (`.btn`)
-* **Botón Primario (`.btn-primary-flock`):** Fondo `#e63946`, texto blanco, bordes redondeados (`border-radius: 8px`), sombra sutil (`box-shadow: 0 2px 4px rgba(230, 57, 70, 0.2)`).  
-  * *Hover:* Oscurecimiento suave a `#d62828` y elevación de 1px.  
-  * *Focus visible:* Contorno accesible de 2px en color `#457b9d`.
-* **Botón Secundario (`.btn-outline-flock`):** Fondo transparente, borde de 2px en `#1d3557`, texto `#1d3557`. Ideal para filtros secundarios ("Ver ficha técnica", "Volver al catálogo").
-* **Botón Deshabilitado / Agotado (`.btn-disabled`):** Fondo `#e9ecef`, texto `#6c757d`, cursor `not-allowed`.
+* **Acción principal (`.btn-flock-accent`):** Fondo `#e63946`, texto blanco y bordes redondeados. En hover cambia a `#d62828`; con teclado muestra un contorno visible de `3px` y al activarse baja `1px`.
+* **Acciones secundarias:** Se emplean las variantes estándar de Bootstrap, como `btn-outline-secondary`.
+* **Acciones deshabilitadas:** Usan el estado nativo de Bootstrap (`disabled`) con texto explicativo cuando no hay aforo o la inscripción está cerrada.
 
 ### 3.2. Tarjetas de Eventos (`.event-card`)
-* Estructura vertical con imagen superior en proporción 16:9 (`object-fit: cover`).
+* Estructura vertical con imagen superior recortada con `object-fit: cover`.
 * Contenedor con borde fino de 1px `#e2e8f0` y radio de 12px.
-* Cabecera interna con *badge* de categoría en esquina superior y distintivo de precio (Gratuito / 3.50€).
-* Cuerpo con título a dos líneas como máximo (`line-clamp: 2`), metadatos con iconos vectoriales SVG limpios (calendario, reloj y ubicación municipal) y barra indicadora de aforo restante.
-* Pie de tarjeta con botón de llamada a la acción ("Detalles e Inscripción").
+* Las tarjetas muestran categoría, título, fecha, espacio, precio y disponibilidad, además de un enlace a la ficha.
+* Hover, foco de teclado y activación tienen estados visibles; las transiciones respetan `prefers-reduced-motion`.
 
 ### 3.3. Componente de Calendario Híbrido (`.flock-calendar`)
 * Cabecera del calendario con navegación mes anterior / siguiente (`< Noviembre 2026 >`).
@@ -77,10 +74,10 @@ Se establece un emparejamiento tipográfico moderno y neutro disponible de forma
 * Días del mes con número claro; los días que cuentan con eventos programados muestran un indicador visual circular luminoso (*dot badge*) debajo del número.
 * Al hacer clic en un día activo, se despliega o filtra dinámicamente la lista de tarjetas correspondientes a esa fecha.
 
-### 3.4. Alertas y Mensajes de Feedback (`.alert-flock`)
-* **Éxito (Confirmación de Reserva):** Fondo `#d1e7dd`, borde `#a3cfbb`, texto `#0f5132`.
-* **Aviso (Aforo Últimas Plazas):** Fondo `#fff3cd`, borde `#ffe69c`, texto `#664d03`.
-* **Error / Agotado:** Fondo `#f8d7da`, borde `#f1aeb5`, texto `#842029`.
+### 3.4. Alertas y mensajes de feedback
+Se usan los componentes de alerta de Bootstrap para informar de disponibilidad,
+errores de formulario y confirmaciones. Los avisos de pago explican el importe,
+el pago presencial en efectivo y el límite temporal de la reserva.
 
 ---
 
@@ -104,96 +101,32 @@ Para evitar duplicación de código y garantizar coherencia en todas las vistas,
 
 ---
 
-## 📐 5. Wireframes Conceptuales de las Vistas Principales
+## 📐 5. Wireframes gráficos de las vistas principales
 
-### 5.1. Wireframe: Vista Principal (Home & Calendario Híbrido) — Escritorio y Móvil
+Los wireframes representan la estructura del catálogo, el detalle de actividad
+y el formulario de reserva en escritorio y móvil. Son esquemáticos: muestran
+jerarquía y disposición, no el contenido exacto ni una captura de la interfaz.
 
-```text
-+-------------------------------------------------------------------------------+
-| [Escudo Ayuntamiento]  FLOCK - Agenda Cultural    [Inicio] [Categorías] [Admin]| [🌓 Tema]
-+-------------------------------------------------------------------------------+
-|  HERO BANNER: "Descubre la vida cultural de Villaverde de la Ribera"          |
-|  [ Buscador de actividades...                ] [ Filtro Categoría v ] [Buscar]|
-+-------------------------------------------------------------------------------+
-|                                                                               |
-|  CALENDARIO MENSUAL: < Noviembre 2026 >                                       |
-|  +-----+-----+-----+-----+-----+-----+-----+                                  |
-|  | Lun | Mar | Mie | Jue | Vie | Sab | Dom |                                  |
-|  +-----+-----+-----+-----+-----+-----+-----+                                  |
-|  |     |     |     |     |  1  |  2  |  3  |                                  |
-|  |  4  |  5  |  6  |  7  |  8  |  9  | 10  |                                  |
-|  | 11  | 12  | 13  | 14  | 15  | 16  | 17  |                                  |
-|  | 18  | 19  | 20* | 21* | 22* | 23  | 24* |  (* = Día con evento programado) |
-|  | 25* | 26  | 27* | 28* | 29* | 30  |     |                                  |
-|  +-----+-----+-----+-----+-----+-----+-----+                                  |
-+-------------------------------------------------------------------------------+
-|  PRÓXIMAS ACTIVIDADES CULTURALES (Grid Responsive: 3 cols PC, 1 col Móvil)   |
-|                                                                               |
-|  +--------------------+  +--------------------+  +--------------------+       |
-|  | [IMAGEN 16:9]      |  | [IMAGEN 16:9]      |  | [IMAGEN 16:9]      |       |
-|  | (Festivales)  Gratis|  | (Cinefórum)  Gratis|  | (Música)     3.50€|       |
-|  | Festival Urbano... |  | Ciclo Cine Social  |  | Noche Acústica...  |       |
-|  | 📅 20 Nov - 18:00h |  | 📅 21 Nov - 19:30h |  | 📅 22 Nov - 20:00h |       |
-|  | 📍 Plaza Artes     |  | 📍 Cine Central    |  | 📍 Espacio La Nave |       |
-|  | [Plazas: 320/400]  |  | [Plazas: 65/80]    |  | [Plazas: 85/100]   |       |
-|  | [Ver Detalle/Res.] |  | [Ver Detalle/Res.] |  | [Ver Detalle/Res.] |       |
-|  +--------------------+  +--------------------+  +--------------------+       |
-+-------------------------------------------------------------------------------+
-| FOOTER: © 2026 Ayuntamiento de Villaverde - Concejalía de Cultura             |
-+-------------------------------------------------------------------------------+
-```
+### 5.1. Catálogo de actividades
 
----
+![Wireframe del catálogo de eventos en escritorio y móvil](img/wireframes/catalogo.svg)
 
-### 5.2. Wireframe: Ficha de Detalle del Evento y Formulario de Inscripción
+Incluye navegación, búsqueda, filtro por categoría, tarjetas de eventos y su
+acción de acceso a la ficha.
 
-```text
-+-------------------------------------------------------------------------------+
-| [ < Volver a la Agenda ]                                                      |
-+-------------------------------------------------------------------------------+
-|                                                                               |
-|  +-------------------------------------+  +--------------------------------+  |
-|  | [ IMAGEN PRINCIPAL EN ALTA RES ]    |  | RESERVA TU PLAZA               |  |
-|  |                                     |  |                                |  |
-|  | TITULO: Noche de Música Acústica    |  | Aforo Disponible: 85 / 100     |  |
-|  | Categoría: Música en Directo        |  | Precio: 3.50 €                 |  |
-|  | 📅 22 de Noviembre 2026 - 20:00h    |  |                                |  |
-|  | 📍 Espacio Joven "La Nave"          |  | [ Nombre y Apellidos *       ] |  |
-|  | Dirección: Calle Ribera 14          |  | [ Correo Electrónico *       ] |  |
-|  |                                     |  | [ Teléfono de Contacto *     ] |  |
-|  | DESCRIPCIÓN:                        |  | Plazas a reservar: [ 1 a 5 v ] |  |
-|  | Concierto íntimo con tres bandas    |  | [ Observaciones (opcional)   ] |  |
-|  | locales emergentes en formato acúst.|  |                                |  |
-|  |                                     |  | [ Confirmar Inscripción ]      |  |
-|  | AUDIO PROMOCIONAL:                  |  | (Envío POST seguro con código) |  |
-|  | [ ▶ Reproducir presentación cultural]  |                                |  |
-|  +-------------------------------------+  +--------------------------------+  |
-|                                                                               |
-+-------------------------------------------------------------------------------+
-```
+### 5.2. Detalle de una actividad
 
----
+![Wireframe del detalle de evento en escritorio y móvil](img/wireframes/detalle.svg)
 
-### 5.3. Wireframe: Panel de Gestión Municipal (Concejalía de Cultura)
+La ficha presenta la información y disponibilidad del evento, junto con los
+reproductores promocionales de audio y vídeo.
 
-```text
-+-------------------------------------------------------------------------------+
-| [Escudo] FLOCK Admin - Panel de Gestión Cultural       [Usuario: Laura] [Salir]|
-+-------------------------------------------------------------------------------+
-| [ + Publicar Nuevo Evento ]   [ Filtrar por Estado v ]   [ Buscar actividad ] |
-+-------------------------------------------------------------------------------+
-| LISTADO DE EVENTOS PROGRAMADOS:                                               |
-| +---------------------------------------------------------------------------+ |
-| | Título          | Fecha / Hora | Espacio        | Inscritos | Acciones    | |
-| +-----------------+--------------+----------------+-----------+-------------+ |
-| | Festival Otoño  | 20/11 - 18:00| Plaza Artes    | 80 / 400  | [✏️] [👥] [🗑️]| |
-| | Ciclo Cine      | 21/11 - 19:30| Cine Central   | 15 / 80   | [✏️] [👥] [🗑️]| |
-| | Música Acústica | 22/11 - 20:00| Espacio La Nave| 15 / 100  | [✏️] [👥] [🗑️]| |
-| +---------------------------------------------------------------------------+ |
-|                                                                               |
-|  Acciones: [✏️] Editar Evento | [👥] Ver Lista de Inscritos | [🗑️] Cancelar     |
-+-------------------------------------------------------------------------------+
-```
+### 5.3. Formulario de reserva
+
+![Wireframe del formulario de reserva en escritorio y móvil](img/wireframes/formulario.svg)
+
+Los campos se apilan en móvil. El aviso adapta su contenido a eventos gratuitos
+o de pago, antes de enviar la reserva.
 
 ---
 

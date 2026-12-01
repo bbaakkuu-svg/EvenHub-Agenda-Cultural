@@ -20,7 +20,7 @@
     /* Esquinas redondeadas */
     --box-shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
     /* Sombra suave */
-    --transition-smooth: all 0.25s ease;
+    --transition-smooth: all 0.3s ease;
     /* Animación suave al pasar el ratón */
 }
 
@@ -128,6 +128,15 @@ body {
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
 }
 
+.event-card:focus-within {
+    outline: 3px solid rgba(69, 123, 157, 0.7);
+    outline-offset: 3px;
+}
+
+.event-card:active {
+    transform: translateY(-1px);
+}
+
 /* Contenedor de la foto: mantiene la proporción 16:9 para que no se deforme */
 .event-card-img-wrapper {
     position: relative;
@@ -143,11 +152,15 @@ body {
     height: 100%;
     object-fit: cover;
     /* Llena el espacio sin deformarse */
-    transition: transform 0.4s ease;
+    transition: transform 0.3s ease;
 }
 
 /* Al pasar el ratón por la tarjeta, la foto hace un pequeño zoom */
 .event-card:hover .event-card-img {
+    transform: scale(1.03);
+}
+
+.event-card:focus-within .event-card-img {
     transform: scale(1.03);
 }
 
@@ -301,6 +314,47 @@ body {
     color: #ffffff;
 }
 
+.btn:focus-visible,
+.event-card a:focus-visible,
+.event-card button:focus-visible,
+.btn-flock-accent:focus-visible,
+.calendar-day-cell.has-events:focus-visible,
+.event-media-panel audio:focus-visible,
+.event-media-panel video:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+}
+
+.btn:active,
+.event-card a:active,
+.calendar-day-cell.has-events:active {
+    transform: translateY(1px);
+}
+
+.event-media-audio,
+.event-media-video {
+    display: block;
+    width: 100%;
+}
+
+.event-media-video {
+    max-height: 28rem;
+    border-radius: var(--border-radius);
+    background-color: #111827;
+}
+
+.event-media-animation picture {
+    display: block;
+    max-width: 20rem;
+}
+
+.event-media-animation img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+}
+
 /* =============================================================================
    CALENDARIO
    ============================================================================= */
@@ -368,6 +422,10 @@ body {
 .calendar-day-cell.has-events:hover {
     background-color: #dbeafe;
     transform: scale(1.05);
+}
+
+.calendar-day-cell.has-events:focus-visible {
+    background-color: #dbeafe;
 }
 
 /* Pequeño punto rojo debajo del número del día para avisar de que hay un evento */
@@ -505,5 +563,27 @@ body {
 
     .calendar-grid {
         gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .event-card:hover,
+    .event-card:active,
+    .event-card:hover .event-card-img,
+    .event-card:focus-within .event-card-img,
+    .btn:active,
+    .event-card a:active,
+    .calendar-day-cell.has-events:hover,
+    .calendar-day-cell.has-events:active {
+        transform: none;
     }
 }

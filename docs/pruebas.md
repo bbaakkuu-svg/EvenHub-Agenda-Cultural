@@ -2,7 +2,7 @@
 
 Documento vivo de QA para FLOCK — Agenda Cultural. Separa los casos
 definidos, las pruebas ejecutadas y las comprobaciones que todavía están
-bloqueadas por funcionalidades pendientes.
+pendientes o bloqueadas.
 
 > **Importante:** una prueba solo se marca como `Aprobada` o `Fallida` después
 > de ejecutarla y registrar el resultado observado. Los casos aprobados por
@@ -29,12 +29,12 @@ o datos desechables de esa copia.
 
 | Componente | Referencia disponible | Versión exacta durante la ejecución |
 |---|---|---|
-| SO / equipo | Windows con XAMPP local | Registrar antes de ejecutar la matriz visual |
+| SO / equipo | Windows con XAMPP local | Windows; smoke manual en el checkout local |
 | Apache | XAMPP | 2.4.58 (entorno local comprobado) |
 | PHP | XAMPP, extensiones `PDO` y `pdo_mysql` | 8.2.12 (entorno local comprobado) |
 | MariaDB | XAMPP | 10.4.32 (entorno local comprobado) |
-| Navegadores requeridos | Chrome, Firefox y Edge | Pendiente de registrar por ejecución |
-| Revisión/código probado | Rama de trabajo | Registrar commit y cambios locales antes de la campaña |
+| Navegadores requeridos | Chrome, Firefox y Edge | Chrome 158.0.8127.37; Firefox 161 (versión mayor observada); Edge 158.0.4370.45 en capturas anteriores |
+| Revisión/código probado | Rama de trabajo | HEAD `8f6d27f` más cambios locales sin commit |
 
 ### Resoluciones responsive previstas
 
@@ -90,13 +90,14 @@ fecha, resultado observado y evidencia al ejecutar cada caso.
 
 Ejecutar los casos visuales y funcionales aplicables en cada combinación.
 Registrar versión exacta del navegador, sistema operativo, resultado y ruta de
-la captura. El diseño responsive está integrado (#17), pero todas las
-combinaciones de esta matriz siguen pendientes; todavía no hay capturas.
+la captura. El diseño responsive está integrado (#17). Las capturas existentes
+cubren solo la portada en Chrome y Edge; el smoke de detalle anotado abajo no
+equivale a revisar catálogo, detalle y formulario en toda la matriz.
 
 | Navegador | Smartphone 390 × 844 | Tablet 768 × 1024 | Escritorio 1366 × 768 | Versión |
 |---|---|---|---|---|
 | Chrome | Portada capturada; revisión visual pendiente | Portada capturada; revisión visual pendiente | Portada capturada; revisión visual pendiente | 158.0.8127.37 |
-| Firefox | No ejecutada | No ejecutada | No ejecutada | No instalado en el entorno |
+| Firefox | No ejecutada | No ejecutada | No ejecutada | 161 (versión mayor; sin prueba) |
 | Edge | Portada capturada; revisión visual pendiente | Portada capturada; revisión visual pendiente | Portada capturada; revisión visual pendiente | 158.0.4370.45 |
 
 ### Capturas responsive de portada — 2026-11-30
@@ -105,8 +106,10 @@ Se capturó la portada real servida por Apache en Chrome y Edge, usando las tres
 resoluciones de la matriz. En ambas pruebas el ancho del documento no superó
 el viewport configurado. Las capturas son evidencia de la portada, no una
 aprobación visual de toda la aplicación: el catálogo, el detalle, el formulario
-de inscripción y las interacciones todavía necesitan revisión. Firefox no está
-instalado, por lo que no se marca como probado.
+de inscripción y las interacciones todavía necesitan revisión. Firefox está
+disponible, pero no se pudo navegar a la aplicación desde la automatización
+local porque no expuso un campo de dirección accesible; no se marca como
+probado.
 
 | Fecha | ID | Navegador / entorno | Viewport | Resultado observado | Estado | Evidencia |
 |---|---|---|---|---|---|---|
@@ -126,12 +129,25 @@ cada resultado; una prueba HTTP no sustituye una comprobación visual.
 
 | ID | Caso | Resultado esperado | Estado | Dependencia |
 |---|---|---|---|---|
-| MED-01 | Reproducir el recurso de audio desde la vista que lo integre. | El control permite iniciar, pausar y reanudar audio; no hay error de carga. | Bloqueada | #19/#20: no hay reproductor de audio integrado |
-| MED-02 | Reproducir los vídeos desde la vista que los integre. | El vídeo carga y permite iniciar, pausar y controlar la reproducción. | Bloqueada | #20: hay archivos de vídeo, falta validar su integración en la interfaz |
-| MED-03 | Revisar animación/transiciones con movimiento normal y, si está soportado, movimiento reducido. | La transición acompaña el cambio de estado y no impide usar la interfaz. | Bloqueada | #19/#20: falta integrar y definir la animación que se evaluará |
+| MED-01 | Iniciar y pausar el audio desde el detalle. | El control inicia y pausa la reproducción; el recurso carga sin error. | Smoke aprobado en Chrome; falta matriz | Reproductor integrado en la rama de trabajo |
+| MED-02 | Iniciar y pausar el vídeo desde el detalle. | El vídeo carga, avanza y permite pausarlo. | Smoke aprobado en Chrome; falta matriz | Reproductor integrado en la rama de trabajo |
+| MED-03 | Revisar animación/transiciones con movimiento normal y reducido. | La animación se muestra con movimiento normal; con reducción activada se muestra el fotograma estático; los estados interactivos siguen siendo utilizables. | Pendiente de comprobación visual | GIF integrado y alternativa estática; validar preferencias del navegador |
 
-Al desbloquear estos casos, registrar navegador, resultado, recurso comprobado
-y captura bajo `docs/img/pruebas/`.
+### Smoke multimedia local — 2026-12-01
+
+Se abrió el detalle del evento 3 en Chrome 158.0.8127.37 sobre Windows,
+servido desde Apache local. La página ofreció los controles nativos; con el
+audio silenciado, el control de audio pasó a pausa y el indicador avanzó a
+7,18 s antes de detenerlo. El vídeo pasó a pausa y su indicador avanzó a
+8,06 s antes de detenerlo. Los archivos MP3, MP4 y GIF respondieron HTTP 200
+con tipos `audio/mpeg`, `video/mp4` e `image/gif`. No se envió ningún
+formulario ni se modificaron datos.
+
+Esta ejecución solo verifica reproducción básica en Chrome en escritorio; no
+comprueba calidad audiovisual, controles de búsqueda/reanudación, el fallback
+de movimiento reducido ni otros navegadores o tamaños. Tras recargar, el árbol
+de accesibilidad mostró el título y el texto alternativo de la animación; no se
+exportó captura ni se verificó visualmente el cambio de fotogramas.
 
 ## Registro de ejecución
 
@@ -214,6 +230,38 @@ usaron datos personales reales ni se modificó `flock_db`.
 | 2026-11-30 | CRUD-04 | HTTP/PDO, PHP 8.2.12 / MariaDB 10.4.32 | No aplica | Se rechazó el precio fuera del máximo y se conservaron los valores guardados antes del intento. | Aprobada | Base desechable; sin captura |
 | 2026-11-30 | CRUD-05 | HTTP/PDO, PHP 8.2.12 / MariaDB 10.4.32 | No aplica | El GET mostró la confirmación sin borrar; el POST con token CSRF eliminó el evento desechable y su inscripción asociada mediante la relación de cascada. | Aprobada | Base desechable; sin captura |
 
+### Auditoría de instalación limpia y entrega — 2026-12-01 (issue #26)
+
+Se clonó `develop` con `--single-branch` en
+`C:\xampp\htdocs\EvenHub-Clean-Audit-20261201-0253`. El clon estaba limpio
+antes de configurar y su commit fue
+`707141aefff49371084fe6aca2df2ecf46835eb6`. Se creó `config/config.php` desde
+la plantilla y se importó el esquema en la base aislada
+`flock_audit_20261201_0253`; no se modificó `flock_db`. La instalación se
+ejecutó con Apache 2.4.58, PHP 8.2.12 y MariaDB 10.4.32.
+
+| Fecha | ID | Método / entorno | Resultado observado | Estado | Evidencia |
+|---|---|---|---|---|---|
+| 2026-12-01 | AUD-CLONE-01 | Git, clon limpio de `develop` | Se obtuvo el commit indicado arriba; el árbol estaba limpio antes de crear la configuración local. | Aprobada | Clon temporal, eliminado al terminar |
+| 2026-12-01 | AUD-DB-01 | MariaDB 10.4.32, esquema de prueba | La importación creó 5 tablas y 10 eventos semilla en la base aislada. | Aprobada | Base temporal, eliminada al terminar |
+| 2026-12-01 | AUD-HTTP-01 | HTTP, `GET /public/` | HTTP 200; se mostró el contenido principal y no hubo errores PHP visibles. | Aprobada | Clon limpio; sin captura |
+| 2026-12-01 | AUD-HTTP-02 | HTTP, `GET /public/eventos.php` | HTTP 200 con catálogo y eventos semilla. | Aprobada | Clon limpio; sin captura |
+| 2026-12-01 | AUD-HTTP-03 | HTTP, `GET /public/evento.php?id=1` | HTTP 200 con el detalle del evento semilla. | Aprobada | Clon limpio; sin captura |
+| 2026-12-01 | AUD-HTTP-04 | HTTP, `GET /public/inscribirse.php?evento_id=1` | HTTP 200 con formulario y token CSRF de sesión. | Aprobada | Clon limpio; sin captura |
+| 2026-12-01 | AUD-AUTH-01 | HTTP, login local de demostración | El usuario `admin` accedió al panel; tras cerrar sesión, el panel redirigió al login. | Aprobada | Clon limpio; sin captura |
+| 2026-12-01 | AUD-LINT-01 | PHP CLI, `php -l` | Sin errores de sintaxis en 43 archivos del clon limpio y 48 de la rama auditada. | Aprobada | Salida de consola |
+| 2026-12-01 | AUD-LINT-02 | Node.js, `node --check` | Sin errores de sintaxis en los 4 archivos JavaScript, tanto en el clon como en la rama auditada. | Aprobada | Salida de consola |
+| 2026-12-01 | AUD-UI-01 | Navegador integrado, checkout de la rama auditada | La agenda se abrió, el primer enlace de detalle mostró el evento esperado y la navegación volvió a la agenda. El detalle no contiene elementos `<audio>`/`<video>`. No se escribieron datos. | Aprobada (smoke) | Aserciones Playwright; sin vídeo exportado |
+
+La comprobación de archivos versionados en la rama y en `develop` no encontró
+archivos basura, temporales, configuración local, claves privadas ni patrones
+de tokens. Las cuentas semilla y sus hashes son de demostración y están
+documentados como tales; no se consideran secretos privados. La exportación
+del vídeo del smoke visual no se pudo completar porque el exportador informó
+`ENOENT` al buscar el archivo temporal, por lo que no se adjunta un clip.
+Este smoke no constituye una revisión visual completa ni reemplaza la matriz
+responsive y cross-browser.
+
 ### Plantilla para nuevas ejecuciones
 
 | Fecha | ID | Método / navegador y versión | Viewport | Resultado observado | Estado | Evidencia |
@@ -234,12 +282,16 @@ una imagen que no corresponda a la ejecución descrita.
   pendientes las interacciones de navegador y los demás casos no ejecutados.
 - CRUD-05 confirmó que la baja elimina las inscripciones asociadas; repetir
   esta comprobación solo con un evento y una base de datos desechables.
-- La integración de multimedia no está terminada: existen archivos de vídeo en
-  `assets/video/`, pero no se encontraron elementos `<audio>`/`<video>` en las
-  vistas. Los casos de audio, vídeo y animación no se consideran aprobados.
+- Audio y vídeo están integrados en el detalle de esta rama y pasaron un smoke
+  básico en Chrome. La animación GIF y su alternativa estática también están
+  integradas; sigue pendiente comprobar visualmente la animación y la
+  preferencia de movimiento reducido. No se declara compatibilidad cross-browser.
 - La matriz visual contiene capturas de la portada en Chrome y Edge; falta
-  Firefox (no instalado) y revisar visualmente catálogo, detalle y formulario
-  de inscripción. La funcionalidad responsive ya está integrada.
+  ejecutar Firefox (disponible, pero no manejable de forma segura mediante la
+  interfaz accesible actual) y Edge, además de revisar visualmente catálogo,
+  detalle y formulario de inscripción. La funcionalidad responsive ya está
+  integrada.
+- No se ha ejecutado un validador CSS ni se ha guardado evidencia de validación.
 - Las respuestas HTTP y las capturas de la portada no sustituyen la
   comprobación visual y funcional completa en los tres navegadores solicitados.
 - #22 permanece abierta: los casos multimedia siguen bloqueados por #19/#20,

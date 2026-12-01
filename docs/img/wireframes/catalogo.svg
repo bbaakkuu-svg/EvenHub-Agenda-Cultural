@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Wireframe del catálogo de eventos de FLOCK</title>
+  <desc id="description">Vista de escritorio y móvil con navegación, búsqueda, filtros y tarjetas de eventos.</desc>
+  <rect width="1600" height="1000" fill="#f3f4f6"/>
+  <text x="40" y="48" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#1d3557">Wireframe · Catálogo de eventos</text>
+  <text x="40" y="78" font-family="Arial, sans-serif" font-size="16" fill="#475569">Estructura responsive: filtros y tarjetas se apilan en pantallas estrechas.</text>
+
+  <text x="40" y="120" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#334155">ESCRITORIO</text>
+  <rect x="40" y="138" width="1080" height="820" rx="12" fill="#fff" stroke="#64748b" stroke-width="2"/>
+  <rect x="60" y="158" width="1040" height="58" rx="6" fill="#dbe3eb" stroke="#64748b"/>
+  <rect x="78" y="174" width="120" height="26" rx="4" fill="#b7c4d2"/>
+  <text x="220" y="192" font-family="Arial, sans-serif" font-size="17" fill="#334155">FLOCK · Agenda Cultural</text>
+  <text x="700" y="192" font-family="Arial, sans-serif" font-size="15" fill="#334155">Inicio    Eventos    Acceso Gestor</text>
+  <text x="78" y="270" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#1d3557">Agenda cultural</text>
+  <text x="78" y="299" font-family="Arial, sans-serif" font-size="15" fill="#64748b">Encuentra actividades, consulta disponibilidad y reserva tu plaza.</text>
+  <rect x="78" y="322" width="410" height="46" rx="5" fill="#fff" stroke="#94a3b8"/>
+  <text x="96" y="351" font-family="Arial, sans-serif" font-size="15" fill="#64748b">Buscar actividad...</text>
+  <rect x="504" y="322" width="245" height="46" rx="5" fill="#fff" stroke="#94a3b8"/>
+  <text x="522" y="351" font-family="Arial, sans-serif" font-size="15" fill="#64748b">Todas las categorías</text>
+  <rect x="765" y="322" width="128" height="46" rx="5" fill="#e63946"/>
+  <text x="801" y="351" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">Buscar</text>
+  <rect x="78" y="393" width="1000" height="1" fill="#cbd5e1"/>
+  <text x="78" y="428" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#334155">Próximas actividades</text>
+
+  <g font-family="Arial, sans-serif">
+    <rect x="78" y="451" width="310" height="440" rx="8" fill="#fff" stroke="#94a3b8"/>
+    <rect x="78" y="451" width="310" height="174" rx="8" fill="#dbe3eb"/>
+    <text x="102" y="545" font-size="16" fill="#64748b">Imagen del evento · 16:9</text>
+    <text x="98" y="658" font-size="13" fill="#457b9d">FESTIVAL</text>
+    <text x="98" y="691" font-size="19" font-weight="700" fill="#1f2937">Festival Urbano</text>
+    <text x="98" y="721" font-size="15" fill="#475569">20 nov · 18:00 · Plaza de las Artes</text>
+    <text x="98" y="751" font-size="15" fill="#475569">Gratuito · Plazas disponibles</text>
+    <rect x="98" y="787" width="270" height="48" rx="5" fill="#e63946"/>
+    <text x="155" y="817" font-size="15" font-weight="700" fill="#fff">Detalles e inscripción</text>
+
+    <rect x="423" y="451" width="310" height="440" rx="8" fill="#fff" stroke="#94a3b8"/>
+    <rect x="423" y="451" width="310" height="174" rx="8" fill="#dbe3eb"/>
+    <text x="447" y="545" font-size="16" fill="#64748b">Imagen del evento · 16:9</text>
+    <text x="443" y="658" font-size="13" fill="#457b9d">CINEFÓRUM</text>
+    <text x="443" y="691" font-size="19" font-weight="700" fill="#1f2937">Ciclo Cine Social</text>
+    <text x="443" y="721" font-size="15" fill="#475569">21 nov · 19:30 · Cinefórum Central</text>
+    <text x="443" y="751" font-size="15" fill="#475569">Gratuito · Plazas disponibles</text>
+    <rect x="443" y="787" width="270" height="48" rx="5" fill="#e63946"/>
+    <text x="500" y="817" font-size="15" font-weight="700" fill="#fff">Detalles e inscripción</text>
+
+    <rect x="768" y="451" width="310" height="440" rx="8" fill="#fff" stroke="#94a3b8"/>
+    <rect x="768" y="451" width="310" height="174" rx="8" fill="#dbe3eb"/>
+    <text x="792" y="545" font-size="16" fill="#64748b">Imagen del evento · 16:9</text>
+    <text x="788" y="658" font-size="13" fill="#457b9d">MÚSICA</text>
+    <text x="788" y="691" font-size="19" font-weight="700" fill="#1f2937">Noche de Música</text>
+    <text x="788" y="721" font-size="15" fill="#475569">22 nov · 20:00 · Espacio La Nave</text>
+    <text x="788" y="751" font-size="15" fill="#475569">3,50 € · Plazas disponibles</text>
+    <rect x="788" y="787" width="270" height="48" rx="5" fill="#e63946"/>
+    <text x="845" y="817" font-size="15" font-weight="700" fill="#fff">Detalles e inscripción</text>
+  </g>
+
+  <text x="1160" y="120" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#334155">MÓVIL</text>
+  <rect x="1160" y="138" width="400" height="820" rx="28" fill="#fff" stroke="#64748b" stroke-width="3"/>
+  <rect x="1180" y="158" width="360" height="56" rx="6" fill="#dbe3eb" stroke="#64748b"/>
+  <rect x="1192" y="173" width="100" height="24" rx="4" fill="#b7c4d2"/>
+  <text x="1305" y="191" font-family="Arial, sans-serif" font-size="14" fill="#334155">FLOCK   ☰</text>
+  <text x="1190" y="258" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#1d3557">Agenda cultural</text>
+  <rect x="1190" y="278" width="340" height="42" rx="5" fill="#fff" stroke="#94a3b8"/>
+  <text x="1204" y="305" font-family="Arial, sans-serif" font-size="14" fill="#64748b">Buscar actividad...</text>
+  <rect x="1190" y="331" width="340" height="42" rx="5" fill="#fff" stroke="#94a3b8"/>
+  <text x="1204" y="358" font-family="Arial, sans-serif" font-size="14" fill="#64748b">Todas las categorías</text>
+  <rect x="1190" y="385" width="340" height="42" rx="5" fill="#e63946"/>
+  <text x="1324" y="412" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">Buscar</text>
+  <text x="1190" y="461" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#334155">Próximas actividades</text>
+  <rect x="1190" y="478" width="340" height="204" rx="7" fill="#fff" stroke="#94a3b8"/>
+  <rect x="1190" y="478" width="340" height="100" rx="7" fill="#dbe3eb"/>
+  <text x="1265" y="535" font-family="Arial, sans-serif" font-size="14" fill="#64748b">Imagen del evento</text>
+  <text x="1204" y="604" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2937">Festival Urbano</text>
+  <text x="1204" y="628" font-family="Arial, sans-serif" font-size="13" fill="#475569">20 nov · 18:00 · Gratuito</text>
+  <rect x="1204" y="642" width="312" height="28" rx="4" fill="#e63946"/>
+  <text x="1284" y="661" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">Detalles e inscripción</text>
+  <rect x="1190" y="698" width="340" height="204" rx="7" fill="#fff" stroke="#94a3b8"/>
+  <rect x="1190" y="698" width="340" height="100" rx="7" fill="#dbe3eb"/>
+  <text x="1265" y="755" font-family="Arial, sans-serif" font-size="14" fill="#64748b">Imagen del evento</text>
+  <text x="1204" y="824" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2937">Ciclo Cine Social</text>
+  <text x="1204" y="848" font-family="Arial, sans-serif" font-size="13" fill="#475569">21 nov · 19:30 · Gratuito</text>
+  <rect x="1204" y="862" width="312" height="28" rx="4" fill="#e63946"/>
+  <text x="1284" y="881" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">Detalles e inscripción</text>
+</svg>

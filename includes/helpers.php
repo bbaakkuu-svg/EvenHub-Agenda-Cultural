@@ -14,6 +14,34 @@ function e(?string $valor): string
     return htmlspecialchars((string) $valor, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+function longitudTexto(string $texto): int
+{
+    if (function_exists('mb_strlen')) {
+        return mb_strlen($texto, 'UTF-8');
+    }
+
+    $longitud = preg_match_all('/./us', $texto);
+    return $longitud === false ? strlen($texto) : $longitud;
+}
+
+function limitarTexto(string $texto, int $maximo): string
+{
+    if ($maximo <= 0) {
+        return '';
+    }
+
+    if (function_exists('mb_substr')) {
+        return mb_substr($texto, 0, $maximo, 'UTF-8');
+    }
+
+    $longitud = preg_match_all('/./us', $texto, $caracteres);
+    if ($longitud === false) {
+        return substr($texto, 0, $maximo);
+    }
+
+    return implode('', array_slice($caracteres[0], 0, $maximo));
+}
+
 function generarTokenCsrf(): string
 {
     if (session_status() !== PHP_SESSION_ACTIVE) {
@@ -94,23 +122,23 @@ function obtenerImagenEvento(?string $imagen, string $categoriaSlug = ''): strin
         }
 
         $nombreArchivo = basename($imagen);
-        $rutaAssets = __DIR__ . '/../assets/img/' . $nombreArchivo;
-        if (is_file($rutaAssets)) {
-            return '../assets/img/' . rawurlencode($nombreArchivo);
+        $rutaImagen = __DIR__ . '/../public/media/images/' . $nombreArchivo;
+        if (is_file($rutaImagen)) {
+            return 'media/images/' . rawurlencode($nombreArchivo);
         }
     }
 
     $fallbacks = [
-        'festivales'           => 'evento-festivales.jpg',
-        'cineforum'            => 'evento-cineforum.jpg',
-        'musica-directo'       => 'evento-musica.jpg',
-        'arte-urbano'          => 'evento-arte-urbano.jpg',
-        'charlas-conferencias' => 'evento-charlas.jpg',
+        'festivales'           => 'evento-festival-urbano.webp',
+        'cineforum'            => 'evento-cine-social.webp',
+        'musica-directo'       => 'evento-jazz-medianoche.webp',
+        'arte-urbano'          => 'evento-expo-arte-urbano.webp',
+        'charlas-conferencias' => 'evento-conferencia-sostenibilidad.webp',
     ];
 
-    $nombreFallback = $fallbacks[$categoriaSlug] ?? 'evento-general.jpg';
+    $nombreFallback = $fallbacks[$categoriaSlug] ?? 'evento-mesa-debate.webp';
 
-    return '../assets/img/' . $nombreFallback;
+    return 'media/images/' . $nombreFallback;
 }
 /**
  * Emite cabecera HTTP 404 y muestra una pantalla amigable de no encontrado.

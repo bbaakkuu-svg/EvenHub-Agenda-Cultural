@@ -95,7 +95,7 @@ declare(strict_types=1);
                                     value="<?= e($datos['telefono']) ?>"
                                     minlength="7"
                                     maxlength="20"
-                                    pattern="\+?[0-9\s().-]{7,20}"
+                                    pattern="\+?[0-9\s\(\).\-]{7,20}"
                                     autocomplete="tel"
                                     required
                                     <?= isset($errores['telefono']) ? 'aria-invalid="true"' : '' ?>

@@ -34,8 +34,10 @@ unset($_SESSION['flash_error'], $_SESSION['flash_aviso']);
 $username = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = trim((string) ($_POST['username'] ?? ''));
-    $password = (string) ($_POST['password'] ?? '');
+    $usernameEnviado = $_POST['username'] ?? '';
+    $passwordEnviado = $_POST['password'] ?? '';
+    $username = is_string($usernameEnviado) ? trim($usernameEnviado) : '';
+    $password = is_string($passwordEnviado) ? $passwordEnviado : '';
 
     $resultado = intentarLogin($username, $password);
 
