@@ -69,7 +69,7 @@ $aforoTotal = (int) $evento['aforo_total'];
                             </div>
                         </div>
 
-                        <section class="event-media-panel card border-0 shadow-sm mt-4" aria-labelledby="event-media-title">
+                        <section class="col-12 event-media-panel card border-0 shadow-sm mt-4" aria-labelledby="event-media-title">
                             <div class="card-body p-4">
                                 <h2 class="h4 fw-bold mb-2" id="event-media-title">Presentación audiovisual de FLOCK</h2>
                                 <p class="text-secondary mb-4">

@@ -23,6 +23,10 @@ $basePath = $basePath ?? '';
     
     <!-- Hoja de Estilos Alternativa (Tema accesible / oscuro) -->
     <link rel="stylesheet" href="<?= $basePath ?>css/theme-dark.css" id="theme-dark-stylesheet" disabled>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="<?= $basePath ?>../assets/img/favicon.ico">
+    <link rel="icon" type="image/png" sizes="64x64" href="<?= $basePath ?>../assets/img/favicon.png">
 </head>
 <body>
 <?php require_once __DIR__ . '/navbar.php'; ?>

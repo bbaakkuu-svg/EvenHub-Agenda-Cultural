@@ -33,8 +33,8 @@ o datos desechables de esa copia.
 | Apache | XAMPP | 2.4.58 (entorno local comprobado) |
 | PHP | XAMPP, extensiones `PDO` y `pdo_mysql` | 8.2.12 (entorno local comprobado) |
 | MariaDB | XAMPP | 10.4.32 (entorno local comprobado) |
-| Navegadores requeridos | Chrome, Firefox y Edge | Chrome 158.0.8127.37; Firefox 161 (versión mayor observada); Edge 158.0.4370.45 en capturas anteriores |
-| Revisión/código probado | Rama de trabajo | HEAD `8f6d27f` más cambios locales sin commit |
+| Navegadores requeridos | Chrome, Firefox y Edge | Prueba manual confirmada el 2026-12-01; versiones no comunicadas |
+| Revisión/código probado | Rama de trabajo | Las comprobaciones manuales del 2026-12-01 preceden a la sincronización de PR #45 con `develop`; el commit exacto no se registró |
 
 ### Resoluciones responsive previstas
 
@@ -88,28 +88,32 @@ fecha, resultado observado y evidencia al ejecutar cada caso.
 
 ## Matriz responsive y cross-browser
 
-Ejecutar los casos visuales y funcionales aplicables en cada combinación.
-Registrar versión exacta del navegador, sistema operativo, resultado y ruta de
-la captura. El diseño responsive está integrado (#17). Las capturas existentes
-cubren solo la portada en Chrome y Edge; el smoke de detalle anotado abajo no
-equivale a revisar catálogo, detalle y formulario en toda la matriz.
+El usuario confirmó la ejecución manual de las comprobaciones de inicio,
+detalle del evento, interacciones CSS y reproductores en los tres navegadores.
+Se probaron anchos de 390, 768 y 1280 px; no se comunicaron alturas,
+versiones exactas ni capturas de esta ejecución. Esta cobertura no incluye los
+flujos funcionales completos de catálogo, inscripción o administración.
 
-| Navegador | Smartphone 390 × 844 | Tablet 768 × 1024 | Escritorio 1366 × 768 | Versión |
-|---|---|---|---|---|
-| Chrome | Portada capturada; revisión visual pendiente | Portada capturada; revisión visual pendiente | Portada capturada; revisión visual pendiente | 158.0.8127.37 |
-| Firefox | No ejecutada | No ejecutada | No ejecutada | 161 (versión mayor; sin prueba) |
-| Edge | Portada capturada; revisión visual pendiente | Portada capturada; revisión visual pendiente | Portada capturada; revisión visual pendiente | 158.0.4370.45 |
+| Navegador | Anchos probados | Resultado comunicado | Versión |
+|---|---|---|---|
+| Chrome | 390, 768 y 1280 px | Correcto en las comprobaciones descritas | No comunicada |
+| Firefox | 390, 768 y 1280 px | Correcto en las comprobaciones descritas | No comunicada |
+| Edge | 390, 768 y 1280 px | Correcto en las comprobaciones descritas | No comunicada |
+
+Esta confirmación parcial no sustituye la matriz completa de catálogo, detalle
+y formularios en cada viewport. Registrar versiones y capturas cuando se
+ejecute esa revisión.
 
 ### Capturas responsive de portada — 2026-11-30
 
 Se capturó la portada real servida por Apache en Chrome y Edge, usando las tres
-resoluciones de la matriz. En ambas pruebas el ancho del documento no superó
-el viewport configurado. Las capturas son evidencia de la portada, no una
-aprobación visual de toda la aplicación: el catálogo, el detalle, el formulario
-de inscripción y las interacciones todavía necesitan revisión. Firefox está
-disponible, pero no se pudo navegar a la aplicación desde la automatización
-local porque no expuso un campo de dirección accesible; no se marca como
-probado.
+resoluciones indicadas en la tabla. En ambas pruebas el ancho del documento no
+superó el viewport configurado. Estas capturas corresponden a una ejecución
+anterior y solo documentan la portada; la ejecución manual posterior del
+2026-12-01 amplió la comprobación a las páginas y controles indicados arriba.
+Firefox no estuvo disponible durante la captura del 2026-11-30, pero sí fue
+incluido en esa ejecución manual. El catálogo, el detalle y el formulario aún
+requieren revisión visual completa en cada navegador y viewport.
 
 | Fecha | ID | Navegador / entorno | Viewport | Resultado observado | Estado | Evidencia |
 |---|---|---|---|---|---|---|
@@ -120,18 +124,22 @@ probado.
 | 2026-11-30 | RESP-05 | Edge 158.0.4370.45, Windows | 768 × 1024 | Portada renderizada; ancho del documento no supera el viewport. | Aprobada (portada) | [Captura](img/pruebas/HOME_Edge_768x1024.png) |
 | 2026-11-30 | RESP-06 | Edge 158.0.4370.45, Windows | 1366 × 768 | Portada renderizada; ancho del documento no supera el viewport. | Aprobada (portada) | [Captura](img/pruebas/HOME_Edge_1366x768.png) |
 
-En cada combinación revisar, como mínimo, navegación, catálogo, detalle y
-formulario de inscripción: sin desbordamiento horizontal, controles legibles y
-operables, contenido completo y navegación funcional. Registrar por separado
-cada resultado; una prueba HTTP no sustituye una comprobación visual.
+La matriz completa debe revisar, además, catálogo y formulario de inscripción:
+sin desbordamiento horizontal, controles legibles y operables, contenido
+completo y navegación funcional. Una prueba HTTP o la comprobación de una sola
+página no sustituye esa revisión.
 
 ## Multimedia e interacción visual
 
 | ID | Caso | Resultado esperado | Estado | Dependencia |
 |---|---|---|---|---|
-| MED-01 | Iniciar y pausar el audio desde el detalle. | El control inicia y pausa la reproducción; el recurso carga sin error. | Smoke aprobado en Chrome; falta matriz | Reproductor integrado en la rama de trabajo |
-| MED-02 | Iniciar y pausar el vídeo desde el detalle. | El vídeo carga, avanza y permite pausarlo. | Smoke aprobado en Chrome; falta matriz | Reproductor integrado en la rama de trabajo |
-| MED-03 | Revisar animación/transiciones con movimiento normal y reducido. | La animación se muestra con movimiento normal; con reducción activada se muestra el fotograma estático; los estados interactivos siguen siendo utilizables. | Pendiente de comprobación visual | GIF integrado y alternativa estática; validar preferencias del navegador |
+| UI-01 | Recorrer enlaces y controles con `Tab` y comprobar los estados hover/active. | Foco visible e interacciones utilizables. | Aprobada según confirmación manual en Chrome, Firefox y Edge (2026-12-01) | — |
+| MED-01 | Reproducir, pausar y reanudar el audio integrado. | Controles funcionales y reproducción iniciada por el usuario. | Aprobada según confirmación manual en Chrome, Firefox y Edge (2026-12-01) | — |
+| MED-02 | Reproducir, pausar y buscar en el vídeo integrado. | Portada visible, controles funcionales y sin reproducción automática. | Aprobada según confirmación manual en Chrome, Firefox y Edge (2026-12-01) | — |
+| MED-03 | Probar el GIF y la preferencia de movimiento reducido. | La animación carga y se respeta `prefers-reduced-motion` cuando está activo. | Pendiente: no consta esta comprobación específica | — |
+
+Las versiones y capturas de la ejecución manual no fueron comunicadas. Las
+pruebas ampliadas de catálogo, inscripción y administración siguen pendientes.
 
 ### Smoke multimedia local — 2026-12-01
 
@@ -154,6 +162,37 @@ exportó captura ni se verificó visualmente el cambio de fotogramas.
 Añadir una fila por caso y ejecución. Para pruebas de navegador, completar
 también el viewport y enlazar la evidencia. No guardar datos personales reales;
 usar exclusivamente datos ficticios en la base aislada.
+
+### Comprobación manual cross-browser — 2026-12-01
+
+El usuario confirmó que las comprobaciones solicitadas se completaron
+correctamente en Chrome, Firefox y Edge. La revisión incluyó la presentación
+responsive a 390, 768 y 1280 px, los estados de interacción CSS y la
+reproducción de audio y vídeo en las páginas probadas. No se comunicaron las
+versiones exactas, las alturas de viewport ni capturas. Esta ejecución ocurrió
+antes de sincronizar la rama con `develop`; por ello, no se presenta como una
+validación del merge actual.
+
+| Fecha | ID | Método / navegador y versión | Viewport | Resultado observado | Estado | Evidencia |
+|---|---|---|---|---|---|---|
+| 2026-12-01 | UI-01 / MED-01 / MED-02 | Prueba manual, Chrome; versión no comunicada | Anchos 390, 768 y 1280 px; alturas no comunicadas | El usuario informó que las comprobaciones de interfaz, audio y vídeo funcionaron correctamente. | Aprobada según confirmación del usuario | Sin captura comunicada |
+| 2026-12-01 | UI-01 / MED-01 / MED-02 | Prueba manual, Firefox; versión no comunicada | Anchos 390, 768 y 1280 px; alturas no comunicadas | El usuario informó que las comprobaciones de interfaz, audio y vídeo funcionaron correctamente. | Aprobada según confirmación del usuario | Sin captura comunicada |
+| 2026-12-01 | UI-01 / MED-01 / MED-02 | Prueba manual, Edge; versión no comunicada | Anchos 390, 768 y 1280 px; alturas no comunicadas | El usuario informó que las comprobaciones de interfaz, audio y vídeo funcionaron correctamente. | Aprobada según confirmación del usuario | Sin captura comunicada |
+
+### Smoke test visual del merge — 2026-12-01
+
+Tras sincronizar con `develop`, se revisaron la portada y el detalle del evento
+9 en el navegador integrado basado en Chromium 150.0.7871.250 sobre Windows.
+La portada y el detalle no presentaron desbordamiento horizontal en los
+viewports indicados; el detalle mostró ambos controles multimedia y el vídeo
+reprodujo, avanzó y pudo pausarse. Las respuestas HTTP HEAD de los recursos de
+audio, vídeo y portada fueron 200. Este smoke test no sustituye la regresión
+manual completa en Chrome, Firefox y Edge.
+
+| Fecha | ID | Método / navegador y versión | Viewport | Resultado observado | Estado | Evidencia |
+|---|---|---|---|---|---|---|
+| 2026-12-01 | MERGE-UI-01 | Smoke automatizado, Chromium 150.0.7871.250 (Integrated Browser) | 390 × 844, 768 × 900 y 1280 × 900 | Portada y detalle del evento 9 sin desbordamiento horizontal. | Aprobada (smoke) | Sin captura |
+| 2026-12-01 | MERGE-MED-01 | Smoke automatizado, Chromium 150.0.7871.250 (Integrated Browser) | Detalle del evento 9 | Controles de audio y vídeo presentes; vídeo reproducido, avanzó y se pausó; recursos respondieron HTTP 200. | Aprobada (smoke) | Sin captura |
 
 ### Ejecución funcional HTTP — 2026-11-30
 
@@ -282,17 +321,22 @@ una imagen que no corresponda a la ejecución descrita.
   pendientes las interacciones de navegador y los demás casos no ejecutados.
 - CRUD-05 confirmó que la baja elimina las inscripciones asociadas; repetir
   esta comprobación solo con un evento y una base de datos desechables.
-- Audio y vídeo están integrados en el detalle de esta rama y pasaron un smoke
-  básico en Chrome. La animación GIF y su alternativa estática también están
-  integradas; sigue pendiente comprobar visualmente la animación y la
-  preferencia de movimiento reducido. No se declara compatibilidad cross-browser.
-- La matriz visual contiene capturas de la portada en Chrome y Edge; falta
-  ejecutar Firefox (disponible, pero no manejable de forma segura mediante la
-  interfaz accesible actual) y Edge, además de revisar visualmente catálogo,
-  detalle y formulario de inscripción. La funcionalidad responsive ya está
-  integrada.
+- La ejecución manual cross-browser cubre los casos UI-01, MED-01 y MED-02 en
+  los anchos y navegadores comunicados. Siguen pendientes los casos funcionales
+  no ejecutados de las tablas, incluidos los flujos de catálogo e inscripción.
+- Los reproductores de audio y vídeo están integrados y sus comprobaciones
+  manuales se informaron como correctas; falta comprobar específicamente el GIF
+  y el comportamiento con `prefers-reduced-motion`.
+- La ejecución manual reportada cubrió tres navegadores y anchos de 390, 768 y
+  1280 px antes de sincronizar con `develop`, pero no se comunicaron versiones
+  ni capturas. El smoke test posterior al merge solo cubrió Chromium y no
+  sustituye una regresión manual actualizada en Chrome, Firefox y Edge. La
+  matriz visual de portada con evidencias corresponde solo a Chrome y Edge;
+  catálogo e inscripción aún requieren revisión visual completa.
 - No se ha ejecutado un validador CSS ni se ha guardado evidencia de validación.
-- Las respuestas HTTP y las capturas de la portada no sustituyen la
-  comprobación visual y funcional completa en los tres navegadores solicitados.
-- #22 permanece abierta: los casos multimedia siguen bloqueados por #19/#20,
-  además de la cobertura visual y los casos funcionales pendientes.
+- Las respuestas HTTP, las capturas de portada y la confirmación manual parcial
+  no sustituyen la comprobación visual y funcional completa en los tres
+  navegadores solicitados.
+- #22 permanece abierta por la cobertura funcional pendiente (incluidos CRUD),
+  la revisión visual restante y la comprobación específica del GIF/movimiento
+  reducido.

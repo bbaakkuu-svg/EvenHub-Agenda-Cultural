@@ -10,10 +10,10 @@ $pdo = obtenerConexion();
 // ASIGNAMOS UNA IMAGEN SEGÚN LA CATEGORÍA
 $imagenesCategorias = [
     'festivales' => 'media/images/evento-festival-urbano.webp',
-    'cineforum' => 'media/images/evento-cine-social.webp',
-    'musica-directo' => 'media/images/evento-jazz-medianoche.webp',
+    'cineforum' => 'media/images/evento-cineforum-juvenil.webp',
+    'musica-directo' => 'media/images/evento-musica-acustica.webp',
     'arte-urbano' => 'media/images/evento-expo-arte-urbano.webp',
-    'charlas-conferencias' => 'media/images/evento-conferencia-sostenibilidad.webp'
+    'charlas-conferencias' => 'media/images/evento-conferencia-sostenibilidad.webp',
 ];
 
 // CONSULTAMOS LAS CATEGORÍAS DISPONIBLES
