@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/InscripcionConsulta.php';
+require_once __DIR__ . '/InscripcionPago.php';
 require_once __DIR__ . '/InscripcionRegistrar.php';
 
 class Inscripcion
@@ -24,6 +25,9 @@ class Inscripcion
         return InscripcionConsulta::existeInscripcionActiva($eventoId, $email);
     }
 
+    /**
+     * @return array{localizador: string, estado: 'pendiente_pago'|'confirmada', estado_pago: 'pendiente'|'no_aplica', fecha_limite_pago: ?string, importe_total: string}
+     */
     public static function reservarConValidacion(
         int $eventoId,
         string $nombre,
@@ -31,7 +35,7 @@ class Inscripcion
         string $telefono,
         int $plazas = 1,
         ?string $observaciones = null
-    ): string {
+    ): array {
         return InscripcionRegistrar::registrar(
             $eventoId,
             $nombre,
@@ -42,6 +46,9 @@ class Inscripcion
         );
     }
 
+    /**
+     * @return array{localizador: string, estado: 'pendiente_pago'|'confirmada', estado_pago: 'pendiente'|'no_aplica', fecha_limite_pago: ?string, importe_total: string}
+     */
     public static function registrar(
         int $eventoId,
         string $nombre,
@@ -49,7 +56,7 @@ class Inscripcion
         string $telefono,
         int $plazas = 1,
         ?string $observaciones = null
-    ): string {
+    ): array {
         return InscripcionRegistrar::registrar(
             $eventoId,
             $nombre,
@@ -66,5 +73,28 @@ class Inscripcion
     public static function obtenerPorLocalizador(string $localizador): ?array
     {
         return InscripcionConsulta::obtenerPorLocalizador($localizador);
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    public static function pagosPendientes(): array
+    {
+        return InscripcionPago::pendientes();
+    }
+
+    public static function contarPagosPendientes(): int
+    {
+        return InscripcionPago::contarPendientes();
+    }
+
+    public static function confirmarPagoPresencial(int $inscripcionId): void
+    {
+        InscripcionPago::confirmarPagoPresencial($inscripcionId);
+    }
+
+    public static function cancelarReservaPendiente(int $inscripcionId): void
+    {
+        InscripcionPago::cancelarReservaPendiente($inscripcionId);
     }
 }

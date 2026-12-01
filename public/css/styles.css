@@ -40,6 +40,59 @@ body {
     background-color: var(--color-primary);
 }
 
+.brand-crest-frame,
+.brand-logo-frame {
+    display: block;
+    flex: 0 0 auto;
+    overflow: hidden;
+    border-radius: 0.45rem;
+}
+
+.brand-crest-frame {
+    width: 2.35rem;
+    height: 2.75rem;
+    background: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.brand-crest-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.brand-logo-frame {
+    position: relative;
+    width: 7rem;
+    height: 2.75rem;
+    background: #f3f0e8;
+}
+
+.brand-logo-frame img {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 250%;
+    max-width: none;
+    height: auto;
+    transform: translateY(-50%);
+}
+
+.brand-caption {
+    color: #fff;
+    font-size: 0.85rem;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.brand-caption small {
+    margin-top: 0.2rem;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.68rem;
+}
+
 /* Tipografías con tamaños pequeños para datos secundarios */
 .fs-xs {
     font-size: 0.75rem;
@@ -76,17 +129,18 @@ body {
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
 }
 
+.event-card:focus-within {
+    outline: 3px solid rgba(69, 123, 157, 0.7);
+    outline-offset: 3px;
+}
+
 .event-card:active,
 .event-card:hover:active {
     transform: translateY(-1px) scale(0.995);
 }
 
 .event-card a:focus-visible,
-.event-card button:focus-visible,
-.btn:focus-visible,
-button:focus-visible,
-input[type="button"]:focus-visible,
-input[type="submit"]:focus-visible {
+.event-card button:focus-visible {
     outline: 3px solid var(--color-secondary);
     outline-offset: 3px;
     box-shadow: 0 0 0 2px var(--color-surface);
@@ -107,7 +161,7 @@ input[type="submit"]:focus-visible {
     height: 100%;
     object-fit: cover;
     /* Llena el espacio sin deformarse */
-    transition: transform 0.4s ease;
+    transition: transform 0.3s ease;
 }
 
 .media-card {
@@ -135,6 +189,10 @@ input[type="submit"]:focus-visible {
 
 /* Al pasar el ratón por la tarjeta, la foto hace un pequeño zoom */
 .event-card:hover .event-card-img {
+    transform: scale(1.03);
+}
+
+.event-card:focus-within .event-card-img {
     transform: scale(1.03);
 }
 
@@ -310,6 +368,39 @@ input[type="submit"]:focus-visible {
     color: #ffffff;
 }
 
+.event-card a:focus-visible,
+.event-card button:focus-visible,
+.calendar-day-cell.has-events:focus-visible,
+.event-media-panel audio:focus-visible,
+.event-media-panel video:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+}
+
+.event-media-audio,
+.event-media-video {
+    display: block;
+    width: 100%;
+}
+
+.event-media-video {
+    max-height: 28rem;
+    border-radius: var(--border-radius);
+    background-color: #111827;
+}
+
+.event-media-animation picture {
+    display: block;
+    max-width: 20rem;
+}
+
+.event-media-animation img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+}
+
 .btn:active,
 .btn:hover:active,
 button:active,
@@ -401,6 +492,10 @@ input[type="submit"]:hover:active {
 .calendar-day-cell.has-events:hover {
     background-color: #dbeafe;
     transform: scale(1.05);
+}
+
+.calendar-day-cell.has-events:focus-visible {
+    background-color: #dbeafe;
 }
 
 /* Pequeño punto rojo debajo del número del día para avisar de que hay un evento */
@@ -539,5 +634,29 @@ input[type="submit"]:hover:active {
 
     .calendar-grid {
         gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .event-card:hover,
+    .event-card:active,
+    .event-card:hover .event-card-img,
+    .event-card:focus-within .event-card-img,
+    .media-card:hover,
+    .media-card:focus-within,
+    .btn:active,
+    .event-card a:active,
+    .calendar-day-cell.has-events:hover,
+    .calendar-day-cell.has-events:active {
+        transform: none;
     }
 }

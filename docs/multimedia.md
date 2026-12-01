@@ -30,6 +30,7 @@ de Unsplash no la exige.
 | Recurso | Formato, dimensiones y tamaño | Herramienta | Fuentes, licencia y atribución |
 |---|---|---|---|
 | `public/media/images/agenda-cultural-animacion.gif` | GIF animado, 320 × 213, 12 fotogramas, 383 325 B | Pillow 13.0.0; secuencia de imágenes fijas con transiciones fundidas y paleta optimizada. | Derivado de las fotos de Krists Luhaers, Sebastian Mark y Gabriel Gurrola indicadas arriba. Licencia de cada foto: [Unsplash License](https://unsplash.com/license). Créditos voluntarios: «Fotos de Krists Luhaers, Sebastian Mark y Gabriel Gurrola en Unsplash». |
+| `public/media/images/agenda-cultural-animacion-poster.webp` | WebP estático, 320 × 213, 11 940 B. | Pillow 13.0.0: exportación del primer fotograma del GIF, calidad 80. | Mismas fuentes, licencia y créditos voluntarios que la animación. |
 
 ## Audio y vídeo
 
@@ -57,3 +58,17 @@ aplicará a un recurso si se verifica la publicación exacta del archivo. La
 ficha del audio identifica esa licencia; no se atribuye una licencia CC-BY a
 este archivo. El teaser es un montaje derivado de los recursos con licencia
 identificados arriba; no incluye los vídeos heredados que se retiraron.
+
+## Movimiento reducido e identidad institucional
+
+La ficha de detalle usa un `<picture>` para sustituir el GIF por
+`public/media/images/agenda-cultural-animacion-poster.webp` cuando se activa
+`prefers-reduced-motion: reduce`. El póster se genera a partir del primer
+fotograma del GIF actual.
+
+Los archivos `assets/img/Logo-FLOCK.webp`,
+`assets/img/Escudo-Ayuntamiento_Villaverde-de-la-Ribera.jpg`,
+`assets/img/icono-flock-blanco.webp` y `assets/img/icono-escudo.webp` se usan
+como identidad gráfica. La autoría y el permiso de reutilización de los
+originales institucionales no están especificados en el repositorio; el equipo
+debe confirmarlos antes de publicar fuera del contexto académico.

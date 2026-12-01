@@ -3,10 +3,12 @@
 El modelo relacional descrito aquí corresponde al script
 [`sql/schema.sql`](sql/schema.sql). El diagrama se incluye como
 [imagen PNG](img/diagrama_er.png); su fuente Mermaid editable está más abajo.
+Esta documentación describe la versión de entrega prevista con reservas y
+gestión de pagos presenciales.
 
 ## Diagrama entidad-relación
 
-![Diagrama entidad-relación de EvenHub](img/diagrama_er.png)
+![Diagrama entidad-relación de FLOCK](img/diagrama_er.png)
 
 ```mermaid
 erDiagram
@@ -62,6 +64,9 @@ erDiagram
         text observaciones
         timestamp fecha_registro
         string estado
+        string estado_pago
+        datetime fecha_limite_pago
+        decimal importe_total
     }
 
     CATEGORIAS ||--o{ EVENTOS : clasifica
@@ -140,7 +145,10 @@ defecto, se indica `—`.
 | `plazas_reservadas` | `TINYINT UNSIGNED` | No | `1` |
 | `observaciones` | `TEXT` | Sí | `NULL` |
 | `fecha_registro` | `TIMESTAMP` | No | `CURRENT_TIMESTAMP` |
-| `estado` | `ENUM('confirmada','cancelada')` | No | `'confirmada'` |
+| `estado` | `ENUM('pendiente_pago','confirmada','cancelada')` | No | `'confirmada'` |
+| `estado_pago` | `ENUM('no_aplica','pendiente','pagado','caducado','cancelado')` | No | `'no_aplica'` |
+| `fecha_limite_pago` | `DATETIME` | Sí | `NULL` |
+| `importe_total` | `DECIMAL(8,2)` | Sí | `NULL` |
 
 ## Relaciones y reglas de integridad
 
@@ -152,12 +160,23 @@ defecto, se indica `—`.
 
 El esquema crea índices adicionales en `eventos.fecha`, `eventos.categoria_id`,
 `eventos.espacio_id`, `inscripciones.evento_id` e
-`inscripciones.email_asistente`. Además de las claves foráneas, establece
-restricciones únicas en los nombres y slugs de categoría, el nombre del
-espacio, el nombre de usuario y correo del usuario y el localizador de
-inscripción.
+`inscripciones.email_asistente`, además de
+`idx_inscripciones_pago_expira` sobre `inscripciones(estado, estado_pago,
+fecha_limite_pago)`. Además de las claves foráneas, establece restricciones
+únicas en los nombres y slugs de categoría, el nombre del espacio, el nombre
+de usuario y correo del usuario y el localizador de inscripción.
 
 La aplicación comprueba que no se repita una inscripción activa con el mismo
 correo para un evento, pero el esquema no declara una restricción `UNIQUE` sobre
 la combinación de esas dos columnas. Esa regla de negocio se valida en la
-lógica de aplicación, no como clave única de la base de datos.
+lógica de aplicación, no como clave única de la base de datos. Las reservas
+gratuitas se confirman inmediatamente y usan `estado_pago = 'no_aplica'`. Las
+reservas de pago comienzan como `pendiente_pago`, con `estado_pago = 'pendiente'`
+y un límite de pago de hasta 24 horas, nunca posterior al inicio del evento.
+El importe total se calcula al reservar y se guarda en `importe_total`.
+
+El personal gestor registra el pago en efectivo desde la gestión de pagos
+presenciales; solo entonces la reserva pasa a `confirmada` y el pago a
+`pagado`. Si vence el plazo, la inscripción pasa a `cancelada`, el pago a
+`caducado` y las plazas se liberan. Las reservas pendientes cuyo plazo sigue
+vigente también ocupan aforo; las canceladas no.

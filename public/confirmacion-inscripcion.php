@@ -16,8 +16,8 @@ if (!is_string($localizador) || preg_match('/^FLK-[A-F0-9]{16}$/D', $localizador
 }
 
 $inscripcion = Inscripcion::obtenerPorLocalizador($localizador);
-if ($inscripcion === null || $inscripcion['estado'] !== 'confirmada') {
-    mostrar404('No se encontró una inscripción confirmada con ese código.');
+if ($inscripcion === null) {
+    mostrar404('No se encontró una reserva con ese código.');
 }
 
 header('Cache-Control: no-store, private');

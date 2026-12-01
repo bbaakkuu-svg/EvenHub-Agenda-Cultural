@@ -18,8 +18,22 @@ final class EventoCatalogo
                     c.id AS categoria_id, c.nombre AS categoria_nombre, c.nombre AS categoria,
                     c.slug AS categoria_slug, c.color_badge,
                     esp.id AS espacio_id, esp.nombre AS espacio_nombre, esp.nombre AS lugar, esp.direccion,
-                    COALESCE(SUM(CASE WHEN i.estado = "confirmada" THEN i.plazas_reservadas ELSE 0 END), 0) AS plazas_ocupadas,
-                    (e.aforo_total - COALESCE(SUM(CASE WHEN i.estado = "confirmada" THEN i.plazas_reservadas ELSE 0 END), 0)) AS plazas_disponibles
+                    COALESCE(SUM(CASE
+                        WHEN i.estado = "confirmada"
+                          OR (
+                              i.estado = "pendiente_pago"
+                              AND i.estado_pago = "pendiente"
+                              AND i.fecha_limite_pago > NOW()
+                          )
+                        THEN i.plazas_reservadas ELSE 0 END), 0) AS plazas_ocupadas,
+                    (e.aforo_total - COALESCE(SUM(CASE
+                        WHEN i.estado = "confirmada"
+                          OR (
+                              i.estado = "pendiente_pago"
+                              AND i.estado_pago = "pendiente"
+                              AND i.fecha_limite_pago > NOW()
+                          )
+                        THEN i.plazas_reservadas ELSE 0 END), 0)) AS plazas_disponibles
                 FROM eventos e
                 INNER JOIN categorias c ON c.id = e.categoria_id
                 INNER JOIN espacios_municipales esp ON esp.id = e.espacio_id
@@ -50,8 +64,22 @@ final class EventoCatalogo
                     c.slug AS categoria_slug, c.color_badge,
                     esp.id AS espacio_id, esp.nombre AS espacio_nombre, esp.nombre AS lugar,
                     esp.direccion, esp.aforo_maximo AS espacio_aforo_maximo,
-                    COALESCE(SUM(CASE WHEN i.estado = "confirmada" THEN i.plazas_reservadas ELSE 0 END), 0) AS plazas_ocupadas,
-                    (e.aforo_total - COALESCE(SUM(CASE WHEN i.estado = "confirmada" THEN i.plazas_reservadas ELSE 0 END), 0)) AS plazas_disponibles
+                    COALESCE(SUM(CASE
+                        WHEN i.estado = "confirmada"
+                          OR (
+                              i.estado = "pendiente_pago"
+                              AND i.estado_pago = "pendiente"
+                              AND i.fecha_limite_pago > NOW()
+                          )
+                        THEN i.plazas_reservadas ELSE 0 END), 0) AS plazas_ocupadas,
+                    (e.aforo_total - COALESCE(SUM(CASE
+                        WHEN i.estado = "confirmada"
+                          OR (
+                              i.estado = "pendiente_pago"
+                              AND i.estado_pago = "pendiente"
+                              AND i.fecha_limite_pago > NOW()
+                          )
+                        THEN i.plazas_reservadas ELSE 0 END), 0)) AS plazas_disponibles
                 FROM eventos e
                 INNER JOIN categorias c ON c.id = e.categoria_id
                 INNER JOIN espacios_municipales esp ON esp.id = e.espacio_id

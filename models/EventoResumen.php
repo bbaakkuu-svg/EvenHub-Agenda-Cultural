@@ -51,6 +51,11 @@ final class EventoResumen
                        c.color_badge, esp.nombre AS espacio_nombre,
                        COALESCE(SUM(
                            CASE WHEN i.estado = 'confirmada'
+                                  OR (
+                                      i.estado = 'pendiente_pago'
+                                      AND i.estado_pago = 'pendiente'
+                                      AND i.fecha_limite_pago > NOW()
+                                  )
                                 THEN i.plazas_reservadas
                                 ELSE 0
                            END

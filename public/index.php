@@ -15,6 +15,17 @@ $activeNav = 'home';
 $eventosDestacados = [];
 $errorCatalogo = null;
 $mesActual = new DateTimeImmutable('first day of this month');
+$mesSolicitado = $_GET['mes'] ?? null;
+if (
+    is_string($mesSolicitado)
+    && preg_match('/^\d{4}-(0[1-9]|1[0-2])$/D', $mesSolicitado) === 1
+    && (int) substr($mesSolicitado, 0, 4) >= 1
+) {
+    $mesParseado = DateTimeImmutable::createFromFormat('!Y-m', $mesSolicitado);
+    if ($mesParseado !== false && $mesParseado->format('Y-m') === $mesSolicitado) {
+        $mesActual = $mesParseado;
+    }
+}
 $inicioCalendario = $mesActual->modify('-' . ((int) $mesActual->format('N') - 1) . ' days');
 $eventosCalendario = [];
 $eventosPorFecha = [];
@@ -100,10 +111,26 @@ require_once __DIR__ . '/../views/layout/header.php';
                     5 => 'Mayo', 6 => 'Junio', 7 => 'Julio', 8 => 'Agosto',
                     9 => 'Septiembre', 10 => 'Octubre', 11 => 'Noviembre', 12 => 'Diciembre',
                 ];
+                $mesAnterior = $mesActual->modify('-1 month');
+                $mesSiguiente = $mesActual->modify('+1 month');
                 ?>
-                <h3 class="h5 fw-bold mb-0">
+                <h3 class="h5 fw-bold mb-0" id="calendar-month">
                     <?= e($meses[(int) $mesActual->format('n')]) ?> <?= e($mesActual->format('Y')) ?>
                 </h3>
+                <nav class="d-flex gap-2" aria-label="Navegación por meses del calendario">
+                    <a class="btn btn-outline-secondary btn-sm"
+                       href="?mes=<?= e($mesAnterior->format('Y-m')) ?>#calendario"
+                       aria-label="Ir al mes anterior: <?= e($meses[(int) $mesAnterior->format('n')]) ?> <?= e($mesAnterior->format('Y')) ?>">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                        <span class="d-none d-sm-inline">Anterior</span>
+                    </a>
+                    <a class="btn btn-outline-secondary btn-sm"
+                       href="?mes=<?= e($mesSiguiente->format('Y-m')) ?>#calendario"
+                       aria-label="Ir al mes siguiente: <?= e($meses[(int) $mesSiguiente->format('n')]) ?> <?= e($mesSiguiente->format('Y')) ?>">
+                        <span class="d-none d-sm-inline">Siguiente</span>
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </a>
+                </nav>
             </div>
             
             <?php if ($errorCalendario !== null): ?>
@@ -215,6 +242,17 @@ require_once __DIR__ . '/../views/layout/header.php';
                                 <span>📍 <?= e($evento['espacio_nombre']) ?></span>
                                 <span>👥 <strong><?= $libres ?> plazas disponibles</strong> (de <?= $aforo ?>)</span>
                             </div>
+                            <?php if ((float) $evento['precio'] > 0): ?>
+                                <div class="alert alert-warning border-warning-subtle py-2 px-3 fs-sm mb-3" role="note">
+                                    <i class="bi bi-cash-coin me-1" aria-hidden="true"></i>
+                                    <strong>Pago en taquilla:</strong> plazo máximo de 24 h o hasta el inicio; si no se paga, se libera la plaza.
+                                </div>
+                            <?php else: ?>
+                                <div class="alert alert-success border-success-subtle py-2 px-3 fs-sm mb-3" role="note">
+                                    <i class="bi bi-check-circle me-1" aria-hidden="true"></i>
+                                    <strong>Evento gratuito:</strong> confirmación inmediata.
+                                </div>
+                            <?php endif; ?>
                             <a href="evento.php?id=<?= $idEvento ?>" class="btn btn-flock-accent w-100 text-center mt-auto">
                                 Detalles e Inscripción
                             </a>

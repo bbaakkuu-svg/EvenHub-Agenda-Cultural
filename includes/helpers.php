@@ -14,6 +14,34 @@ function e(?string $valor): string
     return htmlspecialchars((string) $valor, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+function longitudTexto(string $texto): int
+{
+    if (function_exists('mb_strlen')) {
+        return mb_strlen($texto, 'UTF-8');
+    }
+
+    $longitud = preg_match_all('/./us', $texto);
+    return $longitud === false ? strlen($texto) : $longitud;
+}
+
+function limitarTexto(string $texto, int $maximo): string
+{
+    if ($maximo <= 0) {
+        return '';
+    }
+
+    if (function_exists('mb_substr')) {
+        return mb_substr($texto, 0, $maximo, 'UTF-8');
+    }
+
+    $longitud = preg_match_all('/./us', $texto, $caracteres);
+    if ($longitud === false) {
+        return substr($texto, 0, $maximo);
+    }
+
+    return implode('', array_slice($caracteres[0], 0, $maximo));
+}
+
 function generarTokenCsrf(): string
 {
     if (session_status() !== PHP_SESSION_ACTIVE) {

@@ -1,6 +1,6 @@
-# 🏉 EvenHub — Planificación Ágil & Scrum Sprint Backlog (2 Sprints)
+# 🏉 FLOCK — Planificación Ágil & Scrum Sprint Backlog (2 Sprints)
 
-> **Proyecto:** EvenHub — Agenda Cultural  
+> **Proyecto:** FLOCK — Agenda Cultural
 > **Repositorio:** [bbaakkuu-svg/EvenHub-Agenda-Cultural](https://github.com/bbaakkuu-svg/EvenHub-Agenda-Cultural)  
 > **Tablero de Proyecto:** [GitHub Projects — Flock (#12)](https://github.com/users/bbaakkuu-svg/projects/12)  
 > **Metodología:** Scrum con 2 Sprints de 1 semana de duración cada uno (Total: 2 semanas)
@@ -11,7 +11,7 @@
 
 ```mermaid
 gantt
-    title Cronograma de 2 Sprints (EvenHub - Agenda Cultural)
+    title Cronograma de 2 Sprints (FLOCK - Agenda Cultural)
     dateFormat  YYYY-MM-DD
     section Sprint 1 (Semana 1)
     Fundamentos, BD SQL, Backend CRUD DWS & UI Base :2026-11-18, 2026-11-25

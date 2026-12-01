@@ -27,6 +27,18 @@ declare(strict_types=1);
                     <?php endif; ?>
 
                     <?php if ($eventoReservable): ?>
+                        <?php if ((float) $evento['precio'] > 0): ?>
+                            <div class="alert alert-warning border-warning-subtle" role="note">
+                                <h2 class="h6 fw-bold"><i class="bi bi-cash-coin me-1" aria-hidden="true"></i>Pago presencial requerido</h2>
+                                <p class="mb-1">Cada plaza cuesta <?= e(formatearPrecio($evento['precio'])) ?>. La reserva retiene el aforo hasta 24 horas, como máximo hasta el inicio del evento.</p>
+                                <p class="mb-0">Paga en efectivo en la taquilla municipal antes del límite indicado al terminar. Si vence el plazo, las plazas se liberan.</p>
+                            </div>
+                        <?php else: ?>
+                            <div class="alert alert-success border-success-subtle" role="note">
+                                <i class="bi bi-check-circle me-1" aria-hidden="true"></i>
+                                Evento gratuito: la reserva se confirma inmediatamente.
+                            </div>
+                        <?php endif; ?>
                         <form
                             action="inscribirse.php?evento_id=<?= (int) $evento['id'] ?>"
                             method="post"
@@ -83,7 +95,7 @@ declare(strict_types=1);
                                     value="<?= e($datos['telefono']) ?>"
                                     minlength="7"
                                     maxlength="20"
-                                    pattern="\+?[0-9\s().-]{7,20}"
+                                    pattern="\+?[0-9\s\(\).\-]{7,20}"
                                     autocomplete="tel"
                                     required
                                     <?= isset($errores['telefono']) ? 'aria-invalid="true"' : '' ?>
@@ -129,7 +141,7 @@ declare(strict_types=1);
                             </div>
 
                             <button type="submit" class="btn btn-flock-accent w-100">
-                                Confirmar inscripción
+                                <?= (float) $evento['precio'] > 0 ? 'Solicitar reserva' : 'Confirmar inscripción gratuita' ?>
                             </button>
                         </form>
                     <?php else: ?>

@@ -45,7 +45,7 @@ function leerFiltros(): array
     }
 
     $q = preg_replace('/[\x00-\x1F\x7F]/u', '', $q) ?? '';
-    $q = mb_substr(trim($q), 0, LONGITUD_MAX_BUSQUEDA);
+    $q = limitarTexto(trim($q), LONGITUD_MAX_BUSQUEDA);
 
     return ['categoria' => $categoria, 'q' => $q, 'avisos' => $avisos];
 }

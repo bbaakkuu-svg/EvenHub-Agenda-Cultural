@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Wireframe del formulario de reserva de FLOCK</title>
+  <desc id="description">Formulario responsive con aviso de pago, campos de asistente y acción de reserva.</desc>
+  <rect width="1600" height="1000" fill="#f3f4f6"/>
+  <text x="40" y="48" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#1d3557">Wireframe · Formulario de reserva</text>
+  <text x="40" y="78" font-family="Arial, sans-serif" font-size="16" fill="#475569">Los estados y requisitos de pago se muestran antes de enviar el formulario.</text>
+
+  <text x="40" y="120" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#334155">ESCRITORIO</text>
+  <rect x="40" y="138" width="1080" height="820" rx="12" fill="#fff" stroke="#64748b" stroke-width="2"/>
+  <rect x="60" y="158" width="1040" height="58" rx="6" fill="#dbe3eb" stroke="#64748b"/>
+  <rect x="78" y="174" width="120" height="26" rx="4" fill="#b7c4d2"/>
+  <text x="220" y="192" font-family="Arial, sans-serif" font-size="17" fill="#334155">FLOCK · Agenda Cultural</text>
+  <rect x="300" y="242" width="560" height="660" rx="10" fill="#fff" stroke="#94a3b8"/>
+  <text x="332" y="286" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#1d3557">Inscripción a Noche de Música</text>
+  <text x="332" y="316" font-family="Arial, sans-serif" font-size="14" fill="#64748b">22 nov · 20:00 · Espacio Joven La Nave · 85 plazas</text>
+  <rect x="332" y="340" width="496" height="94" rx="6" fill="#fff3cd" stroke="#e9c46a"/>
+  <text x="350" y="368" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#664d03">Pago presencial requerido</text>
+  <text x="350" y="392" font-family="Arial, sans-serif" font-size="13" fill="#664d03">3,50 € por plaza. La reserva retiene el aforo hasta 24 h,</text>
+  <text x="350" y="414" font-family="Arial, sans-serif" font-size="13" fill="#664d03">como máximo hasta el inicio del evento.</text>
+  <g font-family="Arial, sans-serif">
+    <text x="332" y="470" font-size="14" font-weight="700" fill="#334155">Nombre y apellidos</text>
+    <rect x="332" y="480" width="496" height="42" rx="5" fill="#fff" stroke="#94a3b8"/>
+    <text x="348" y="507" font-size="13" fill="#94a3b8">Nombre completo</text>
+    <text x="332" y="552" font-size="14" font-weight="700" fill="#334155">Correo electrónico</text>
+    <rect x="332" y="562" width="496" height="42" rx="5" fill="#fff" stroke="#94a3b8"/>
+    <text x="348" y="589" font-size="13" fill="#94a3b8">nombre@ejemplo.com</text>
+    <text x="332" y="634" font-size="14" font-weight="700" fill="#334155">Teléfono</text>
+    <rect x="332" y="644" width="496" height="42" rx="5" fill="#fff" stroke="#94a3b8"/>
+    <text x="348" y="671" font-size="13" fill="#94a3b8">Teléfono de contacto</text>
+    <text x="332" y="716" font-size="14" font-weight="700" fill="#334155">Número de plazas (1–5)</text>
+    <rect x="332" y="726" width="496" height="42" rx="5" fill="#fff" stroke="#94a3b8"/>
+    <text x="348" y="753" font-size="13" fill="#94a3b8">1</text>
+    <text x="332" y="798" font-size="14" font-weight="700" fill="#334155">Observaciones (opcional)</text>
+    <rect x="332" y="808" width="496" height="44" rx="5" fill="#fff" stroke="#94a3b8"/>
+    <text x="348" y="835" font-size="13" fill="#94a3b8">Necesidades de accesibilidad...</text>
+    <rect x="332" y="866" width="496" height="44" rx="5" fill="#e63946"/>
+    <text x="491" y="894" font-size="14" font-weight="700" fill="#fff">Solicitar reserva</text>
+  </g>
+
+  <text x="1160" y="120" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#334155">MÓVIL</text>
+  <rect x="1160" y="138" width="400" height="820" rx="28" fill="#fff" stroke="#64748b" stroke-width="3"/>
+  <rect x="1180" y="158" width="360" height="56" rx="6" fill="#dbe3eb" stroke="#64748b"/>
+  <text x="1200" y="192" font-family="Arial, sans-serif" font-size="14" fill="#334155">FLOCK   ☰</text>
+  <text x="1190" y="258" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1d3557">Inscripción a Noche de Música</text>
+  <text x="1190" y="283" font-family="Arial, sans-serif" font-size="12" fill="#64748b">22 nov · 20:00 · Espacio La Nave</text>
+  <rect x="1190" y="302" width="340" height="78" rx="5" fill="#fff3cd" stroke="#e9c46a"/>
+  <text x="1204" y="327" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#664d03">Pago presencial requerido</text>
+  <text x="1204" y="348" font-family="Arial, sans-serif" font-size="11" fill="#664d03">3,50 € · límite 24 h o inicio del evento.</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#334155">
+    <text x="1190" y="415" font-weight="700">Nombre y apellidos</text>
+    <rect x="1190" y="423" width="340" height="38" rx="4" fill="#fff" stroke="#94a3b8"/>
+    <text x="1204" y="448" fill="#94a3b8">Nombre completo</text>
+    <text x="1190" y="487" font-weight="700">Correo electrónico</text>
+    <rect x="1190" y="495" width="340" height="38" rx="4" fill="#fff" stroke="#94a3b8"/>
+    <text x="1204" y="520" fill="#94a3b8">nombre@ejemplo.com</text>
+    <text x="1190" y="559" font-weight="700">Teléfono</text>
+    <rect x="1190" y="567" width="340" height="38" rx="4" fill="#fff" stroke="#94a3b8"/>
+    <text x="1204" y="592" fill="#94a3b8">Teléfono de contacto</text>
+    <text x="1190" y="631" font-weight="700">Número de plazas (1–5)</text>
+    <rect x="1190" y="639" width="340" height="38" rx="4" fill="#fff" stroke="#94a3b8"/>
+    <text x="1204" y="664" fill="#94a3b8">1</text>
+    <text x="1190" y="703" font-weight="700">Observaciones (opcional)</text>
+    <rect x="1190" y="711" width="340" height="62" rx="4" fill="#fff" stroke="#94a3b8"/>
+    <text x="1204" y="737" fill="#94a3b8">Necesidades de accesibilidad...</text>
+  </g>
+  <rect x="1190" y="790" width="340" height="46" rx="5" fill="#e63946"/>
+  <text x="1295" y="819" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Solicitar reserva</text>
+  <text x="1190" y="868" font-family="Arial, sans-serif" font-size="11" fill="#64748b">Los errores de validación se muestran</text>
+  <text x="1190" y="887" font-family="Arial, sans-serif" font-size="11" fill="#64748b">junto al campo correspondiente.</text>
+</svg>

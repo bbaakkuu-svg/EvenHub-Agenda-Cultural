@@ -1,18 +1,19 @@
 # Guion de defensa y preparación
 
-Documento de apoyo para preparar la demostración de EvenHub y justificar
+Documento de apoyo para preparar la demostración de FLOCK y justificar
 decisiones técnicas. Las atribuciones siguientes se basan en mensajes del
 historial Git y deben contrastarse con el equipo antes de presentarlas como
 una descripción completa de la autoría.
 
 ## Guion de demostración
 
-1. **Presentación (1 min):** explicar que EvenHub publica la agenda cultural
+1. **Presentación (1 min):** explicar que FLOCK publica la agenda cultural
    municipal y permite consultar eventos y reservar plazas.
 2. **Recorrido de visitante (2 min):** navegar por el catálogo, filtrar
    actividades, abrir el detalle de un evento y mostrar la disponibilidad.
 3. **Reserva (1 min):** completar una inscripción con datos ficticios y
-   explicar el localizador de confirmación y el control de aforo.
+   explicar el localizador, el control de aforo y la diferencia entre una
+   reserva gratuita confirmada y una reserva de pago pendiente de cobro.
 4. **Gestión (2 min):** iniciar sesión, revisar las métricas y próximos
    eventos, crear un evento de prueba y mostrar su edición. Usar una base de
    datos desechable si se demuestra la eliminación, porque también elimina
@@ -20,8 +21,10 @@ una descripción completa de la autoría.
 5. **Arquitectura y seguridad (1 min):** describir el recorrido navegador →
    PHP → PDO → MariaDB/MySQL y las protecciones principales.
 6. **Cierre (1 min):** indicar con claridad las funciones pendientes; la
-   consulta administrativa de inscripciones y la integración de reproductores
-   multimedia aún no están disponibles.
+   gestión permite consultar reservas pendientes de pago, pero aún no ofrece
+   un historial completo de asistentes. Los reproductores de audio y vídeo y
+   la animación están integrados en el detalle; quedan pendientes la matriz
+   visual en Chrome, Firefox y Edge y la evidencia de validación CSS.
 
 La secuencia dura aproximadamente ocho minutos; reservar tiempo para preguntas
 si el formato de la defensa lo permite.
@@ -34,15 +37,19 @@ si el formato de la defensa lo permite.
 - **Persistencia:** PDO conecta con MariaDB/MySQL y las consultas preparadas
   permiten pasar los valores como parámetros.
 - **Inscripciones:** el servidor valida los datos y la disponibilidad antes
-  de confirmar plazas; el formulario usa un token CSRF.
+  de confirmar plazas; el formulario usa un token CSRF. En eventos de pago, la
+  plaza queda retenida hasta el cobro presencial o el vencimiento del plazo,
+  con un máximo de 24 horas y sin superar el inicio del evento.
 - **Acceso de gestión:** las rutas de gestión requieren sesión; la contraseña
   se verifica contra su hash y la sesión se regenera tras iniciar sesión.
 - **Interfaz:** Bootstrap y las hojas CSS propias proporcionan la cuadrícula
   responsive; los cambios visuales se deben revisar con teclado y en varios
   tamaños de pantalla.
-- **Multimedia:** hay imágenes y archivos de vídeo en el repositorio, pero no
-  se debe afirmar que los reproductores están integrados hasta completar las
-  issues #19 y #20.
+- **Multimedia:** el detalle integra reproductores HTML nativos para audio y
+  vídeo y una animación con alternativa estática para `prefers-reduced-motion`.
+  El inventario documenta fuentes, formatos, edición y licencias; aún debe
+  confirmarse la procedencia y el permiso de reutilización de la identidad
+  gráfica institucional.
 
 ## Preparación individual de bloques críticos
 
@@ -55,10 +62,14 @@ si el formato de la defensa lo permite.
 - **Diseño responsive — `public/css/styles.css`:** mostrar la cuadrícula
   Bootstrap de tarjetas y las reglas por breakpoint; comprobar con teclado y
   viewport reducido que los controles siguen operables.
-- **Multimedia:** explicar que los archivos de imagen y vídeo están en
-  `assets/`, pero no hay reproductores integrados. Describir los controles,
-  subtítulos/transcripciones y la comprobación de licencias que faltan antes
-  de presentar esta parte como terminada.
+- **Pruebas del catálogo y CRUD — `docs/pruebas.md`:** CAT-06 y CRUD-01–CRUD-05
+  se comprobaron por HTTP/PDO con una base desechable. Esta evidencia acredita
+  las respuestas del servidor y los cambios de datos, no una prueba visual ni
+  compatibilidad entre navegadores.
+- **Multimedia:** mostrar los reproductores y la animación en el detalle,
+  describir sus fuentes y atribuciones en `docs/multimedia.md`, y señalar que
+  la matriz visual cross-browser y la confirmación de la identidad gráfica
+  institucional siguen pendientes.
 
 ## Evidencia de contribuciones en Git
 

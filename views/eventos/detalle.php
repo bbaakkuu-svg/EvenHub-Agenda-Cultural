@@ -69,37 +69,50 @@ $aforoTotal = (int) $evento['aforo_total'];
                             </div>
                         </div>
 
-                        <section class="mt-5" aria-labelledby="multimedia-heading">
-                            <h2 id="multimedia-heading" class="h3 fw-bold mb-3">Multimedia de la agenda cultural</h2>
-                            <p class="text-secondary mb-4">
-                                Escucha la música ambiental o reproduce el vídeo promocional cuando quieras.
-                            </p>
-
-                            <div class="row g-4">
-                                <div class="col-12 col-lg-6">
-                                    <article class="card media-card border rounded-3 p-3 p-md-4">
-                                        <h3 class="h5 fw-bold">Música ambiental</h3>
-                                        <p class="text-muted fs-sm">Una selección musical para acompañar la agenda.</p>
-                                        <audio class="media-player mt-auto" controls preload="none" aria-label="Reproductor de música ambiental">
+                        <section class="col-12 event-media-panel card border-0 shadow-sm mt-4" aria-labelledby="event-media-title">
+                            <div class="card-body p-4">
+                                <h2 class="h4 fw-bold mb-2" id="event-media-title">Presentación audiovisual de FLOCK</h2>
+                                <p class="text-secondary mb-4">
+                                    Escucha el ambiente de la agenda cultural y conoce el proyecto en este vídeo breve.
+                                </p>
+                                <div class="row g-4">
+                                    <div class="col-12 col-lg-5">
+                                        <h3 class="h6 fw-semibold">Sonido ambiente</h3>
+                                        <audio class="event-media-audio" controls preload="metadata">
                                             <source src="media/audio/ambiente-cultural.mp3" type="audio/mpeg">
-                                            Tu navegador no admite audio HTML5.
-                                            <a href="media/audio/ambiente-cultural.mp3">Descargar el archivo de audio</a>.
+                                            Tu navegador no puede reproducir este archivo de audio.
                                         </audio>
-                                    </article>
-                                </div>
-
-                                <div class="col-12 col-lg-6">
-                                    <article class="card media-card border rounded-3 p-3 p-md-4">
-                                        <h3 class="h5 fw-bold">Vídeo de la agenda</h3>
-                                        <p class="text-muted fs-sm">Un breve recorrido por las actividades culturales.</p>
-                                        <video class="media-player mt-auto" controls preload="metadata" playsinline
+                                        <a class="small d-inline-block mt-2" href="media/audio/ambiente-cultural.mp3">
+                                            Abrir el audio en una pestaña nueva
+                                        </a>
+                                    </div>
+                                    <div class="col-12 col-lg-7">
+                                        <h3 class="h6 fw-semibold">Vídeo de presentación</h3>
+                                        <video class="event-media-video" controls preload="metadata" playsinline
                                                poster="media/images/evento-festival-urbano.webp"
-                                               aria-label="Vídeo promocional de la agenda cultural">
+                                               aria-label="Vídeo de presentación de la agenda cultural">
                                             <source src="media/video/agenda-cultural-teaser.mp4" type="video/mp4">
-                                            Tu navegador no admite vídeo HTML5.
-                                            <a href="media/video/agenda-cultural-teaser.mp4">Descargar el vídeo</a>.
+                                            Tu navegador no puede reproducir este archivo de vídeo.
                                         </video>
-                                    </article>
+                                        <a class="small d-inline-block mt-2" href="media/video/agenda-cultural-teaser.mp4">
+                                            Abrir el vídeo en una pestaña nueva
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="event-media-animation mt-4">
+                                    <h3 class="h6 fw-semibold">Animación de la agenda</h3>
+                                    <figure class="mb-0">
+                                        <picture>
+                                            <source media="(prefers-reduced-motion: reduce)"
+                                                    srcset="media/images/agenda-cultural-animacion-poster.webp">
+                                            <img src="media/images/agenda-cultural-animacion.gif"
+                                                 alt="Secuencia de fotografías de un festival, un micrófono, una exposición y una sala de cine."
+                                                 width="320" height="213">
+                                        </picture>
+                                        <figcaption class="small text-muted mt-2">
+                                            Montaje breve de fotografías de actividades culturales.
+                                        </figcaption>
+                                    </figure>
                                 </div>
                             </div>
                         </section>
@@ -126,6 +139,19 @@ $aforoTotal = (int) $evento['aforo_total'];
                         <?= e(formatearPrecio($evento['precio'])) ?>
                     </span>
                 </div>
+
+                <?php if ((float) $evento['precio'] > 0): ?>
+                    <div class="alert alert-warning border-warning-subtle fs-sm" role="note">
+                        <i class="bi bi-cash-coin me-1" aria-hidden="true"></i>
+                        <strong>Pago presencial en efectivo.</strong>
+                        La plaza queda retenida hasta 24 horas, como máximo hasta el inicio del evento; si no se paga en taquilla municipal antes del límite, se libera.
+                    </div>
+                <?php else: ?>
+                    <div class="alert alert-success border-success-subtle fs-sm" role="note">
+                        <i class="bi bi-check-circle me-1" aria-hidden="true"></i>
+                        <strong>Evento gratuito.</strong> La reserva se confirma inmediatamente.
+                    </div>
+                <?php endif; ?>
 
                 <!-- CRITERIO EVALUADO: Estado de aforo y plazas libres -->
                 <div class="mb-4">
@@ -169,11 +195,8 @@ $aforoTotal = (int) $evento['aforo_total'];
                     </button>
                 <?php else: ?>
                     <!-- Caso Plazas Disponibles -->
-                    <div class="alert alert-success py-2 px-3 text-center fs-sm mb-3" role="alert">
-                         Plazas disponibles con confirmación inmediata.
-                    </div>
                     <a href="inscribirse.php?evento_id=<?= (int)$evento['id'] ?>" class="btn btn-flock-accent btn-lg w-100 text-center">
-                        Reservar Mi Plaza
+                        <?= (float) $evento['precio'] > 0 ? 'Iniciar reserva' : 'Reservar mi plaza' ?>
                     </a>
                 <?php endif; ?>
 

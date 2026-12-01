@@ -115,7 +115,7 @@ if ($id === "") {
             }
 
             // COMPROBAMOS QUE EL TÍTULO NO SUPERE LOS 150 CARACTERES
-            $longitudTitulo = function_exists('mb_strlen') ? mb_strlen($titulo) : strlen($titulo);
+            $longitudTitulo = longitudTexto($titulo);
 
             if ($longitudTitulo > 150) {
                 throw new InvalidArgumentException("El título no puede superar los 150 caracteres.");

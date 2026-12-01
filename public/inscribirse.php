@@ -105,7 +105,7 @@ if ($metodo === 'POST' && $eventoReservable) {
             http_response_code(422);
         } else {
             try {
-                $localizador = Inscripcion::registrar(
+                $reserva = Inscripcion::registrar(
                     (int) $eventoId,
                     $datos['nombre'],
                     $datos['email'],
@@ -114,7 +114,7 @@ if ($metodo === 'POST' && $eventoReservable) {
                     $datos['observaciones']
                 );
                 header(
-                    'Location: confirmacion-inscripcion.php?localizador=' . rawurlencode($localizador),
+                    'Location: confirmacion-inscripcion.php?localizador=' . rawurlencode($reserva['localizador']),
                     true,
                     303
                 );
@@ -123,6 +123,10 @@ if ($metodo === 'POST' && $eventoReservable) {
                 http_response_code(409);
                 $error = $ex->getMessage();
             } catch (PDOException $ex) {
+                error_log('[FLOCK Inscripción] ' . $ex->getMessage());
+                http_response_code(500);
+                $error = 'No se pudo completar la inscripción. Inténtalo de nuevo más tarde.';
+            } catch (Throwable $ex) {
                 error_log('[FLOCK Inscripción] ' . $ex->getMessage());
                 http_response_code(500);
                 $error = 'No se pudo completar la inscripción. Inténtalo de nuevo más tarde.';

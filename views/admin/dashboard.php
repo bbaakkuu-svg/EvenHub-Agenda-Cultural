@@ -7,7 +7,7 @@ declare(strict_types=1);
  *
  * Variables disponibles:
  * @var array{id: int, username: string, nombre_completo: string, email: string, rol: string} $usuario
- * @var array{proximos_eventos: int, total_reservas: int, plazas_reservadas: int, total_espacios: int} $metricas
+ * @var array{proximos_eventos: int, total_reservas: int, plazas_reservadas: int, total_espacios: int, pagos_pendientes: int} $metricas
  * @var array<int, array<string, mixed>> $proximosEventos
  * @var string|null $error
  * @var bool $errorCarga
@@ -117,6 +117,11 @@ declare(strict_types=1);
                 </a>
                 <a href="../edit-event.php" class="btn btn-outline-primary btn-sm d-flex align-items-center gap-1">
                     <i class="bi bi-pencil-square" aria-hidden="true"></i> Gestionar eventos
+                </a>
+                <a href="pagos.php" class="btn btn-outline-warning btn-sm d-flex align-items-center gap-1">
+                    <i class="bi bi-cash-coin" aria-hidden="true"></i>
+                    Gestionar pagos
+                    <span class="badge text-bg-warning"><?= $errorCarga ? '—' : (int) $metricas['pagos_pendientes'] ?></span>
                 </a>
                 <a href="../eventos.php" class="btn btn-outline-primary btn-sm d-flex align-items-center gap-1">
                     <i class="bi bi-search" aria-hidden="true"></i> Explorar Catálogo

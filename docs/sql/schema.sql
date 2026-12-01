@@ -96,12 +96,16 @@ CREATE TABLE `inscripciones` (
   `plazas_reservadas` TINYINT UNSIGNED NOT NULL DEFAULT 1,
   `observaciones` TEXT NULL,
   `fecha_registro` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  `estado` ENUM('confirmada', 'cancelada') NOT NULL DEFAULT 'confirmada',
+  `estado` ENUM('pendiente_pago', 'confirmada', 'cancelada') NOT NULL DEFAULT 'confirmada',
+  `estado_pago` ENUM('no_aplica', 'pendiente', 'pagado', 'caducado', 'cancelado') NOT NULL DEFAULT 'no_aplica',
+  `fecha_limite_pago` DATETIME NULL,
+  `importe_total` DECIMAL(8,2) NULL,
   CONSTRAINT `fk_inscripciones_evento` 
     FOREIGN KEY (`evento_id`) REFERENCES `eventos` (`id`) 
     ON UPDATE CASCADE ON DELETE CASCADE,
   INDEX `idx_inscripciones_evento` (`evento_id`),
-  INDEX `idx_inscripciones_email` (`email_asistente`)
+  INDEX `idx_inscripciones_email` (`email_asistente`),
+  INDEX `idx_inscripciones_pago_expira` (`estado`, `estado_pago`, `fecha_limite_pago`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- =============================================================================
@@ -133,16 +137,16 @@ INSERT INTO `espacios_municipales` (`nombre`, `direccion`, `aforo_maximo`, `desc
 
 -- Eventos programados (Distribuidos en noviembre y diciembre 2026)
 INSERT INTO `eventos` (`categoria_id`, `espacio_id`, `titulo`, `descripcion`, `fecha`, `hora`, `aforo_total`, `precio`, `imagen_url`, `estado`) VALUES
-(1, 4, 'Festival Urbano de Otoño Villaverde', 'Encuentro cultural interdisciplinar al aire libre con música en directo, creadores emergentes y food trucks comunitarios.', '2026-11-20', '18:00:00', 400, 0.00, 'festival-otono.webp', 'activo'),
-(2, 5, 'Ciclo Cine Social: Proyección y Coloquio "Voces Vecinales"', 'Proyección del documental galardonado seguido de mesa redonda participativa con su director y asociaciones locales.', '2026-11-21', '19:30:00', 80, 0.00, 'cine-social.webp', 'activo'),
-(3, 1, 'Noche de Música Acústica Emergente', 'Concierto íntimo con tres cantautores y bandas locales emergentes en formato desenchufado.', '2026-11-22', '20:00:00', 100, 3.50, 'musica-acustica.webp', 'activo'),
-(4, 1, 'Inauguración: Exposición de Fotografía y Arte Urbano', 'Muestra colectiva de jóvenes talentos visuales de la comarca con visita guiada y encuentro con los artistas.', '2026-11-24', '18:30:00', 90, 0.00, 'arte-urbano-exp.webp', 'activo'),
-(5, 3, 'Conferencia: Sostenibilidad Urbana y Huertos Comunitarios', 'Charla interactiva a cargo de especialistas en agroecología urbana y modelos de huertos ciudadanos participativos.', '2026-11-25', '17:30:00', 50, 0.00, 'charla-huertos.webp', 'activo'),
-(3, 2, 'Gala Coral de Invierno de la Ribera', 'Recital coral sinfónico con agrupaciones locales interpretando repertorio clásico y contemporáneo.', '2026-11-27', '20:30:00', 300, 5.00, 'gala-coral.webp', 'activo'),
-(1, 4, 'Feria de Intercambio Cultural y Autoedición (Fanzines)', 'Jornada matinal con puestos de colectivos locales, fanzines independientes, ilustración y música ambiental.', '2026-11-28', '11:00:00', 250, 0.00, 'feria-fanzines.webp', 'activo'),
-(2, 5, 'Cinefórum Juvenil: Nuevas Narrativas Digitales', 'Sesión matinal con cortometrajes independientes y debate abierto sobre el impacto de la inteligencia visual.', '2026-11-29', '11:30:00', 85, 0.00, 'cineforum-digital.webp', 'activo'),
-(5, 3, 'Mesa de Debate: El Futuro de las Artes Escénicas de Cercanía', 'Encuentro participativo entre compañías de teatro de barrio y gestores públicos para trazar el plan cultural 2027.', '2026-12-01', '19:00:00', 55, 0.00, 'debate-artes.webp', 'activo'),
-(3, 1, 'Muestra de Jazz y Fusión de Medianoche', 'Sesión especial de jazz contemporáneo con músicos de conservatorio y jam session posterior.', '2026-12-02', '21:00:00', 110, 4.00, 'jazz-fusion.webp', 'activo');
+(1, 4, 'Festival Urbano de Otoño Villaverde', 'Encuentro cultural interdisciplinar al aire libre con música en directo, creadores emergentes y food trucks comunitarios.', '2026-11-20', '18:00:00', 400, 0.00, 'evento-festival-urbano.webp', 'activo'),
+(2, 5, 'Ciclo Cine Social: Proyección y Coloquio "Voces Vecinales"', 'Proyección del documental galardonado seguido de mesa redonda participativa con su director y asociaciones locales.', '2026-11-21', '19:30:00', 80, 0.00, 'evento-cine-social.webp', 'activo'),
+(3, 1, 'Noche de Música Acústica Emergente', 'Concierto íntimo con tres cantautores y bandas locales emergentes en formato desenchufado.', '2026-11-22', '20:00:00', 100, 3.50, 'evento-jazz-medianoche.webp', 'activo'),
+(4, 1, 'Inauguración: Exposición de Fotografía y Arte Urbano', 'Muestra colectiva de jóvenes talentos visuales de la comarca con visita guiada y encuentro con los artistas.', '2026-11-24', '18:30:00', 90, 0.00, 'evento-expo-arte-urbano.webp', 'activo'),
+(5, 3, 'Conferencia: Sostenibilidad Urbana y Huertos Comunitarios', 'Charla interactiva a cargo de especialistas en agroecología urbana y modelos de huertos ciudadanos participativos.', '2026-11-25', '17:30:00', 50, 0.00, 'evento-conferencia-sostenibilidad.webp', 'activo'),
+(3, 2, 'Gala Coral de Invierno de la Ribera', 'Recital coral sinfónico con agrupaciones locales interpretando repertorio clásico y contemporáneo.', '2026-11-27', '20:30:00', 300, 5.00, 'evento-gala-coral.webp', 'activo'),
+(1, 4, 'Feria de Intercambio Cultural y Autoedición (Fanzines)', 'Jornada matinal con puestos de colectivos locales, fanzines independientes, ilustración y música ambiental.', '2026-11-28', '11:00:00', 250, 0.00, 'evento-feria-fanzines.webp', 'activo'),
+(2, 5, 'Cinefórum Juvenil: Nuevas Narrativas Digitales', 'Sesión matinal con cortometrajes independientes y debate abierto sobre el impacto de la inteligencia visual.', '2026-11-29', '11:30:00', 85, 0.00, 'evento-cineforum-juvenil.webp', 'activo'),
+(5, 3, 'Mesa de Debate: El Futuro de las Artes Escénicas de Cercanía', 'Encuentro participativo entre compañías de teatro de barrio y gestores públicos para trazar el plan cultural 2027.', '2026-12-01', '19:00:00', 55, 0.00, 'evento-mesa-debate.webp', 'activo'),
+(3, 1, 'Muestra de Jazz y Fusión de Medianoche', 'Sesión especial de jazz contemporáneo con músicos de conservatorio y jam session posterior.', '2026-12-02', '21:00:00', 110, 4.00, 'evento-jazz-medianoche.webp', 'activo');
 
 -- Inscripciones ciudadanas ficticias de prueba (Demuestran el cálculo de aforo disponible)
 INSERT INTO `inscripciones` (`evento_id`, `localizador`, `nombre_asistente`, `email_asistente`, `telefono_asistente`, `plazas_reservadas`, `observaciones`, `estado`) VALUES

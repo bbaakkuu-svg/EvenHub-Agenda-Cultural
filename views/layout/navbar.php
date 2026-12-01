@@ -6,7 +6,9 @@ $usuarioActual = estaAutenticado() ? usuarioAutenticado() : null;
 <header class="site-header">
     <nav class="navbar navbar-expand-lg navbar-dark bg-flock-primary shadow-sm" aria-label="Navegación principal">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="<?= $basePath ?>index.php">
+            <a class="navbar-brand d-flex align-items-center gap-2"
+               href="<?= $basePath ?>index.php"
+               aria-label="FLOCK — Agenda Cultural del Ayuntamiento de Villaverde de la Ribera">
                 <img src="<?= $basePath ?>../assets/img/icono-flock-blanco.webp" alt="" width="36" height="36" class="flex-shrink-0">
                 <span class="brand-text">
                     <span class="fw-bold tracking-tight">FLOCK</span>

@@ -23,7 +23,8 @@ $metricas = [
     'proximos_eventos'  => 0,
     'total_reservas'    => 0,
     'plazas_reservadas' => 0,
-    'total_espacios'    => 0
+    'total_espacios'    => 0,
+    'pagos_pendientes'  => 0,
 ];
 $proximosEventos = [];
 $errorCarga = false;
@@ -34,6 +35,7 @@ try {
     $datosInscripciones = Inscripcion::obtenerMetricas();
     $metricas['total_reservas']    = $datosInscripciones['total_reservas'];
     $metricas['plazas_reservadas'] = $datosInscripciones['plazas_reservadas'];
+    $metricas['pagos_pendientes']  = Inscripcion::contarPagosPendientes();
 
     $metricas['total_espacios'] = EspacioMunicipal::contarTodos();
     $proximosEventos = Evento::proximos(5);
