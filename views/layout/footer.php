@@ -3,9 +3,16 @@
 <footer class="site-footer bg-flock-primary text-white py-4 mt-auto">
     <div class="container">
         <div class="row gy-3 align-items-center">
-            <div class="col-12 col-md-6 text-center text-md-start">
-                <p class="mb-1 fw-bold">Ayuntamiento de Villaverde de la Ribera</p>
-                <p class="mb-0 text-white-50 fs-sm">Concejalía de Cultura y Participación Ciudadana — Agenda Oficial FLOCK</p>
+            <div class="col-12 col-md-6">
+                <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-3">
+                    <img src="<?= $basePath ?? '' ?>../assets/img/icono-escudo.webp"
+                         alt="Escudo del Ayuntamiento de Villaverde de la Ribera"
+                         width="56" height="56" class="flex-shrink-0">
+                    <div class="text-start">
+                        <p class="mb-1 fw-bold">Ayuntamiento de Villaverde de la Ribera</p>
+                        <p class="mb-0 text-white-50 fs-sm">Concejalía de Cultura y Participación Ciudadana — Agenda Oficial FLOCK</p>
+                    </div>
+                </div>
             </div>
             <div class="col-12 col-md-6 text-center text-md-end">
                 <p class="mb-1 text-white-50 fs-sm">Plataforma desarrollada para DWC, DWS y DIW</p>
