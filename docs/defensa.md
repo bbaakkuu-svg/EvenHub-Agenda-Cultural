@@ -22,8 +22,9 @@ una descripción completa de la autoría.
    PHP → PDO → MariaDB/MySQL y las protecciones principales.
 6. **Cierre (1 min):** indicar con claridad las funciones pendientes; la
    gestión permite consultar reservas pendientes de pago, pero aún no ofrece
-   un historial completo de asistentes. La integración de reproductores
-   multimedia también está pendiente.
+   un historial completo de asistentes. Los reproductores de audio y vídeo y
+   la animación están integrados en el detalle; quedan pendientes la matriz
+   visual en Chrome, Firefox y Edge y la evidencia de validación CSS.
 
 La secuencia dura aproximadamente ocho minutos; reservar tiempo para preguntas
 si el formato de la defensa lo permite.
@@ -44,9 +45,11 @@ si el formato de la defensa lo permite.
 - **Interfaz:** Bootstrap y las hojas CSS propias proporcionan la cuadrícula
   responsive; los cambios visuales se deben revisar con teclado y en varios
   tamaños de pantalla.
-- **Multimedia:** hay imágenes y archivos de vídeo en el repositorio, pero no
-  se debe afirmar que los reproductores están integrados hasta completar las
-  issues #19 y #20.
+- **Multimedia:** el detalle integra reproductores HTML nativos para audio y
+  vídeo y una animación con alternativa estática para `prefers-reduced-motion`.
+  El inventario documenta fuentes, formatos, edición y licencias; aún debe
+  confirmarse la procedencia y el permiso de reutilización de la identidad
+  gráfica institucional.
 
 ## Preparación individual de bloques críticos
 
@@ -63,10 +66,10 @@ si el formato de la defensa lo permite.
   se comprobaron por HTTP/PDO con una base desechable. Esta evidencia acredita
   las respuestas del servidor y los cambios de datos, no una prueba visual ni
   compatibilidad entre navegadores.
-- **Multimedia:** explicar que los archivos de imagen y vídeo están en
-  `assets/`, pero no hay reproductores integrados. Describir los controles,
-  subtítulos/transcripciones y la comprobación de licencias que faltan antes
-  de presentar esta parte como terminada.
+- **Multimedia:** mostrar los reproductores y la animación en el detalle,
+  describir sus fuentes y atribuciones en `docs/multimedia.md`, y señalar que
+  la matriz visual cross-browser y la confirmación de la identidad gráfica
+  institucional siguen pendientes.
 
 ## Evidencia de contribuciones en Git
 
