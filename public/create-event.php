@@ -2,7 +2,10 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
 requerirAutenticacion();
-require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../includes/conexion.php';
+require_once __DIR__ . '/../includes/helpers.php';
+
+$pdo = obtenerConexion();
 
 // ASIGNAMOS UNA IMAGEN SEGÚN LA CATEGORÍA
 $imagenesCategorias = [
@@ -29,18 +32,30 @@ $espacios = $stmtEspacios->fetchAll();
 // VAMOS A RECOGER LOS DATOS QUE HEMOS INTRODUCIDO EN EL FORMULARIO
 $error = "";
 $mensaje = "";
+$csrfToken = generarTokenCsrf();
+
+$leerCampo = static function (string $nombre): string {
+    $valor = $_POST[$nombre] ?? '';
+    if (!is_string($valor)) {
+        throw new InvalidArgumentException('Los datos del formulario no son válidos.');
+    }
+
+    return $valor;
+};
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
-    try {
-
-        $categoria = $_POST["categoria"] ?? "";
-        $espacioMunicipal = $_POST["espacioMunicipal"] ?? "";
-        $titulo = trim($_POST["titulo"] ?? "");
-        $descripcion = trim($_POST["descripcion"] ?? "");
-        $fechaHora = $_POST["fechaHora"] ?? "";
-        $aforo = $_POST["aforo"] ?? "";
-        $precio = trim($_POST["precio"] ?? "");
+    if (!validarTokenCsrf($_POST['csrf_token'] ?? null)) {
+        http_response_code(403);
+        $error = 'La sesión del formulario ha caducado. Recarga la página e inténtalo de nuevo.';
+    } else {
+        try {
+        $categoria = $leerCampo("categoria");
+        $espacioMunicipal = $leerCampo("espacioMunicipal");
+        $titulo = trim($leerCampo("titulo"));
+        $descripcion = trim($leerCampo("descripcion"));
+        $fechaHora = $leerCampo("fechaHora");
+        $aforo = $leerCampo("aforo");
+        $precio = trim($leerCampo("precio"));
 
         // CREAMOS UN ARRAY CON LOS CAMPOS OBLIGATORIOS PARA COMPROBAR QUE NO ESTÉN VACÍOS
         $campos = [
@@ -54,54 +69,54 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         foreach ($campos as $nombre => $valor) {
             if (empty($valor)) {
-                throw new Exception("El campo $nombre es obligatorio.");
+                throw new InvalidArgumentException("El campo $nombre es obligatorio.");
             }
         }
 
         $longitudTitulo = function_exists('mb_strlen') ? mb_strlen($titulo) : strlen($titulo);
 
         if ($longitudTitulo > 150) {
-            throw new Exception("El título no puede superar los 150 caracteres.");
+            throw new InvalidArgumentException("El título no puede superar los 150 caracteres.");
         }
 
         if (!filter_var($categoria, FILTER_VALIDATE_INT) || $categoria <= 0) {
-            throw new Exception("La categoría seleccionada no es válida.");
+            throw new InvalidArgumentException("La categoría seleccionada no es válida.");
         }
 
         if (!filter_var($espacioMunicipal, FILTER_VALIDATE_INT) || $espacioMunicipal <= 0) {
-            throw new Exception("El espacio municipal seleccionado no es válido.");
+            throw new InvalidArgumentException("El espacio municipal seleccionado no es válido.");
         }
 
         if (!filter_var($aforo, FILTER_VALIDATE_INT) || $aforo <= 0) {
-            throw new Exception("El aforo debe ser un número entero mayor que cero.");
+            throw new InvalidArgumentException("El aforo debe ser un número entero mayor que cero.");
         }
 
         // COMPROBAMOS QUE EL PRECIO SEA VÁLIDO
         if ($precio === "") {
-            throw new Exception("El precio del evento es obligatorio.");
+            throw new InvalidArgumentException("El precio del evento es obligatorio.");
         }
 
         if (!is_numeric($precio) || $precio < 0 || $precio > 9999.99) {
-            throw new Exception("El precio debe ser un número entre 0 y 9999.99 euros.");
+            throw new InvalidArgumentException("El precio debe ser un número entre 0 y 9999.99 euros.");
         }
 
         // COMPROBAMOS QUE EL PRECIO NO TENGA MÁS DE DOS DECIMALES
         if (!preg_match('/^\d+(\.\d{1,2})?$/', $precio)) {
-            throw new Exception("El precio no puede tener más de dos decimales.");
+            throw new InvalidArgumentException("El precio no puede tener más de dos decimales.");
         }
 
         // COMPROBAMOS QUE LA FECHA Y HORA SEAN VÁLIDAS
         $fechaEvento = DateTime::createFromFormat('Y-m-d\TH:i', $fechaHora);
 
         if (!$fechaEvento || $fechaEvento->format('Y-m-d\TH:i') != $fechaHora) {
-            throw new Exception("La fecha y hora introducidas no son válidas.");
+            throw new InvalidArgumentException("La fecha y hora introducidas no son válidas.");
         }
 
         // COMPROBAMOS QUE EL EVENTO NO TENGA UNA FECHA PASADA
         $fechaActual = new DateTime();
 
         if ($fechaEvento < $fechaActual) {
-            throw new Exception("No puedes crear un evento con una fecha pasada.");
+            throw new InvalidArgumentException("No puedes crear un evento con una fecha pasada.");
         }
 
         // SEPARAMOS LA FECHA Y LA HORA DEL EVENTO
@@ -116,14 +131,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $resultadoCategoria = $stmt->fetch();
 
         if (!$resultadoCategoria) {
-            throw new Exception("La categoría seleccionada no existe.");
+            throw new InvalidArgumentException("La categoría seleccionada no existe.");
         }
 
         // ASIGNAMOS LA IMAGEN CORRESPONDIENTE A LA CATEGORÍA
         $slugCategoria = $resultadoCategoria["slug"];
 
         if (!isset($imagenesCategorias[$slugCategoria])) {
-            throw new Exception("No hay una imagen predeterminada para esta categoría.");
+            throw new InvalidArgumentException("No hay una imagen predeterminada para esta categoría.");
         }
 
         $imagen = $imagenesCategorias[$slugCategoria];
@@ -137,12 +152,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         // COMPROBAMOS QUE EL ESPACIO MUNICIPAL EXISTA
         if (!$resultado) {
-            throw new Exception("El espacio municipal seleccionado no existe.");
+            throw new InvalidArgumentException("El espacio municipal seleccionado no existe.");
         }
 
         // COMPROBAMOS QUE EL AFORO NO SUPERE LA CAPACIDAD MÁXIMA
         if ($aforo > $resultado["aforo_maximo"]) {
-            throw new Exception(
+            throw new InvalidArgumentException(
                 "El aforo supera la capacidad máxima del espacio ("
                 . $resultado["aforo_maximo"] . " personas)."
             );
@@ -170,9 +185,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         header("Location: create-event.php");
         exit;
 
-    } catch (Throwable $e) {
-
-        $error = $e->getMessage();
+        } catch (InvalidArgumentException $e) {
+            $error = $e->getMessage();
+        } catch (Throwable $e) {
+            error_log('[FLOCK Crear Evento] ' . $e->getMessage());
+            $error = 'No se pudo crear el evento. Inténtalo de nuevo más tarde.';
+        }
     }
 }
 
@@ -181,10 +199,10 @@ if ($mensaje === "") {
     unset($_SESSION["flash"]);
 }
 
+$pageTitle = 'Crear evento';
+$activeNav = 'admin';
 require_once __DIR__ . '/../views/layout/header.php';
 ?>
-
-<body>
 
     <h1>Crear un evento</h1>
 
@@ -201,6 +219,7 @@ require_once __DIR__ . '/../views/layout/header.php';
     <?php endif; ?>
 
     <form method="POST" data-validate="evento" novalidate>
+        <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
 
         <label for="categoria">Categoría del evento:</label>
 
@@ -269,7 +288,5 @@ require_once __DIR__ . '/../views/layout/header.php';
         <button type="submit">Crear evento</button>
 
     </form>
-
-</body>
 
 <?php require_once __DIR__ . '/../views/layout/footer.php'; ?>

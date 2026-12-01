@@ -13,8 +13,6 @@ declare(strict_types=1);
  * 5. Captura de PDOException: registro técnico en error_log y pantalla amigable al usuario (sin fuga de credenciales).
  */
 
-require_once __DIR__ . '/../config/config.php';
-
 class Database
 {
     private static ?PDO $instance = null;
@@ -27,25 +25,33 @@ class Database
     public static function getConnection(): PDO
     {
         if (self::$instance === null) {
-            $host    = defined('DB_HOST') ? DB_HOST : 'localhost';
-            $port    = defined('DB_PORT') ? (string) DB_PORT : '3306';
-            $dbname  = defined('DB_NAME') ? DB_NAME : 'flock_db';
-            $charset = defined('DB_CHARSET') ? DB_CHARSET : 'utf8mb4';
-            $user    = defined('DB_USER') ? DB_USER : 'root';
-            $pass    = defined('DB_PASS') ? DB_PASS : '';
-
-            $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset={$charset}";
-
-            $options = [
-                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                PDO::ATTR_EMULATE_PREPARES   => false,
-                PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci",
-            ];
-
             try {
-                self::$instance = new PDO($dsn, $user, $pass, $options);
-            } catch (PDOException $e) {
+                require_once __DIR__ . '/../config/config.php';
+
+                if (isset($pdo) && $pdo instanceof PDO) {
+                    self::$instance = $pdo;
+                } elseif (isset($GLOBALS['pdo']) && $GLOBALS['pdo'] instanceof PDO) {
+                    self::$instance = $GLOBALS['pdo'];
+                } else {
+                    foreach (['DB_HOST', 'DB_PORT', 'DB_NAME', 'DB_USER', 'DB_PASS', 'DB_CHARSET'] as $constant) {
+                        if (!defined($constant)) {
+                            throw new RuntimeException('La configuración de base de datos está incompleta.');
+                        }
+                    }
+
+                    $dsn = 'mysql:host=' . DB_HOST
+                        . ';port=' . DB_PORT
+                        . ';dbname=' . DB_NAME
+                        . ';charset=' . DB_CHARSET;
+
+                    self::$instance = new PDO($dsn, DB_USER, DB_PASS, [
+                        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                        PDO::ATTR_EMULATE_PREPARES   => false,
+                        PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci',
+                    ]);
+                }
+            } catch (Throwable $e) {
                 error_log('[FLOCK Database Connection Error] ' . $e->getMessage());
                 if (!headers_sent()) {
                     http_response_code(500);

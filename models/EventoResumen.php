@@ -5,11 +5,39 @@ require_once __DIR__ . '/../includes/conexion.php';
 
 final class EventoResumen
 {
-    public static function contarActivos(): int
+    public static function contarProximosActivos(): int
     {
         return (int) obtenerConexion()
-            ->query("SELECT COUNT(*) FROM eventos WHERE estado = 'activo'")
+            ->query("SELECT COUNT(*) FROM eventos WHERE estado = 'activo' AND TIMESTAMP(fecha, hora) > NOW()")
             ->fetchColumn();
+    }
+
+    /**
+     * @return array<int, array{id: int|string, titulo: string, fecha: string}>
+     */
+    public static function paraMes(int $ano, int $mes): array
+    {
+        if ($ano < 1 || $ano > 9999 || $mes < 1 || $mes > 12) {
+            throw new InvalidArgumentException('El mes solicitado no es válido.');
+        }
+
+        $inicio = new DateTimeImmutable(sprintf('%04d-%02d-01', $ano, $mes));
+        $fin = $inicio->modify('+1 month');
+
+        $stmt = obtenerConexion()->prepare(
+            "SELECT id, titulo, fecha
+             FROM eventos
+             WHERE estado != 'cancelado'
+               AND fecha >= :inicio
+               AND fecha < :fin
+             ORDER BY fecha ASC, hora ASC"
+        );
+        $stmt->execute([
+            ':inicio' => $inicio->format('Y-m-d'),
+            ':fin' => $fin->format('Y-m-d'),
+        ]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     /**

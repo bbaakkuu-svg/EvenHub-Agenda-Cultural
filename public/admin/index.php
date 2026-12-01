@@ -20,15 +20,16 @@ $aviso   = $_SESSION['flash_aviso'] ?? null;
 unset($_SESSION['flash_error'], $_SESSION['flash_aviso']);
 
 $metricas = [
-    'eventos_activos'   => 0,
+    'proximos_eventos'  => 0,
     'total_reservas'    => 0,
     'plazas_reservadas' => 0,
     'total_espacios'    => 0
 ];
 $proximosEventos = [];
+$errorCarga = false;
 
 try {
-    $metricas['eventos_activos'] = Evento::contarActivos();
+    $metricas['proximos_eventos'] = Evento::contarProximosActivos();
 
     $datosInscripciones = Inscripcion::obtenerMetricas();
     $metricas['total_reservas']    = $datosInscripciones['total_reservas'];
@@ -39,6 +40,7 @@ try {
 } catch (Throwable $e) {
     error_log('Error en dashboard admin: ' . $e->getMessage());
     $error = 'No fue posible sincronizar las métricas con la base de datos.';
+    $errorCarga = true;
 }
 
 $pageTitle = 'Panel de Gestión Cultural';

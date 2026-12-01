@@ -44,8 +44,7 @@ try {
 
 } catch (Throwable $ex) {
     error_log('[FLOCK Detalle Evento] ' . $ex->getMessage());
-    mostrar404('Error al consultar el evento. Inténtalo de nuevo más tarde.');
-    exit;
+    mostrarErrorServidor('No se pudo consultar el evento. Inténtalo de nuevo más tarde.');
 }
 
 // 3. Si no existe ningún evento con ese ID en la base de datos: error 404
@@ -59,6 +58,10 @@ $aforoTotal        = (int) $evento['aforo_total'];
 $plazasReservadas  = (int) $evento['plazas_reservadas'];
 $plazasDisponibles = max(0, $aforoTotal - $plazasReservadas);
 $estaAgotado       = ($plazasDisponibles === 0);
+$inicioEvento      = new DateTimeImmutable($evento['fecha'] . ' ' . ($evento['hora'] ?? '00:00:00'));
+$eventoReservable  = $evento['estado'] === 'activo'
+    && $inicioEvento > new DateTimeImmutable()
+    && !$estaAgotado;
 
 $porcentajeOcupado = ($aforoTotal > 0) 
     ? min(100, (int) round(($plazasReservadas / $aforoTotal) * 100)) 

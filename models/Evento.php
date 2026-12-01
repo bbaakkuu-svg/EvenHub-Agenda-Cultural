@@ -7,9 +7,9 @@ require_once __DIR__ . '/EventoPersistencia.php';
 
 class Evento
 {
-    public static function contarActivos(): int
+    public static function contarProximosActivos(): int
     {
-        return EventoResumen::contarActivos();
+        return EventoResumen::contarProximosActivos();
     }
 
     /**
@@ -18,6 +18,14 @@ class Evento
     public static function proximos(int $limite = 5): array
     {
         return EventoResumen::proximos($limite);
+    }
+
+    /**
+     * @return array<int, array{id: int|string, titulo: string, fecha: string}>
+     */
+    public static function paraMes(int $ano, int $mes): array
+    {
+        return EventoResumen::paraMes($ano, $mes);
     }
 
     /**

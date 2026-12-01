@@ -34,7 +34,7 @@ Navegador ──GET/POST──► Apache ──► PHP (PDO) ──► MySQL
 **Ejemplo POST: gestionar un evento o inscribirse.**
 
 1. El navegador envía el formulario (`method="post"`) con los datos en el cuerpo de la petición.
-2. PHP los recibe en `$_POST` y **valida en el servidor**. La creación, edición y eliminación de eventos requieren una sesión autenticada; la inscripción es pública y usa un token CSRF de sesión.
+2. PHP los recibe en `$_POST` y **valida en el servidor**. La creación, edición y eliminación de eventos requieren sesión autenticada y token CSRF; la inscripción es pública y también valida un token CSRF de sesión.
 3. La aplicación ejecuta una operación preparada con PDO. Las reservas verifican de nuevo el estado del evento y el aforo dentro de una transacción.
 4. Tras guardar, PHP responde con una **redirección** (`header('Location: ...')`) siguiendo *Post/Redirect/Get*: se usa HTTP 303 en la inscripción y la redirección predeterminada en la gestión de eventos.
 5. El navegador sigue la redirección con un GET y muestra la confirmación o el error.
@@ -65,6 +65,7 @@ sequenceDiagram
 - **Persistencia:** CRUD de `eventos` y consultas de `categorias`, `espacios_municipales`, `inscripciones` y `usuarios`, mediante PDO.
 - **Sesiones y autenticación:** las cuentas se almacenan en `usuarios`; las contraseñas se verifican con `password_verify()` y las operaciones de gestión requieren autenticación.
 - **Seguridad:** validación definitiva de todos los datos, consultas preparadas contra inyección SQL y escape de la salida contra XSS.
+- **Calendario:** `public/index.php` genera el mes actual a partir de las fechas de la base de datos; los días con eventos enlazan a su ficha.
 
 ### Cliente (navegador)
 
@@ -89,7 +90,7 @@ PHP se mezcla con el marcado dentro de los ficheros `.php`: Apache ejecuta los b
 
 Apache ejecuta PHP mediante la integración configurada por XAMPP. No se usa un servidor de aplicaciones adicional.
 
-Los modelos mantienen sus interfaces públicas y delegan responsabilidades específicas: `Evento` separa consultas de catálogo, resúmenes y persistencia; `Inscripcion` delega las lecturas en `InscripcionConsulta` y el registro en `InscripcionRegistrar`, que delega las comprobaciones de disponibilidad en `InscripcionDisponibilidad`. `Database` se limita a crear la conexión y la pantalla de error se mantiene en `views/errors/database-unavailable.php`.
+Los modelos mantienen sus interfaces públicas y delegan responsabilidades específicas: `Evento` separa consultas de catálogo, resúmenes y persistencia; `Inscripcion` delega las lecturas en `InscripcionConsulta` y el registro en `InscripcionRegistrar`, que delega las comprobaciones de disponibilidad en `InscripcionDisponibilidad`. `config/config.php` aporta la configuración local y `Database` crea y comparte una única conexión PDO; la plantilla de ejemplo contiene solo parámetros, no abre conexiones. La pantalla de error de conexión se mantiene en `views/errors/database-unavailable.php`.
 
 Las imágenes de respaldo del catálogo se publican en `public/media/images/` y se sirven localmente mediante `obtenerImagenEvento()`. El audio y el vídeo promocionales se publican en `public/media/audio/` y `public/media/video/`; su inventario, procedencia, licencias y herramientas de edición se documentan en [`multimedia.md`](multimedia.md).
 

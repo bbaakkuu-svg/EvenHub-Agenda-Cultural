@@ -9,6 +9,7 @@ declare(strict_types=1);
  * @var array<string, mixed> $evento
  * @var int $plazasDisponibles
  * @var bool $estaAgotado
+ * @var bool $eventoReservable
  * @var int $porcentajeOcupado
  */
 
@@ -130,8 +131,8 @@ $aforoTotal = (int) $evento['aforo_total'];
                 <div class="mb-4">
                     <div class="d-flex justify-content-between align-items-center mb-1">
                         <span class="fw-semibold fs-sm">Disponibilidad de aforo:</span>
-                        <span class="badge <?= $estaAgotado ? 'bg-danger' : 'bg-success' ?> fs-xs">
-                            <?= $estaAgotado ? 'Agotado' : $plazasDisponibles . ' plazas libres' ?>
+                        <span class="badge <?= $estaAgotado ? 'bg-danger' : ($eventoReservable ? 'bg-success' : 'bg-secondary') ?> fs-xs">
+                            <?= $estaAgotado ? 'Agotado' : ($eventoReservable ? $plazasDisponibles . ' plazas libres' : 'Inscripción cerrada') ?>
                         </span>
                     </div>
 
@@ -158,6 +159,13 @@ $aforoTotal = (int) $evento['aforo_total'];
                     </div>
                     <button type="button" class="btn btn-secondary btn-lg w-100 disabled" disabled>
                         Inscripción Agotada
+                    </button>
+                <?php elseif (!$eventoReservable): ?>
+                    <div class="alert alert-secondary py-2 px-3 text-center fs-sm mb-3" role="status">
+                        Las inscripciones para esta actividad están cerradas.
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-lg w-100" disabled>
+                        Inscripción cerrada
                     </button>
                 <?php else: ?>
                     <!-- Caso Plazas Disponibles -->

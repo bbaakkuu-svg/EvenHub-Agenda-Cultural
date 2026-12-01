@@ -24,7 +24,7 @@ try {
     $inscripcion = Inscripcion::obtenerPorLocalizador($localizador);
 } catch (Throwable $ex) {
     error_log('[FLOCK Confirmacion] ' . $ex->getMessage());
-    mostrar404('Error al consultar la inscripción. Inténtalo de nuevo más tarde.');
+    mostrarErrorServidor('No se pudo consultar la inscripción. Inténtalo de nuevo más tarde.');
 }
 
 if (!$inscripcion) {

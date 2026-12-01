@@ -7,9 +7,10 @@ declare(strict_types=1);
  *
  * Variables disponibles:
  * @var array{id: int, username: string, nombre_completo: string, email: string, rol: string} $usuario
- * @var array{eventos_activos: int, total_reservas: int, plazas_reservadas: int, total_espacios: int} $metricas
+ * @var array{proximos_eventos: int, total_reservas: int, plazas_reservadas: int, total_espacios: int} $metricas
  * @var array<int, array<string, mixed>> $proximosEventos
  * @var string|null $error
+ * @var bool $errorCarga
  * @var string|null $aviso
  */
 ?>
@@ -61,8 +62,8 @@ declare(strict_types=1);
             <div class="card border rounded-3 h-100 p-3 bg-white">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <span class="text-muted fs-xs text-uppercase fw-semibold d-block mb-1">Eventos Activos</span>
-                        <span class="h3 fw-bold mb-0 text-dark"><?= (int) $metricas['eventos_activos'] ?></span>
+                        <span class="text-muted fs-xs text-uppercase fw-semibold d-block mb-1">Próximos eventos</span>
+                        <span class="h3 fw-bold mb-0 text-dark"><?= $errorCarga ? '—' : (int) $metricas['proximos_eventos'] ?></span>
                     </div>
                     <i class="bi bi-calendar-event fs-3 text-secondary" aria-hidden="true"></i>
                 </div>
@@ -74,7 +75,7 @@ declare(strict_types=1);
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <span class="text-muted fs-xs text-uppercase fw-semibold d-block mb-1">Reservas Confirmadas</span>
-                        <span class="h3 fw-bold mb-0 text-dark"><?= (int) $metricas['total_reservas'] ?></span>
+                        <span class="h3 fw-bold mb-0 text-dark"><?= $errorCarga ? '—' : (int) $metricas['total_reservas'] ?></span>
                     </div>
                     <i class="bi bi-ticket-perforated fs-3 text-secondary" aria-hidden="true"></i>
                 </div>
@@ -86,7 +87,7 @@ declare(strict_types=1);
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <span class="text-muted fs-xs text-uppercase fw-semibold d-block mb-1">Plazas Ocupadas</span>
-                        <span class="h3 fw-bold mb-0 text-dark"><?= (int) $metricas['plazas_reservadas'] ?></span>
+                        <span class="h3 fw-bold mb-0 text-dark"><?= $errorCarga ? '—' : (int) $metricas['plazas_reservadas'] ?></span>
                     </div>
                     <i class="bi bi-people fs-3 text-secondary" aria-hidden="true"></i>
                 </div>
@@ -98,7 +99,7 @@ declare(strict_types=1);
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <span class="text-muted fs-xs text-uppercase fw-semibold d-block mb-1">Espacios Culturales</span>
-                        <span class="h3 fw-bold mb-0 text-dark"><?= (int) $metricas['total_espacios'] ?></span>
+                        <span class="h3 fw-bold mb-0 text-dark"><?= $errorCarga ? '—' : (int) $metricas['total_espacios'] ?></span>
                     </div>
                     <i class="bi bi-geo-alt fs-3 text-secondary" aria-hidden="true"></i>
                 </div>
@@ -138,10 +139,16 @@ declare(strict_types=1);
                         </tr>
                     </thead>
                     <tbody class="fs-sm">
-                        <?php if (empty($proximosEventos)): ?>
+                        <?php if ($errorCarga): ?>
+                            <tr>
+                                <td colspan="7" class="text-center py-4 text-danger">
+                                    No se pudieron cargar los próximos eventos.
+                                </td>
+                            </tr>
+                        <?php elseif (empty($proximosEventos)): ?>
                             <tr>
                                 <td colspan="7" class="text-center py-4 text-muted">
-                                    No hay eventos registrados en la base de datos municipal.
+                                    No hay próximos eventos publicados.
                                 </td>
                             </tr>
                         <?php else: ?>

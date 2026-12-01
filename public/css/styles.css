@@ -347,7 +347,7 @@ input[type="submit"]:hover:active {
     padding: 1.5rem;
 }
 
-/* Cabecera del calendario con el mes y los botones de anterior/siguiente */
+/* Cabecera del calendario con el mes actual */
 .calendar-header {
     display: flex;
     justify-content: space-between;
