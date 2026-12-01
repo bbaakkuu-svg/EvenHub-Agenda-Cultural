@@ -92,7 +92,7 @@ Apache ejecuta PHP mediante la integración configurada por XAMPP. No se usa un 
 
 Los modelos mantienen sus interfaces públicas y delegan responsabilidades específicas: `Evento` separa consultas de catálogo, resúmenes y persistencia; `Inscripcion` delega las lecturas en `InscripcionConsulta` y el registro en `InscripcionRegistrar`, que delega las comprobaciones de disponibilidad en `InscripcionDisponibilidad`. `config/config.php` aporta la configuración local y `Database` crea y comparte una única conexión PDO; la plantilla de ejemplo contiene solo parámetros, no abre conexiones. La pantalla de error de conexión se mantiene en `views/errors/database-unavailable.php`.
 
-Las imágenes de respaldo del catálogo se guardan en `assets/img/` y se sirven localmente mediante `obtenerImagenEvento()`. Proceden de Unsplash y se distribuyen bajo su [licencia estándar](https://unsplash.com/license), que permite su uso gratuito sin atribución obligatoria.
+Las imágenes de respaldo del catálogo se publican en `public/media/images/` y se sirven localmente mediante `obtenerImagenEvento()`. El audio y el vídeo promocionales se publican en `public/media/audio/` y `public/media/video/`; su inventario, procedencia, licencias y herramientas de edición se documentan en [`multimedia.md`](multimedia.md).
 
 ### JavaScript en el navegador
 

@@ -24,7 +24,15 @@ if ($eventoId === false || $eventoId === null) {
     mostrar404('El evento solicitado no es válido.');
 }
 
-$evento = Evento::obtenerPorId((int) $eventoId);
+try {
+    $evento = Evento::obtenerPorId((int) $eventoId);
+} catch (PDOException $ex) {
+    error_log('[FLOCK Inscripción] Error al consultar el evento: ' . $ex->getMessage());
+    http_response_code(500);
+    require __DIR__ . '/../views/errors/database-unavailable.php';
+    exit;
+}
+
 if ($evento === null) {
     mostrar404('El evento solicitado no existe.');
 }
@@ -39,6 +47,15 @@ $_SESSION['csrf_inscripcion'] ??= bin2hex(random_bytes(32));
 $csrfToken = (string) $_SESSION['csrf_inscripcion'];
 $errores = [];
 $error = $eventoReservable ? null : 'Este evento no admite nuevas inscripciones.';
+$longitudTexto = static function (string $valor): int {
+    if (function_exists('mb_strlen')) {
+        return mb_strlen($valor, 'UTF-8');
+    }
+
+    $longitud = preg_match_all('/./us', $valor);
+
+    return $longitud === false ? strlen($valor) : $longitud;
+};
 $datos = [
     'nombre' => '',
     'email' => '',
@@ -58,18 +75,18 @@ if ($metodo === 'POST' && $eventoReservable) {
         http_response_code(403);
         $error = 'La sesión del formulario ha caducado. Recarga la página e inténtalo de nuevo.';
     } else {
-        if (mb_strlen($datos['nombre']) < 2
-            || mb_strlen($datos['nombre']) > 100
+        if ($longitudTexto($datos['nombre']) < 2
+            || $longitudTexto($datos['nombre']) > 100
             || preg_match("/^[\\p{L}\\p{M}][\\p{L}\\p{M} .'-]{1,99}$/u", $datos['nombre']) !== 1) {
             $errores['nombre'] = 'Introduce un nombre de entre 2 y 100 caracteres, usando letras y espacios.';
         }
 
-        if (mb_strlen($datos['email']) > 120 || filter_var($datos['email'], FILTER_VALIDATE_EMAIL) === false) {
+        if ($longitudTexto($datos['email']) > 120 || filter_var($datos['email'], FILTER_VALIDATE_EMAIL) === false) {
             $errores['email'] = 'Introduce un correo electrónico válido (máximo 120 caracteres).';
         }
 
         $digitosTelefono = preg_match_all('/[0-9]/', $datos['telefono']);
-        if (mb_strlen($datos['telefono']) > 20
+        if ($longitudTexto($datos['telefono']) > 20
             || $digitosTelefono < 7
             || preg_match('/^\\+?[0-9\\s().-]{7,20}$/', $datos['telefono']) !== 1) {
             $errores['telefono'] = 'Introduce un teléfono válido con al menos 7 dígitos.';
@@ -80,7 +97,7 @@ if ($metodo === 'POST' && $eventoReservable) {
             $errores['plazas'] = 'Selecciona entre 1 y 5 plazas.';
         }
 
-        if (mb_strlen($datos['observaciones']) > 1000) {
+        if ($longitudTexto($datos['observaciones']) > 1000) {
             $errores['observaciones'] = 'Las observaciones no pueden superar los 1000 caracteres.';
         }
 

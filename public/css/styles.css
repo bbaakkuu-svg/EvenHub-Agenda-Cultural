@@ -20,7 +20,7 @@
     /* Esquinas redondeadas */
     --box-shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
     /* Sombra suave */
-    --transition-smooth: all 0.25s ease;
+    --transition-smooth: all 0.3s ease;
     /* Animación suave al pasar el ratón */
 }
 
@@ -61,7 +61,7 @@ body {
     border: 1px solid var(--color-border);
     border-radius: var(--border-radius);
     box-shadow: var(--box-shadow-card);
-    transition: var(--transition-smooth);
+    transition: all 0.3s ease;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -70,9 +70,26 @@ body {
 }
 
 /* Al pasar el ratón por la tarjeta, sube un poco */
-.event-card:hover {
+.event-card:hover,
+.event-card:focus-within {
     transform: translateY(-4px);
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+}
+
+.event-card:active,
+.event-card:hover:active {
+    transform: translateY(-1px) scale(0.995);
+}
+
+.event-card a:focus-visible,
+.event-card button:focus-visible,
+.btn:focus-visible,
+button:focus-visible,
+input[type="button"]:focus-visible,
+input[type="submit"]:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px var(--color-surface);
 }
 
 /* Contenedor de la foto: mantiene la proporción 16:9 para que no se deforme */
@@ -91,6 +108,29 @@ body {
     object-fit: cover;
     /* Llena el espacio sin deformarse */
     transition: transform 0.4s ease;
+}
+
+.media-card {
+    height: 100%;
+    background-color: var(--color-surface);
+    transition: all 0.3s ease;
+}
+
+.media-card:hover,
+.media-card:focus-within {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+}
+
+.media-player {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+.media-player:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
 }
 
 /* Al pasar el ratón por la tarjeta, la foto hace un pequeño zoom */
@@ -242,10 +282,56 @@ body {
     transition: var(--transition-smooth);
 }
 
+.btn,
+button,
+input[type="button"],
+input[type="submit"] {
+    transition: all 0.3s ease;
+}
+
+.btn:hover:not(:disabled),
+button:hover:not(:disabled),
+input[type="button"]:hover:not(:disabled),
+input[type="submit"]:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.btn:focus-visible,
+button:focus-visible,
+input[type="button"]:focus-visible,
+input[type="submit"]:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+}
+
 /* Al pasar el ratón por el botón rojo, se oscurece un poco */
 .btn-flock-accent:hover {
     background-color: var(--color-accent-hover);
     color: #ffffff;
+}
+
+.btn:active,
+.btn:hover:active,
+button:active,
+button:hover:active,
+input[type="button"]:active,
+input[type="button"]:hover:active,
+input[type="submit"]:active,
+input[type="submit"]:hover:active {
+    transform: translateY(1px) scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .event-card,
+    .event-card-img,
+    .media-card,
+    .btn,
+    button,
+    input[type="button"],
+    input[type="submit"],
+    .calendar-day-cell {
+        transition: none;
+    }
 }
 
 /* =============================================================================
@@ -435,7 +521,8 @@ body {
     }
 
     /* Al pasar el ratón por la tarjeta, sube un poco más y tiene más sombra */
-    .event-card:hover {
+    .event-card:hover,
+    .event-card:focus-within {
         transform: translateY(-6px);
         box-shadow: 0 14px 20px -4px rgba(0, 0, 0, 0.1), 0 6px 8px -2px rgba(0, 0, 0, 0.05);
     }
