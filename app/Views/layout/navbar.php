@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../includes/auth.php';
+require_once __DIR__ . '/../../Support/auth.php';
 $basePath = $basePath ?? '';
 $usuarioActual = estaAutenticado() ? usuarioAutenticado() : null;
 ?>
@@ -9,7 +9,7 @@ $usuarioActual = estaAutenticado() ? usuarioAutenticado() : null;
             <a class="navbar-brand d-flex align-items-center gap-2"
                href="<?= $basePath ?>index.php"
                aria-label="FLOCK — Agenda Cultural del Ayuntamiento de Villaverde de la Ribera">
-                <img src="<?= $basePath ?>../assets/img/icono-flock-blanco.webp" alt="" width="36" height="36" class="flex-shrink-0">
+                <img src="<?= $basePath ?>assets/brand/icono-flock-blanco.webp" alt="" width="36" height="36" class="flex-shrink-0">
                 <span class="brand-text">
                     <span class="fw-bold tracking-tight">FLOCK</span>
                     <small class="d-block text-white-50 fs-xs">Ayuntamiento de Villaverde</small>

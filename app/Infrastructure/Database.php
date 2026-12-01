@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * FLOCK — Agenda Cultural Municipal
- * Módulo centralizado de conexión a base de datos (src/Database.php)
+ * Módulo centralizado de conexión a base de datos (app/Infrastructure/Database.php)
  * 
  */
 
@@ -20,7 +20,7 @@ class Database
     {
         if (self::$instance === null) {
             try {
-                require_once __DIR__ . '/../config/config.php';
+                require_once __DIR__ . '/../../config/config.php';
 
                 if (isset($pdo) && $pdo instanceof PDO) {
                     self::$instance = $pdo;
@@ -50,7 +50,7 @@ class Database
                 if (!headers_sent()) {
                     http_response_code(500);
                 }
-                require __DIR__ . '/../views/errors/database-unavailable.php';
+                require __DIR__ . '/../Views/errors/database-unavailable.php';
                 exit;
             }
         }

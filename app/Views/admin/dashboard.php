@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Vista del Dashboard Administrativo (views/admin/dashboard.php).
+ * Vista del Dashboard Administrativo (app/Views/admin/dashboard.php).
  * FLOCK — Agenda Cultural Municipal
  *
  * Variables disponibles:

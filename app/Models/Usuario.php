@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Gestiona la autenticación y permisos de usuarios en la tabla 'usuarios'.
  */
 
-require_once __DIR__ . '/../includes/conexion.php';
+require_once __DIR__ . '/../Support/conexion.php';
 
 class Usuario
 {

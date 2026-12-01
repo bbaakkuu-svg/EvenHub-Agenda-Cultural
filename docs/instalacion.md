@@ -36,7 +36,7 @@ Apache 2.4.58 y MariaDB 10.4.32.
 
 La primera orden de verificación debe mostrar `develop`; conserva el hash
 devuelto por la segunda junto al registro de la instalación. La estructura
-resultante debe incluir `public`, `config`, `docs` e `includes` dentro de
+resultante debe incluir `app`, `config`, `database`, `docs` y `public` dentro de
 `C:\xampp\htdocs\EvenHub-Agenda-Cultural`.
 
 ## 2. Crear e importar la base de datos
@@ -50,7 +50,7 @@ solo en una instalación nueva o después de hacer una copia de seguridad.
 1. Abre <http://localhost/phpmyadmin/>.
 2. Selecciona **Importar** en la vista del servidor, sin seleccionar antes una
    base de datos.
-3. Elige `C:\xampp\htdocs\EvenHub-Agenda-Cultural\docs\sql\schema.sql` y pulsa
+3. Elige `C:\xampp\htdocs\EvenHub-Agenda-Cultural\database\schema.sql` y pulsa
    **Continuar**.
 4. Comprueba que se ha creado `flock_db` y que contiene las tablas
    `usuarios`, `categorias`, `espacios_municipales`, `eventos` e
@@ -63,7 +63,7 @@ en XAMPP y pasa el esquema por la entrada estándar:
 
 ```bat
 cd /d C:\xampp\htdocs\EvenHub-Agenda-Cultural
-C:\xampp\mysql\bin\mysql.exe --default-character-set=utf8mb4 -u root < docs\sql\schema.sql
+C:\xampp\mysql\bin\mysql.exe --default-character-set=utf8mb4 -u root < database\schema.sql
 ```
 
 Si el usuario de la base de datos tiene contraseña, añade `-p` al comando; el
@@ -78,7 +78,7 @@ de reservas con pago presencial, haz primero una copia de seguridad y aplica
 una sola vez la migración aditiva a la base configurada en `config/config.php`:
 
 ```bat
-C:\xampp\mysql\bin\mysql.exe -u root flock_db < docs\sql\migrations\20261130_add_cash_payment_holds.sql
+C:\xampp\mysql\bin\mysql.exe -u root flock_db < database\migrations\20261130_add_cash_payment_holds.sql
 ```
 
 Este archivo solo se aplica a una base creada con una revisión anterior que no

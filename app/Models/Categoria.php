@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Gestiona las temáticas y disciplinas artísticas de la tabla 'categorias'.
  */
 
-require_once __DIR__ . '/../includes/conexion.php';
+require_once __DIR__ . '/../Support/conexion.php';
 
 class Categoria
 {

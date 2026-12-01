@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * FLOCK — Agenda Cultural Municipal
- * Vista de Confirmación de Reserva (views/inscripciones/confirmacion.php)
+ * Vista de Confirmación de Reserva (app/Views/inscripciones/confirmacion.php)
  *
  * Variables disponibles desde public/inscribirse.php:
  * @var array<string, mixed> $inscripcion

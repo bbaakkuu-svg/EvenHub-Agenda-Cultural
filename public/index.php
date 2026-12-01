@@ -5,9 +5,9 @@
  * Página de Inicio y Catálogo de Eventos (Punto de entrada web)
  */
 
-require_once __DIR__ . '/../includes/helpers.php';
-require_once __DIR__ . '/../models/Evento.php';
-require_once __DIR__ . '/../models/EspacioMunicipal.php';
+require_once __DIR__ . '/../app/Support/helpers.php';
+require_once __DIR__ . '/../app/Models/Evento.php';
+require_once __DIR__ . '/../app/Models/EspacioMunicipal.php';
 
 $pageTitle = 'Agenda Cultural y Calendario de Eventos';
 $activeNav = 'home';
@@ -59,7 +59,7 @@ try {
     http_response_code(500);
 }
 
-require_once __DIR__ . '/../views/layout/header.php';
+require_once __DIR__ . '/../app/Views/layout/header.php';
 ?>
 
 <div class="container">
@@ -296,4 +296,4 @@ require_once __DIR__ . '/../views/layout/header.php';
     </section>
 </div>
 
-<?php require_once __DIR__ . '/../views/layout/footer.php'; ?>
+<?php require_once __DIR__ . '/../app/Views/layout/footer.php'; ?>

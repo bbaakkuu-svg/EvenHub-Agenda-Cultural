@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Gestiona los recintos y sedes públicas en la tabla 'espacios_municipales'.
  */
 
-require_once __DIR__ . '/../includes/conexion.php';
+require_once __DIR__ . '/../Support/conexion.php';
 
 class EspacioMunicipal
 {

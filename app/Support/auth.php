@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Gestiona sesiones seguras (HttpOnly, SameSite, regeneración de ID), inactividad y RBAC.
  */
 
-require_once __DIR__ . '/../models/Usuario.php';
+require_once __DIR__ . '/../Models/Usuario.php';
 
 const TIEMPO_INACTIVIDAD_SESION = 1800; // 30 minutos
 

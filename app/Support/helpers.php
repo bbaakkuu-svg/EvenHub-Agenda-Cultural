@@ -122,9 +122,9 @@ function obtenerImagenEvento(?string $imagen, string $categoriaSlug = ''): strin
         }
 
         $nombreArchivo = basename($imagen);
-        $rutaPublica = __DIR__ . '/../public/media/images/' . $nombreArchivo;
+        $rutaPublica = __DIR__ . '/../../public/assets/media/images/' . $nombreArchivo;
         if (is_file($rutaPublica)) {
-            return 'media/images/' . rawurlencode($nombreArchivo);
+            return 'assets/media/images/' . rawurlencode($nombreArchivo);
         }
     }
 
@@ -138,7 +138,7 @@ function obtenerImagenEvento(?string $imagen, string $categoriaSlug = ''): strin
 
     $nombreFallback = $fallbacks[$categoriaSlug] ?? 'evento-feria-fanzines.webp';
 
-    return 'media/images/' . rawurlencode($nombreFallback);
+    return 'assets/media/images/' . rawurlencode($nombreFallback);
 }
 /**
  * Emite cabecera HTTP 404 y muestra una pantalla amigable de no encontrado.
@@ -148,7 +148,7 @@ function mostrar404(string $mensaje = 'El recurso solicitado no existe o no est√
     http_response_code(404);
     $pageTitle = 'P√°gina no encontrada';
 
-    require_once __DIR__ . '/../views/layout/header.php';
+    require_once __DIR__ . '/../Views/layout/header.php';
     ?>
     <div class="container my-5 text-center">
         <div class="display-1 text-muted mb-3 fw-bold">404</div>
@@ -159,7 +159,7 @@ function mostrar404(string $mensaje = 'El recurso solicitado no existe o no est√
         </a>
     </div>
     <?php
-    require_once __DIR__ . '/../views/layout/footer.php';
+    require_once __DIR__ . '/../Views/layout/footer.php';
     exit;
 }
 
@@ -169,7 +169,7 @@ function mostrarErrorServidor(string $mensaje = 'No se pudo completar la solicit
     $pageTitle = 'Servicio no disponible';
     $basePath = '';
 
-    require_once __DIR__ . '/../views/layout/header.php';
+    require_once __DIR__ . '/../Views/layout/header.php';
     ?>
     <div class="container my-5">
         <div class="alert alert-danger" role="alert">
@@ -179,6 +179,6 @@ function mostrarErrorServidor(string $mensaje = 'No se pudo completar la solicit
         <a href="index.php" class="btn btn-primary">Volver a la agenda</a>
     </div>
     <?php
-    require_once __DIR__ . '/../views/layout/footer.php';
+    require_once __DIR__ . '/../Views/layout/footer.php';
     exit;
 }

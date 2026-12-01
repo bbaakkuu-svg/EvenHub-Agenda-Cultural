@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Destruye la sesión activa y redirige al formulario de acceso.
  */
 
-require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../app/Support/auth.php';
 
 iniciarSesionSegura();
 cerrarSesion();

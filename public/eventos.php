@@ -6,9 +6,9 @@ declare(strict_types=1);
  * Recibe filtros GET (?categoria, ?q), consulta el Modelo Evento y renderiza la lista.
  */
 
-require_once __DIR__ . '/../includes/helpers.php';
-require_once __DIR__ . '/../models/Evento.php';
-require_once __DIR__ . '/../models/Categoria.php';
+require_once __DIR__ . '/../app/Support/helpers.php';
+require_once __DIR__ . '/../app/Models/Evento.php';
+require_once __DIR__ . '/../app/Models/Categoria.php';
 
 const LONGITUD_MAX_BUSQUEDA = 100;
 
@@ -77,6 +77,6 @@ $pageTitle = 'Agenda cultural';
 $activeNav = 'eventos';
 $basePath  = '';
 
-require_once __DIR__ . '/../views/layout/header.php';
-require __DIR__ . '/../views/eventos/lista.php';
-require_once __DIR__ . '/../views/layout/footer.php';
+require_once __DIR__ . '/../app/Views/layout/header.php';
+require __DIR__ . '/../app/Views/eventos/lista.php';
+require_once __DIR__ . '/../app/Views/layout/footer.php';

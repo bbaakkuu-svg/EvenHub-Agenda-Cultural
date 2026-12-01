@@ -19,14 +19,13 @@ $basePath = $basePath ?? '';
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     
     <!-- Hoja de Estilos Propia (Identidad visual corporativa municipal) -->
-    <link rel="stylesheet" href="<?= $basePath ?>css/styles.css">
+    <link rel="stylesheet" href="<?= $basePath ?>assets/css/styles.css">
     
     <!-- Hoja de Estilos Alternativa (Tema accesible / oscuro) -->
-    <link rel="stylesheet" href="<?= $basePath ?>css/theme-dark.css" id="theme-dark-stylesheet" disabled>
+    <link rel="stylesheet" href="<?= $basePath ?>assets/css/theme-dark.css" id="theme-dark-stylesheet" disabled>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="<?= $basePath ?>../assets/img/favicon.ico">
-    <link rel="icon" type="image/png" sizes="64x64" href="<?= $basePath ?>../assets/img/favicon.png">
+    <link rel="icon" type="image/x-icon" href="<?= $basePath ?>assets/brand/favicon.ico">
 </head>
 <body>
 <?php require_once __DIR__ . '/navbar.php'; ?>

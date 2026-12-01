@@ -6,8 +6,8 @@ declare(strict_types=1);
  * Procesa el formulario de acceso para el personal municipal.
  */
 
-require_once __DIR__ . '/../includes/auth.php';
-require_once __DIR__ . '/../includes/helpers.php';
+require_once __DIR__ . '/../app/Support/auth.php';
+require_once __DIR__ . '/../app/Support/helpers.php';
 
 try {
     require_once __DIR__ . '/../config/config.php';
@@ -53,6 +53,6 @@ $pageTitle = 'Acceso al Panel de Gestión';
 $activeNav = 'login';
 $basePath  = '';
 
-require_once __DIR__ . '/../views/layout/header.php';
-require_once __DIR__ . '/../views/auth/login.php';
-require_once __DIR__ . '/../views/layout/footer.php';
+require_once __DIR__ . '/../app/Views/layout/header.php';
+require_once __DIR__ . '/../app/Views/auth/login.php';
+require_once __DIR__ . '/../app/Views/layout/footer.php';

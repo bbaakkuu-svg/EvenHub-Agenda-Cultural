@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * FLOCK — Agenda Cultural Municipal
- * Vista de Categorías Culturales (views/categorias/lista.php)
+ * Vista de Categorías Culturales (app/Views/categorias/lista.php)
  *
  * Variables recibidas desde el controlador public/categorias.php:
  * @var array<int, array<string, mixed>> $categorias

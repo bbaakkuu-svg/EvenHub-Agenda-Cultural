@@ -87,14 +87,14 @@ el pago presencial en efectivo y el límite temporal de la reserva.
 Siguiendo las decisiones del equipo para maximizar el control técnico y cumplir al 100% con la rúbrica de DIW:
 1. **Bootstrap 5 (Integración Quirúrgica):**
    * Se utiliza mediante CDN para el **menú de navegación colapsable accesible (`navbar`)** y el **sistema de rejilla fluida (`container`, `row`, `col-12 col-md-6 col-lg-4`)** para adaptar automáticamente el número de columnas a cada resolución.
-2. **Hoja de Estilos Propia (`public/css/styles.css`):**
+2. **Hoja de Estilos Propia (`public/assets/css/styles.css`):**
    * Se definen variables CSS (`:root`) para temas y colores.
    * Se declaran estilos nativos para el calendario híbrido, las tarjetas de eventos, la tipografía corporativa y las microinteracciones.
-3. **Hoja de Estilos Alternativa (`public/css/theme-dark.css`):**
+3. **Hoja de Estilos Alternativa (`public/assets/css/theme-dark.css`):**
    * Sobrescribe las variables CSS para invertir la superficie a fondos oscuros `#121212` / `#1e1e1e` y textos claros `#f1f1f1`, ofreciendo un tema accesible de alto contraste conmutado desde la cabecera.
 
 ### 4.2. Sistema de Plantillas Modulares PHP
-Para evitar duplicación de código y garantizar coherencia en todas las vistas, la interfaz se ensambla a partir de componentes PHP reutilizables en `views/layout/`:
+Para evitar duplicación de código y garantizar coherencia en todas las vistas, la interfaz se ensambla a partir de componentes PHP reutilizables en `app/Views/layout/`:
 * `header.php`: Declaración de metadatos HTML5, viewport responsive, carga de Bootstrap y `styles.css`.
 * `navbar.php`: Barra de navegación institucional, enlaces a catálogo, calendario, conmutador de tema y acceso a administración.
 * `footer.php`: Créditos institucionales del Ayuntamiento, enlaces de contacto, accesibilidad y cierre de scripts.

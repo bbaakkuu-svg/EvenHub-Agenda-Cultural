@@ -22,7 +22,7 @@ Se cubrirán:
 ## Entorno y precondiciones
 
 Las pruebas funcionales que escriban datos deben ejecutarse en una copia local
-con una base de datos de pruebas importada desde `docs/sql/schema.sql`. Ese
+con una base de datos de pruebas importada desde `database/schema.sql`. Ese
 esquema elimina y vuelve a crear sus tablas; **no usar una base con datos que se
 quieran conservar**. Para validar capacidad, usar únicamente los datos semilla
 o datos desechables de esa copia.
@@ -254,7 +254,7 @@ en el viewport móvil comprobado.
 
 Se ejecutaron CAT-06 y CRUD-01–CRUD-05 mediante HTTP y consultas PDO contra
 una copia temporal del commit `33aba60` y una base desechable importada desde
-`docs/sql/schema.sql` con un nombre aislado. Entorno: PHP 8.2.12 y MariaDB
+`database/schema.sql` con un nombre aislado. Entorno: PHP 8.2.12 y MariaDB
 10.4.32. Se inició sesión con la cuenta local de demostración. No se usó
 Firefox ni se realizaron comprobaciones visuales de navegador en esta tanda;
 estos resultados no cuentan como evidencia responsive o cross-browser. No se

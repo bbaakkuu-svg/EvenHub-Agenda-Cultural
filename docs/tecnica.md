@@ -90,17 +90,17 @@ PHP se mezcla con el marcado dentro de los ficheros `.php`: Apache ejecuta los b
 
 Apache ejecuta PHP mediante la integración configurada por XAMPP. No se usa un servidor de aplicaciones adicional.
 
-Los modelos mantienen sus interfaces públicas y delegan responsabilidades específicas: `Evento` separa consultas de catálogo, resúmenes y persistencia; `Inscripcion` delega las lecturas en `InscripcionConsulta` y el registro en `InscripcionRegistrar`, que delega las comprobaciones de disponibilidad en `InscripcionDisponibilidad`. `config/config.php` aporta la configuración local y `Database` crea y comparte una única conexión PDO; la plantilla de ejemplo contiene solo parámetros, no abre conexiones. La pantalla de error de conexión se mantiene en `views/errors/database-unavailable.php`.
+Los modelos mantienen sus interfaces públicas y delegan responsabilidades específicas: `Evento` separa consultas de catálogo, resúmenes y persistencia; `Inscripcion` delega las lecturas en `InscripcionConsulta` y el registro en `InscripcionRegistrar`, que delega las comprobaciones de disponibilidad en `InscripcionDisponibilidad`. `config/config.php` aporta la configuración local y `Database` crea y comparte una única conexión PDO; la plantilla de ejemplo contiene solo parámetros, no abre conexiones. La pantalla de error de conexión se mantiene en `app/Views/errors/database-unavailable.php`.
 
-Las imágenes de respaldo del catálogo se publican en `public/media/images/` y se sirven localmente mediante `obtenerImagenEvento()`. El audio y el vídeo promocionales se publican en `public/media/audio/` y `public/media/video/`; su inventario, procedencia, licencias y herramientas de edición se documentan en [`multimedia.md`](multimedia.md).
+Las imágenes de respaldo del catálogo se publican en `public/assets/media/images/` y se sirven localmente mediante `obtenerImagenEvento()`. El audio y el vídeo promocionales se publican en `public/assets/media/audio/` y `public/assets/media/video/`; su inventario, procedencia, licencias y herramientas de edición se documentan en [`multimedia.md`](multimedia.md).
 
 ### JavaScript en el navegador
 
-- Los scripts se cargan desde `views/layout/footer.php`: `cookies.js`, `validator.js`, `dom-interactions.js` y `EventAgendaManager.js`.
+- Los scripts se cargan desde `app/Views/layout/footer.php`: `cookies.js`, `validator.js`, `dom-interactions.js` y `EventAgendaManager.js`.
 - Opera sobre el DOM que PHP ya ha generado y sin JavaScript la aplicación sigue funcionando con enlaces y formularios; con él gana validación y comodidad.
-- El código se organiza en funciones reutilizables y clases pequeñas con responsabilidades diferenciadas. `public/js/EventAgendaManager.js` conecta los controles del catálogo con `EventAgendaFilter`, que filtra las tarjetas cargadas.
+- El código se organiza en funciones reutilizables y clases pequeñas con responsabilidades diferenciadas. `public/assets/js/EventAgendaManager.js` conecta los controles del catálogo con `EventAgendaFilter`, que filtra las tarjetas cargadas.
 - Particularidades de los scripts: se interpretan en el navegador, tipado dinámico, ejecución dirigida por eventos y acceso limitado por la seguridad del navegador.
-- `public/js/cookies.js` expone `setCookie`, `getCookie` y `deleteCookie`. `catalogView` acepta `grid` o `list` y expira en 180 días; `tema_visual` acepta `light` o `dark` y expira en 30 días. Ambas usan `path=/` y `SameSite=Lax`; solo contienen preferencias visuales, nunca credenciales ni datos personales.
+- `public/assets/js/cookies.js` expone `setCookie`, `getCookie` y `deleteCookie`. `catalogView` acepta `grid` o `list` y expira en 180 días; `tema_visual` acepta `light` o `dark` y expira en 30 días. Ambas usan `path=/` y `SameSite=Lax`; solo contienen preferencias visuales, nunca credenciales ni datos personales.
 
 #### Gestión del catálogo con `EventAgendaManager`
 

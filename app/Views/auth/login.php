@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Vista del Formulario de Inicio de Sesión (views/auth/login.php).
+ * Vista del Formulario de Inicio de Sesión (app/Views/auth/login.php).
  * FLOCK — Agenda Cultural Municipal
  *
  * Variables disponibles:

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * FLOCK — Agenda Cultural Municipal
- * Vista de Detalle de Evento (views/eventos/detalle.php)
+ * Vista de Detalle de Evento (app/Views/eventos/detalle.php)
  *
  * Variables disponibles desde public/evento.php:
  * @var array<string, mixed> $evento
@@ -79,22 +79,22 @@ $aforoTotal = (int) $evento['aforo_total'];
                                     <div class="col-12 col-lg-5">
                                         <h3 class="h6 fw-semibold">Sonido ambiente</h3>
                                         <audio class="event-media-audio" controls preload="metadata">
-                                            <source src="media/audio/ambiente-cultural.mp3" type="audio/mpeg">
+                                            <source src="assets/media/audio/ambiente-cultural.mp3" type="audio/mpeg">
                                             Tu navegador no puede reproducir este archivo de audio.
                                         </audio>
-                                        <a class="small d-inline-block mt-2" href="media/audio/ambiente-cultural.mp3">
+                                        <a class="small d-inline-block mt-2" href="assets/media/audio/ambiente-cultural.mp3">
                                             Abrir el audio en una pestaña nueva
                                         </a>
                                     </div>
                                     <div class="col-12 col-lg-7">
                                         <h3 class="h6 fw-semibold">Vídeo de presentación</h3>
                                         <video class="event-media-video" controls preload="metadata" playsinline
-                                               poster="media/images/evento-festival-urbano.webp"
+                                               poster="assets/media/images/evento-festival-urbano.webp"
                                                aria-label="Vídeo de presentación de la agenda cultural">
-                                            <source src="media/video/agenda-cultural-teaser.mp4" type="video/mp4">
+                                            <source src="assets/media/video/agenda-cultural-teaser.mp4" type="video/mp4">
                                             Tu navegador no puede reproducir este archivo de vídeo.
                                         </video>
-                                        <a class="small d-inline-block mt-2" href="media/video/agenda-cultural-teaser.mp4">
+                                        <a class="small d-inline-block mt-2" href="assets/media/video/agenda-cultural-teaser.mp4">
                                             Abrir el vídeo en una pestaña nueva
                                         </a>
                                     </div>
@@ -104,8 +104,8 @@ $aforoTotal = (int) $evento['aforo_total'];
                                     <figure class="mb-0">
                                         <picture>
                                             <source media="(prefers-reduced-motion: reduce)"
-                                                    srcset="media/images/agenda-cultural-animacion-poster.webp">
-                                            <img src="media/images/agenda-cultural-animacion.gif"
+                                                    srcset="assets/media/images/agenda-cultural-animacion-poster.webp">
+                                            <img src="assets/media/images/agenda-cultural-animacion.gif"
                                                  alt="Secuencia de fotografías de un festival, un micrófono, una exposición y una sala de cine."
                                                  width="320" height="213">
                                         </picture>

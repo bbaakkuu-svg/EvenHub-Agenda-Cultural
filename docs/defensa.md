@@ -53,13 +53,13 @@ si el formato de la defensa lo permite.
 
 ## Preparación individual de bloques críticos
 
-- **Conexión PDO — `src/Database.php`:** explicar la carga de configuración,
+- **Conexión PDO — `app/Infrastructure/Database.php`:** explicar la carga de configuración,
   el DSN, el modo de excepciones, las consultas preparadas usadas por los
   modelos y por qué el error visible al usuario no incluye credenciales.
-- **Validación JavaScript — `public/js/validator.js`:** describir las
+- **Validación JavaScript — `public/assets/js/validator.js`:** describir las
   expresiones regulares de nombre, correo, teléfono y hora, los eventos
   `blur`/`input`, y por qué la validación del servidor sigue siendo necesaria.
-- **Diseño responsive — `public/css/styles.css`:** mostrar la cuadrícula
+- **Diseño responsive — `public/assets/css/styles.css`:** mostrar la cuadrícula
   Bootstrap de tarjetas y las reglas por breakpoint; comprobar con teclado y
   viewport reducido que los controles siguen operables.
 - **Pruebas del catálogo y CRUD — `docs/pruebas.md`:** CAT-06 y CRUD-01–CRUD-05

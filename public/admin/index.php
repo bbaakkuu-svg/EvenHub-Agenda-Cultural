@@ -6,11 +6,11 @@ declare(strict_types=1);
  * Panel protegido para el personal municipal con métricas y próximos eventos.
  */
 
-require_once __DIR__ . '/../../includes/auth.php';
-require_once __DIR__ . '/../../includes/helpers.php';
-require_once __DIR__ . '/../../models/Evento.php';
-require_once __DIR__ . '/../../models/Inscripcion.php';
-require_once __DIR__ . '/../../models/EspacioMunicipal.php';
+require_once __DIR__ . '/../../app/Support/auth.php';
+require_once __DIR__ . '/../../app/Support/helpers.php';
+require_once __DIR__ . '/../../app/Models/Evento.php';
+require_once __DIR__ . '/../../app/Models/Inscripcion.php';
+require_once __DIR__ . '/../../app/Models/EspacioMunicipal.php';
 
 requerirAutenticacion(null, '../login.php');
 
@@ -49,6 +49,6 @@ $pageTitle = 'Panel de Gestión Cultural';
 $activeNav = 'admin';
 $basePath  = '../';
 
-require_once __DIR__ . '/../../views/layout/header.php';
-require_once __DIR__ . '/../../views/admin/dashboard.php';
-require_once __DIR__ . '/../../views/layout/footer.php';
+require_once __DIR__ . '/../../app/Views/layout/header.php';
+require_once __DIR__ . '/../../app/Views/admin/dashboard.php';
+require_once __DIR__ . '/../../app/Views/layout/footer.php';

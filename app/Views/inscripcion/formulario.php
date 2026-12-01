@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Vista del Formulario de Inscripción (views/inscripcion/formulario.php)
+ * Vista del Formulario de Inscripción (app/Views/inscripcion/formulario.php)
  * FLOCK — Agenda Cultural Municipal | Issue #11
  *
  * Variables disponibles desde public/inscribirse.php:
