@@ -5,11 +5,11 @@ require_once __DIR__ . '/../config/config.php';
 
 // ASIGNAMOS UNA IMAGEN SEGÚN LA CATEGORÍA
 $imagenesCategorias = [
-    'festivales' => '../assets/img/evento-festival-urbano.webp',
-    'cineforum' => '../assets/img/evento-cineforum-juvenil.webp',
-    'musica-directo' => '../assets/img/evento-musica-acustica.webp',
-    'arte-urbano' => '../assets/img/evento-expo-arte-urbano.webp',
-    'charlas-conferencias' => '../assets/img/evento-conferencia-sostenibilidad.webp',
+    'festivales' => 'media/images/evento-festival-urbano.webp',
+    'cineforum' => 'media/images/evento-cineforum-juvenil.webp',
+    'musica-directo' => 'media/images/evento-musica-acustica.webp',
+    'arte-urbano' => 'media/images/evento-expo-arte-urbano.webp',
+    'charlas-conferencias' => 'media/images/evento-conferencia-sostenibilidad.webp',
 ];
 
 // RECOGEMOS EL ID DEL EVENTO QUE QUEREMOS EDITAR

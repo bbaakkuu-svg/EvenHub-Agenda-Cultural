@@ -67,6 +67,41 @@ $aforoTotal = (int) $evento['aforo_total'];
                                 <small class="text-muted d-block"><?= e($evento['espacio_direccion']) ?></small>
                             </div>
                         </div>
+
+                        <section class="mt-5" aria-labelledby="multimedia-heading">
+                            <h2 id="multimedia-heading" class="h3 fw-bold mb-3">Multimedia de la agenda cultural</h2>
+                            <p class="text-secondary mb-4">
+                                Escucha la música ambiental o reproduce el vídeo promocional cuando quieras.
+                            </p>
+
+                            <div class="row g-4">
+                                <div class="col-12 col-lg-6">
+                                    <article class="card media-card border rounded-3 p-3 p-md-4">
+                                        <h3 class="h5 fw-bold">Música ambiental</h3>
+                                        <p class="text-muted fs-sm">Una selección musical para acompañar la agenda.</p>
+                                        <audio class="media-player mt-auto" controls preload="none" aria-label="Reproductor de música ambiental">
+                                            <source src="media/audio/ambiente-cultural.mp3" type="audio/mpeg">
+                                            Tu navegador no admite audio HTML5.
+                                            <a href="media/audio/ambiente-cultural.mp3">Descargar el archivo de audio</a>.
+                                        </audio>
+                                    </article>
+                                </div>
+
+                                <div class="col-12 col-lg-6">
+                                    <article class="card media-card border rounded-3 p-3 p-md-4">
+                                        <h3 class="h5 fw-bold">Vídeo de la agenda</h3>
+                                        <p class="text-muted fs-sm">Un breve recorrido por las actividades culturales.</p>
+                                        <video class="media-player mt-auto" controls preload="metadata" playsinline
+                                               poster="media/images/evento-festival-urbano.webp"
+                                               aria-label="Vídeo promocional de la agenda cultural">
+                                            <source src="media/video/agenda-cultural-teaser.mp4" type="video/mp4">
+                                            Tu navegador no admite vídeo HTML5.
+                                            <a href="media/video/agenda-cultural-teaser.mp4">Descargar el vídeo</a>.
+                                        </video>
+                                    </article>
+                                </div>
+                            </div>
+                        </section>
                     </div>
 
                     <!-- Descripción extendida -->

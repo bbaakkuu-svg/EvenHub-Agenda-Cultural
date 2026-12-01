@@ -72,9 +72,9 @@ function obtenerImagenEvento(?string $imagen, string $categoriaSlug = ''): strin
         }
 
         $nombreArchivo = basename($imagen);
-        $rutaAssets = __DIR__ . '/../assets/img/' . $nombreArchivo;
-        if (is_file($rutaAssets)) {
-            return '../assets/img/' . rawurlencode($nombreArchivo);
+        $rutaPublica = __DIR__ . '/../public/media/images/' . $nombreArchivo;
+        if (is_file($rutaPublica)) {
+            return 'media/images/' . rawurlencode($nombreArchivo);
         }
     }
 
@@ -88,7 +88,7 @@ function obtenerImagenEvento(?string $imagen, string $categoriaSlug = ''): strin
 
 $nombreFallback = $fallbacks[$categoriaSlug] ?? 'evento-feria-fanzines.webp';
 
-return '../assets/img/' . $nombreFallback;
+return 'media/images/' . rawurlencode($nombreFallback);
 }
 /**
  * Emite cabecera HTTP 404 y muestra una pantalla amigable de no encontrado.
