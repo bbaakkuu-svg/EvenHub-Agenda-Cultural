@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../includes/auth.php';
-require_once __DIR__ . '/../../includes/helpers.php';
-require_once __DIR__ . '/../../models/Inscripcion.php';
+require_once __DIR__ . '/../../app/Support/auth.php';
+require_once __DIR__ . '/../../app/Support/helpers.php';
+require_once __DIR__ . '/../../app/Models/Inscripcion.php';
 
 $metodo = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 requerirAutenticacion(null, '../login.php');
@@ -69,7 +69,7 @@ $pageTitle = 'Gestión de pagos presenciales';
 $activeNav = 'admin';
 $basePath = '../';
 
-require_once __DIR__ . '/../../views/layout/header.php';
+require_once __DIR__ . '/../../app/Views/layout/header.php';
 ?>
 
 <div class="container my-4">
@@ -144,4 +144,4 @@ require_once __DIR__ . '/../../views/layout/header.php';
     <?php endif; ?>
 </div>
 
-<?php require_once __DIR__ . '/../../views/layout/footer.php'; ?>
+<?php require_once __DIR__ . '/../../app/Views/layout/footer.php'; ?>

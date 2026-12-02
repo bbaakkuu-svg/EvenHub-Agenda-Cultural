@@ -6,8 +6,8 @@ declare(strict_types=1);
  * Controlador de Detalle de Evento (public/evento.php)
  */
 
-require_once __DIR__ . '/../includes/conexion.php';
-require_once __DIR__ . '/../includes/helpers.php';
+require_once __DIR__ . '/../app/Support/conexion.php';
+require_once __DIR__ . '/../app/Support/helpers.php';
 
 // 1. Validar que 'id' exista por GET y sea entero positivo
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, [
@@ -78,6 +78,6 @@ $porcentajeOcupado = ($aforoTotal > 0)
 $pageTitle = $evento['titulo'];
 $activeNav = 'eventos';
 
-require_once __DIR__ . '/../views/layout/header.php';
-require __DIR__ . '/../views/eventos/detalle.php';
-require_once __DIR__ . '/../views/layout/footer.php';
+require_once __DIR__ . '/../app/Views/layout/header.php';
+require __DIR__ . '/../app/Views/eventos/detalle.php';
+require_once __DIR__ . '/../app/Views/layout/footer.php';

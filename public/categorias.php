@@ -6,8 +6,8 @@ declare(strict_types=1);
  * Muestra el catálogo de disciplinas artísticas de la agenda municipal.
  */
 
-require_once __DIR__ . '/../includes/helpers.php';
-require_once __DIR__ . '/../models/Categoria.php';
+require_once __DIR__ . '/../app/Support/helpers.php';
+require_once __DIR__ . '/../app/Models/Categoria.php';
 
 $error = null;
 $categorias = [];
@@ -24,6 +24,6 @@ $pageTitle = 'Categorías Culturales';
 $activeNav = 'categorias';
 $basePath  = '';
 
-require_once __DIR__ . '/../views/layout/header.php';
-require __DIR__ . '/../views/categorias/lista.php';
-require_once __DIR__ . '/../views/layout/footer.php';
+require_once __DIR__ . '/../app/Views/layout/header.php';
+require __DIR__ . '/../app/Views/categorias/lista.php';
+require_once __DIR__ . '/../app/Views/layout/footer.php';

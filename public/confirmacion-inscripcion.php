@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/../includes/helpers.php';
-require_once __DIR__ . '/../models/Inscripcion.php';
+require_once __DIR__ . '/../app/Support/helpers.php';
+require_once __DIR__ . '/../app/Models/Inscripcion.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
     header('Allow: GET');
@@ -27,6 +27,6 @@ $pageTitle = 'Inscripción confirmada';
 $activeNav = 'eventos';
 $basePath = '';
 
-require_once __DIR__ . '/../views/layout/header.php';
-require __DIR__ . '/../views/inscripciones/confirmacion.php';
-require_once __DIR__ . '/../views/layout/footer.php';
+require_once __DIR__ . '/../app/Views/layout/header.php';
+require __DIR__ . '/../app/Views/inscripciones/confirmacion.php';
+require_once __DIR__ . '/../app/Views/layout/footer.php';

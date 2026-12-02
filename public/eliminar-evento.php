@@ -1,8 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../app/Support/auth.php';
 requerirAutenticacion();
-require_once __DIR__ . '/../includes/conexion.php';
-require_once __DIR__ . '/../includes/helpers.php';
+require_once __DIR__ . '/../app/Support/conexion.php';
+require_once __DIR__ . '/../app/Support/helpers.php';
 
 $pdo = obtenerConexion();
 
@@ -92,7 +92,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 $pageTitle = 'Eliminar evento';
 $activeNav = 'admin';
-require_once __DIR__ . '/../views/layout/header.php';
+require_once __DIR__ . '/../app/Views/layout/header.php';
 ?>
 
     <h1>Eliminar evento</h1>
@@ -148,4 +148,4 @@ require_once __DIR__ . '/../views/layout/header.php';
 
     </form>
 
-<?php require_once __DIR__ . '/../views/layout/footer.php'; ?>
+<?php require_once __DIR__ . '/../app/Views/layout/footer.php'; ?>

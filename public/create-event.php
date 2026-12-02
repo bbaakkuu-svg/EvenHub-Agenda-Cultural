@@ -1,19 +1,19 @@
 
 <?php
-require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../app/Support/auth.php';
 requerirAutenticacion();
-require_once __DIR__ . '/../includes/conexion.php';
-require_once __DIR__ . '/../includes/helpers.php';
+require_once __DIR__ . '/../app/Support/conexion.php';
+require_once __DIR__ . '/../app/Support/helpers.php';
 
 $pdo = obtenerConexion();
 
 // ASIGNAMOS UNA IMAGEN SEGÚN LA CATEGORÍA
 $imagenesCategorias = [
-    'festivales' => 'media/images/evento-festival-urbano.webp',
-    'cineforum' => 'media/images/evento-cineforum-juvenil.webp',
-    'musica-directo' => 'media/images/evento-musica-acustica.webp',
-    'arte-urbano' => 'media/images/evento-expo-arte-urbano.webp',
-    'charlas-conferencias' => 'media/images/evento-conferencia-sostenibilidad.webp',
+    'festivales' => 'assets/media/images/evento-festival-urbano.webp',
+    'cineforum' => 'assets/media/images/evento-cineforum-juvenil.webp',
+    'musica-directo' => 'assets/media/images/evento-musica-acustica.webp',
+    'arte-urbano' => 'assets/media/images/evento-expo-arte-urbano.webp',
+    'charlas-conferencias' => 'assets/media/images/evento-conferencia-sostenibilidad.webp',
 ];
 
 // CONSULTAMOS LAS CATEGORÍAS DISPONIBLES
@@ -201,7 +201,7 @@ if ($mensaje === "") {
 
 $pageTitle = 'Crear evento';
 $activeNav = 'admin';
-require_once __DIR__ . '/../views/layout/header.php';
+require_once __DIR__ . '/../app/Views/layout/header.php';
 ?>
 
     <h1>Crear un evento</h1>
@@ -289,4 +289,4 @@ require_once __DIR__ . '/../views/layout/header.php';
 
     </form>
 
-<?php require_once __DIR__ . '/../views/layout/footer.php'; ?>
+<?php require_once __DIR__ . '/../app/Views/layout/footer.php'; ?>

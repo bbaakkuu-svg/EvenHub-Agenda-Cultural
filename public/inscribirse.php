@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/../includes/auth.php';
-require_once __DIR__ . '/../includes/helpers.php';
-require_once __DIR__ . '/../models/Evento.php';
-require_once __DIR__ . '/../models/Inscripcion.php';
+require_once __DIR__ . '/../app/Support/auth.php';
+require_once __DIR__ . '/../app/Support/helpers.php';
+require_once __DIR__ . '/../app/Models/Evento.php';
+require_once __DIR__ . '/../app/Models/Inscripcion.php';
 
 iniciarSesionSegura();
 
@@ -29,7 +29,7 @@ try {
 } catch (PDOException $ex) {
     error_log('[FLOCK Inscripción] Error al consultar el evento: ' . $ex->getMessage());
     http_response_code(500);
-    require __DIR__ . '/../views/errors/database-unavailable.php';
+    require __DIR__ . '/../app/Views/errors/database-unavailable.php';
     exit;
 }
 
@@ -139,6 +139,6 @@ $pageTitle = 'Inscripción a ' . $evento['titulo'];
 $activeNav = 'eventos';
 $basePath = '';
 
-require_once __DIR__ . '/../views/layout/header.php';
-require __DIR__ . '/../views/inscripciones/formulario.php';
-require_once __DIR__ . '/../views/layout/footer.php';
+require_once __DIR__ . '/../app/Views/layout/header.php';
+require __DIR__ . '/../app/Views/inscripciones/formulario.php';
+require_once __DIR__ . '/../app/Views/layout/footer.php';

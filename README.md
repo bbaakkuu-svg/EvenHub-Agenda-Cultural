@@ -38,7 +38,7 @@ repositorio, preparar la base de datos y configurar XAMPP. La URL local es:
   `[VERIFICAR]`.
 - [Modelo de datos y diagrama E-R](docs/modelo_datos.md)
 - [Diagrama E-R en PNG](docs/img/diagrama_er.png)
-- [Esquema SQL](docs/sql/schema.sql)
+- [Esquema SQL](database/schema.sql)
 
 ### Multimedia, pruebas y planificación
 

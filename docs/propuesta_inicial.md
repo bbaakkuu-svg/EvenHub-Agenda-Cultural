@@ -218,7 +218,7 @@ gantt
 
 ### 🏃 Sprint 1 (18 Nov – 25 Nov 2026): Core Backend, BD y UI Base (13 Issues - 68 SP)
 * Aprobación de propuesta y memoria técnica (`#1`, `#5`).
-* Script DDL relacional con datos semilla de prueba en `docs/sql/schema.sql` (`#2`).
+* Script DDL relacional con datos semilla de prueba en `database/schema.sql` (`#2`).
 * Documento de diseño, paleta, tipografía y wireframes en `docs/diseno.md` (`#3`).
 * Layout maestro PHP (header, footer, nav) y configuración segura (`#4`).
 * Conexión PDO con manejo de excepciones (`#6`).

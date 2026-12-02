@@ -8,9 +8,9 @@ declare(strict_types=1);
  * Recibe ?loc=FLK-YYYY-XXXXXX y muestra el resumen de la reserva confirmada.
  */
 
-require_once __DIR__ . '/../includes/conexion.php';
-require_once __DIR__ . '/../includes/helpers.php';
-require_once __DIR__ . '/../models/Inscripcion.php';
+require_once __DIR__ . '/../app/Support/conexion.php';
+require_once __DIR__ . '/../app/Support/helpers.php';
+require_once __DIR__ . '/../app/Models/Inscripcion.php';
 
 // ── Validar parámetro 'loc' ───────────────────────────────────────────────────
 $localizador = strtoupper(trim(filter_input(INPUT_GET, 'loc', FILTER_DEFAULT) ?? ''));
@@ -35,6 +35,6 @@ if (!$inscripcion) {
 $pageTitle = 'Inscripción confirmada — ' . ($inscripcion['evento_titulo'] ?? 'Evento');
 $activeNav = 'eventos';
 
-require_once __DIR__ . '/../views/layout/header.php';
-require_once __DIR__ . '/../views/inscripcion/confirmacion.php';
-require_once __DIR__ . '/../views/layout/footer.php';
+require_once __DIR__ . '/../app/Views/layout/header.php';
+require_once __DIR__ . '/../app/Views/inscripcion/confirmacion.php';
+require_once __DIR__ . '/../app/Views/layout/footer.php';

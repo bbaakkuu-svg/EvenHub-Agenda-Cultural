@@ -57,7 +57,7 @@ Una tarjeta se considera **Done** cuando:
 | Issue | Título de la Tarea | Módulo | Prioridad | Est. (SP) | Asignación Recomendada |
 | :---: | :--- | :---: | :---: | :---: | :--- |
 | **#1** | `docs: Propuesta Inicial y Especificacion de Alcance de EventHub` | Transversal | Alta | 3 SP | Product Owner / Todos |
-| **#2** | `database: Diseno del Modelo Relacional y Script SQL (docs/sql/schema.sql)` | DWS | Crítica | 5 SP | Backend Lead |
+| **#2** | `database: Diseno del Modelo Relacional y Script SQL (database/schema.sql)` | DWS | Crítica | 5 SP | Backend Lead |
 | **#3** | `ui/ux: Documento de Diseno, Wireframes y Guia de Estilo Visual (docs/diseno.md)` | DIW | Alta | 5 SP | UI/UX Lead |
 | **#4** | `feat(core): Estructura Base del Proyecto, Plantillas Maestras y Configuracion` | DWS / DIW | Alta | 5 SP | Full-Stack |
 | **#5** | `docs: Memoria Tecnica de Arquitectura Cliente-Servidor (docs/tecnica.md)` | DWC / DWS | Media | 3 SP | Frontend / Backend |
