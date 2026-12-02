@@ -304,17 +304,6 @@ body {
     }
 }
 
-/* Etiqueta redondeada para mostrar la categoría del evento */
-.badge-category {
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.35rem 0.65rem;
-    border-radius: 20px;
-    color: #ffffff;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
 /* Etiqueta para mostrar el precio */
 .badge-price {
     background: rgba(0, 0, 0, 0.75);
@@ -365,6 +354,21 @@ input[type="submit"]:focus-visible {
 /* Al pasar el ratón por el botón rojo, se oscurece un poco */
 .btn-flock-accent:hover {
     background-color: var(--color-accent-hover);
+    color: #ffffff;
+}
+
+.event-card a.btn-event-details {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border: 0;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.55rem 1.25rem;
+    transition: var(--transition-smooth);
+}
+
+.event-card a.btn-event-details:hover {
+    background-color: #14243a;
     color: #ffffff;
 }
 
@@ -533,12 +537,7 @@ input[type="submit"]:hover:active {
         aspect-ratio: 16 / 10;
     }
 
-    /* Etiquetas de categoría y precio más pequeñas */
-    .badge-category {
-        font-size: 0.7rem;
-        padding: 0.25rem 0.5rem;
-    }
-
+    /* Etiquetas de precio más pequeñas */
     .badge-price {
         font-size: 0.75rem;
     }

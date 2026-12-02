@@ -126,10 +126,7 @@ declare(strict_types=1);
                 <input type="search" id="q" name="q" class="form-control"
                        placeholder="Buscar por título, temática, descripción o recinto municipal..."
                        maxlength="100" value="<?= e($q) ?>"
-                       aria-controls="catalog-events" aria-describedby="catalog-live-search-help">
-                <div class="form-text" id="catalog-live-search-help">
-                    El texto filtra al instante los eventos cargados. Pulsa Buscar para aplicar la consulta en el servidor.
-                </div>
+                       aria-controls="catalog-events">
             </div>
 
             <div class="col-12 col-md-3 d-flex flex-wrap gap-2">
@@ -204,7 +201,6 @@ declare(strict_types=1);
             <?php foreach ($eventos as $ev): ?>
                 <?php
                 $imgUrl       = obtenerImagenEvento($ev['imagen_url'] ?? $ev['imagen'] ?? null, $ev['categoria_slug'] ?? '');
-                $colorBadge   = !empty($ev['color_badge']) ? $ev['color_badge'] : '#1d3557';
                 $aforoTotal   = (int) ($ev['aforo_total'] ?? $ev['aforo'] ?? 0);
                 $plazasLibres = isset($ev['plazas_disponibles']) ? (int) $ev['plazas_disponibles'] : $aforoTotal;
                 $precioPreview = $ev['precio'] ?? null;
@@ -224,13 +220,6 @@ declare(strict_types=1);
                                  alt="Imagen del evento <?= e($ev['titulo']) ?>"
                                  class="event-card-img"
                                  loading="lazy">
-                            <div class="position-absolute top-0 start-0 p-3">
-                                <a href="eventos.php?categoria=<?= (int) ($ev['categoria_id'] ?? 0) ?>" class="text-decoration-none">
-                                    <span class="badge-category" style="background-color: <?= e($colorBadge) ?>;">
-                                        <?= e($ev['categoria']) ?>
-                                    </span>
-                                </a>
-                            </div>
                             <div class="position-absolute bottom-0 end-0 p-3">
                                 <span class="badge-price"><?= e(formatearPrecio($ev['precio'])) ?></span>
                             </div>
@@ -274,7 +263,7 @@ declare(strict_types=1);
                                     aria-expanded="false">
                                 Vista previa
                             </button>
-                            <a href="evento.php?id=<?= (int) $ev['id'] ?>" class="btn btn-flock-accent w-100 text-center">
+                            <a href="evento.php?id=<?= (int) $ev['id'] ?>" class="btn btn-event-details w-100 text-center">
                                 Detalles e Inscripción
                             </a>
                         </div>

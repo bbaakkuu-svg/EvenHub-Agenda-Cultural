@@ -226,11 +226,6 @@ require_once __DIR__ . '/../app/Views/layout/header.php';
                     <article class="event-card h-100">
                         <div class="event-card-img-wrapper">
                             <img src="<?= e($imgUrl) ?>" alt="<?= e($evento['titulo']) ?>" class="event-card-img">
-                            <div class="position-absolute top-0 start-0 p-3">
-                                <span class="badge-category" style="background-color: <?= e($evento['color_badge']) ?>;">
-                                    <?= e($evento['categoria_nombre']) ?>
-                                </span>
-                            </div>
                             <div class="position-absolute bottom-0 end-0 p-3">
                                 <span class="badge-price"><?= e(formatearPrecio($evento['precio'])) ?></span>
                             </div>
@@ -253,7 +248,7 @@ require_once __DIR__ . '/../app/Views/layout/header.php';
                                     <strong>Evento gratuito:</strong> confirmación inmediata.
                                 </div>
                             <?php endif; ?>
-                            <a href="evento.php?id=<?= $idEvento ?>" class="btn btn-flock-accent w-100 text-center mt-auto">
+                            <a href="evento.php?id=<?= $idEvento ?>" class="btn btn-event-details w-100 text-center mt-auto">
                                 Detalles e Inscripción
                             </a>
                         </div>
