@@ -47,16 +47,14 @@ declare(strict_types=1);
         <div class="row g-4">
             <?php foreach ($categorias as $cat): ?>
                 <?php
-                $colorBadge   = !empty($cat['color_badge']) ? (string) $cat['color_badge'] : '#1d3557';
                 $totalEventos = (int) ($cat['total_eventos'] ?? 0);
                 ?>
                 <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card h-100 border rounded-3 overflow-hidden bg-white d-flex flex-column"
-                        style="border-top: 4px solid <?= e($colorBadge) ?> !important;">
+                    <div class="card categoria-card h-100 border rounded-3 overflow-hidden bg-white d-flex flex-column">
                         <div class="card-body p-4 d-flex flex-column flex-grow-1">
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <span class="fs-2" aria-hidden="true"></span>
-                                <span class="badge rounded-pill px-3 py-2 text-white" style="background-color: <?= e($colorBadge) ?>;">
+                                <span class="badge categoria-count rounded-pill px-3 py-2 text-white">
                                     <?= $totalEventos ?> <?= $totalEventos === 1 ? 'evento' : 'eventos' ?>
                                 </span>
                             </div>
@@ -88,7 +86,7 @@ declare(strict_types=1);
                 <h3 class="h5 fw-bold mb-1">¿Buscas algo en específico?</h3>
                 <p class="mb-0 text-white-50 fs-sm">Consulta el listado completo de actividades o utiliza nuestro buscador por palabra clave.</p>
             </div>
-            <a href="eventos.php" class="btn btn-flock-accent px-4 py-2">
+            <a href="eventos.php" class="btn btn-light px-4 py-2">
                 Ir a la Agenda Completa
             </a>
         </div>

@@ -87,11 +87,16 @@ h6 {
     border-color: var(--color-border) !important;
 }
 
+.categoria-card {
+    border-top-color: var(--color-primary) !important;
+}
+
 /* Bootstrap fuerza text-dark con !important: sobre fondo oscuro no se lee */
 .text-dark {
     color: var(--color-text-main) !important;
 }
 
+.table,
 .table-light {
     --bs-table-color: var(--color-text-main);
     --bs-table-bg: var(--color-surface);

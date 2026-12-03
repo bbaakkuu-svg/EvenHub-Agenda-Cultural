@@ -40,6 +40,60 @@ body {
     background-color: var(--color-primary);
 }
 
+.hero-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--color-primary);
+    background-image: url('../media/images/evento-festival-urbano.webp');
+    background-position: center;
+    background-size: cover;
+}
+
+.hero-banner::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(15, 35, 62, 0.92), rgba(29, 53, 87, 0.68));
+    content: "";
+    pointer-events: none;
+}
+
+.hero-banner-video {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-banner-content {
+    position: relative;
+    z-index: 2;
+    padding-bottom: 3.25rem;
+}
+
+.hero-banner-video-toggle {
+    position: absolute;
+    z-index: 3;
+    right: 1.25rem;
+    bottom: 1.25rem;
+}
+
+.home-media-animation picture {
+    display: block;
+    max-width: 20rem;
+    margin-inline: auto;
+}
+
+.home-media-animation img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+}
+
 .brand-crest-frame,
 .brand-logo-frame {
     display: block;
@@ -137,6 +191,14 @@ body {
 .event-card:active,
 .event-card:hover:active {
     transform: translateY(-1px) scale(0.995);
+}
+
+.categoria-card {
+    border-top: 4px solid var(--color-primary) !important;
+}
+
+.categoria-card .categoria-count {
+    background-color: var(--color-primary);
 }
 
 .event-card a:focus-visible,
@@ -374,35 +436,9 @@ input[type="submit"]:focus-visible {
 
 .event-card a:focus-visible,
 .event-card button:focus-visible,
-.calendar-day-cell.has-events:focus-visible,
-.event-media-panel audio:focus-visible,
-.event-media-panel video:focus-visible {
+.calendar-day-cell.has-events:focus-visible {
     outline: 3px solid var(--color-secondary);
     outline-offset: 3px;
-}
-
-.event-media-audio,
-.event-media-video {
-    display: block;
-    width: 100%;
-}
-
-.event-media-video {
-    max-height: 28rem;
-    border-radius: var(--border-radius);
-    background-color: #111827;
-}
-
-.event-media-animation picture {
-    display: block;
-    max-width: 20rem;
-}
-
-.event-media-animation img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--border-radius);
 }
 
 .btn:active,
@@ -657,5 +693,9 @@ input[type="submit"]:hover:active {
     .calendar-day-cell.has-events:hover,
     .calendar-day-cell.has-events:active {
         transform: none;
+    }
+
+    .hero-banner-video {
+        display: none;
     }
 }

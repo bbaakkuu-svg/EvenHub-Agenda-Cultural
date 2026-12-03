@@ -4,6 +4,75 @@
  */
 
 window.addEventListener('DOMContentLoaded', () => {
+    const heroVideo = document.querySelector('[data-hero-video]');
+    const heroVideoToggle = document.querySelector('[data-hero-video-toggle]');
+    const heroVideoStatus = document.querySelector('[data-hero-video-status]');
+
+    if (heroVideo instanceof HTMLVideoElement
+        && heroVideoToggle instanceof HTMLButtonElement
+        && heroVideoStatus instanceof HTMLElement) {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        const updateHeroVideoToggle = () => {
+            const playing = !heroVideo.paused;
+            heroVideoToggle.textContent = playing ? 'Pausar video' : 'Reproducir video';
+            heroVideoToggle.setAttribute(
+                'aria-label',
+                playing ? 'Pausar video de fondo' : 'Reproducir video de fondo'
+            );
+        };
+
+        const reportHeroVideoFailure = () => {
+            heroVideoToggle.hidden = false;
+            updateHeroVideoToggle();
+            heroVideoStatus.textContent = 'No se pudo reproducir el video de fondo; se muestra la imagen estática.';
+            heroVideoStatus.hidden = false;
+        };
+
+        const playHeroVideo = () => {
+            heroVideo.muted = true;
+            heroVideo.play().then(() => {
+                heroVideoStatus.textContent = '';
+                heroVideoStatus.hidden = true;
+                heroVideoToggle.hidden = false;
+                updateHeroVideoToggle();
+            }).catch(reportHeroVideoFailure);
+        };
+
+        const applyMotionPreference = (event) => {
+            if (event.matches) {
+                heroVideo.pause();
+                heroVideoToggle.hidden = true;
+                heroVideoStatus.hidden = true;
+                return;
+            }
+
+            playHeroVideo();
+        };
+
+        heroVideoToggle.addEventListener('click', () => {
+            if (heroVideo.paused) {
+                playHeroVideo();
+                return;
+            }
+
+            heroVideo.pause();
+            heroVideoStatus.hidden = true;
+            updateHeroVideoToggle();
+        });
+        heroVideo.addEventListener('error', reportHeroVideoFailure);
+
+        if (typeof reducedMotion.addEventListener === 'function') {
+            reducedMotion.addEventListener('change', applyMotionPreference);
+        } else if (typeof reducedMotion.addListener === 'function') {
+            reducedMotion.addListener(applyMotionPreference);
+        }
+
+        if (!reducedMotion.matches) {
+            playHeroVideo();
+        }
+    }
+
     let closeActivePreview = null;
 
     const createElement = (tagName, className, text) => {

@@ -65,31 +65,70 @@ require_once __DIR__ . '/../app/Views/layout/header.php';
 <div class="container">
     <!-- Hero Banner Institucional -->
     <section class="hero-banner p-4 p-md-5 mb-4 rounded-3 text-white bg-flock-primary border">
-        <div class="row align-items-center">
-            <div class="col-lg-8">
-                <span class="badge bg-danger text-uppercase px-3 py-2 mb-2">Programación Oficial <?= date('Y') ?></span>
-                <h1 class="display-5 fw-bold mb-3">Cultura en Villaverde de la Ribera</h1>
-                <p class="lead mb-4 text-white-50">Explora la agenda cultural de nuestro municipio: festivales, cinefórum, música en directo, arte urbano y encuentros vecinales en nuestros espacios públicos.</p>
-                <div class="d-flex flex-wrap gap-2">
-                    <a href="#catalogo" class="btn btn-flock-accent btn-lg px-4">Ver Próximos Eventos</a>
-                    <a href="#calendario" class="btn btn-outline-light btn-lg px-4">Calendario del Mes</a>
-                    <?php if (isset($usuarioActual)): ?>
-                        <a href="create-event.php" class="btn btn-outline-light btn-lg px-4">Crear evento</a>
-                        <a href="edit-event.php" class="btn btn-outline-light btn-lg px-4">Gestionar eventos</a>
-                    <?php endif; ?>
-                </div>
+        <video class="hero-banner-video" id="homepage-hero-video" data-hero-video
+               muted loop playsinline preload="none"
+               poster="assets/media/images/evento-festival-urbano.webp"
+               aria-hidden="true" tabindex="-1">
+            <source src="assets/media/video/agenda-cultural-teaser.mp4" type="video/mp4">
+        </video>
+        <div class="hero-banner-content">
+            <h1 class="display-5 fw-bold mb-3">Cultura en Villaverde de la Ribera</h1>
+            <p class="lead mb-4 text-white-50">Explora la agenda cultural de nuestro municipio: festivales, cinefórum, música en directo, arte urbano y encuentros vecinales en nuestros espacios públicos.</p>
+            <div class="d-flex flex-wrap flex-lg-nowrap gap-2">
+                <a href="#catalogo" class="btn btn-outline-light btn-lg px-4">Ver Próximos Eventos</a>
+                <a href="#calendario" class="btn btn-outline-light btn-lg px-4">Calendario del Mes</a>
+                <?php if (isset($usuarioActual)): ?>
+                    <a href="create-event.php" class="btn btn-outline-light btn-lg px-4">Crear evento</a>
+                    <a href="edit-event.php" class="btn btn-outline-light btn-lg px-4">Gestionar eventos</a>
+                <?php endif; ?>
             </div>
-            <div class="col-lg-4 text-center mt-4 mt-lg-0">
-                <div class="p-3 bg-white bg-opacity-10 rounded-3 border border-light border-opacity-25">
-                    <h2 class="h5 fw-bold mb-1"><i class="bi bi-building me-1" aria-hidden="true"></i> Espacios Abiertos</h2>
-                    <p class="fs-sm text-white-50 mb-0">
-                        <?php if ($errorEspacios === null): ?>
-                            <?= count($espacios) ?> recintos municipales con aforos controlados y reservas gratuitas o a precios populares.
-                        <?php else: ?>
-                            Consulta los espacios municipales y sus aforos en la sección inferior.
-                        <?php endif; ?>
-                    </p>
-                </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-light hero-banner-video-toggle"
+                data-hero-video-toggle aria-controls="homepage-hero-video" hidden>
+            Pausar video
+        </button>
+        <p class="visually-hidden" data-hero-video-status role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="home-media-section mb-5" aria-labelledby="home-media-title">
+        <div class="mb-3">
+            <h2 class="h3 fw-bold mb-1" id="home-media-title">Descubre el ambiente de la agenda</h2>
+            <p class="text-muted mb-0">Escucha y mira un adelanto de las actividades culturales de Villaverde.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-12 col-lg-5">
+                <article class="card media-card h-100">
+                    <div class="card-body p-4">
+                        <h3 class="h5 fw-bold">Sonido ambiente</h3>
+                        <p class="text-muted fs-sm">Reproduce la música ambiental cuando quieras.</p>
+                        <audio class="media-player" controls preload="metadata">
+                            <source src="assets/media/audio/ambiente-cultural.mp3" type="audio/mpeg">
+                            Tu navegador no puede reproducir este archivo de audio.
+                        </audio>
+                        <a class="small d-inline-block mt-2" href="assets/media/audio/ambiente-cultural.mp3">
+                            Abrir el audio en una pestaña nueva
+                        </a>
+                    </div>
+                </article>
+            </div>
+            <div class="col-12 col-lg-7">
+                <article class="card media-card h-100">
+                    <div class="card-body p-4">
+                        <h3 class="h5 fw-bold">Momentos de la agenda</h3>
+                        <figure class="home-media-animation mb-0">
+                            <picture>
+                                <source media="(prefers-reduced-motion: reduce)"
+                                        srcset="assets/media/images/agenda-cultural-animacion-poster.webp">
+                                <img src="assets/media/images/agenda-cultural-animacion.gif"
+                                     alt="Secuencia de fotografías de un festival, un micrófono, una exposición y una sala de cine."
+                                     width="320" height="213" loading="lazy">
+                            </picture>
+                            <figcaption class="small text-muted mt-2">
+                                Montaje breve de fotografías de actividades culturales.
+                            </figcaption>
+                        </figure>
+                    </div>
+                </article>
             </div>
         </div>
     </section>

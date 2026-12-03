@@ -61,9 +61,17 @@ identificados arriba; no incluye los vídeos heredados que se retiraron.
 
 ## Movimiento reducido e identidad institucional
 
-La ficha de detalle usa un `<picture>` para sustituir el GIF por
-`public/assets/media/images/agenda-cultural-animacion-poster.webp` cuando se activa
-`prefers-reduced-motion: reduce`. El póster se genera a partir del primer
+La portada usa `public/assets/media/video/agenda-cultural-teaser.mp4` como fondo
+decorativo silenciado y en bucle del hero. El control de pausa/reanudación es
+operable por teclado; si el navegador no puede reproducir el video, conserva la
+imagen de póster. Con `prefers-reduced-motion: reduce`, se muestra una imagen
+estática y no se inicia el video.
+
+El audio promocional se ofrece en la sección multimedia de la portada con
+controles nativos, sin reproducción automática. La animación de esa sección usa
+un `<picture>` para sustituir el GIF por
+`public/assets/media/images/agenda-cultural-animacion-poster.webp` cuando se
+activa `prefers-reduced-motion: reduce`. El póster se genera a partir del primer
 fotograma del GIF actual.
 
 Los archivos `public/assets/brand/icono-flock-blanco.webp` y

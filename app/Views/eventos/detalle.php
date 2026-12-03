@@ -69,53 +69,6 @@ $aforoTotal = (int) $evento['aforo_total'];
                             </div>
                         </div>
 
-                        <section class="col-12 event-media-panel card border-0 shadow-sm mt-4" aria-labelledby="event-media-title">
-                            <div class="card-body p-4">
-                                <h2 class="h4 fw-bold mb-2" id="event-media-title">Presentación audiovisual de FLOCK</h2>
-                                <p class="text-secondary mb-4">
-                                    Escucha el ambiente de la agenda cultural y conoce el proyecto en este vídeo breve.
-                                </p>
-                                <div class="row g-4">
-                                    <div class="col-12 col-lg-5">
-                                        <h3 class="h6 fw-semibold">Sonido ambiente</h3>
-                                        <audio class="event-media-audio" controls preload="metadata">
-                                            <source src="assets/media/audio/ambiente-cultural.mp3" type="audio/mpeg">
-                                            Tu navegador no puede reproducir este archivo de audio.
-                                        </audio>
-                                        <a class="small d-inline-block mt-2" href="assets/media/audio/ambiente-cultural.mp3">
-                                            Abrir el audio en una pestaña nueva
-                                        </a>
-                                    </div>
-                                    <div class="col-12 col-lg-7">
-                                        <h3 class="h6 fw-semibold">Vídeo de presentación</h3>
-                                        <video class="event-media-video" controls preload="metadata" playsinline
-                                               poster="assets/media/images/evento-festival-urbano.webp"
-                                               aria-label="Vídeo de presentación de la agenda cultural">
-                                            <source src="assets/media/video/agenda-cultural-teaser.mp4" type="video/mp4">
-                                            Tu navegador no puede reproducir este archivo de vídeo.
-                                        </video>
-                                        <a class="small d-inline-block mt-2" href="assets/media/video/agenda-cultural-teaser.mp4">
-                                            Abrir el vídeo en una pestaña nueva
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="event-media-animation mt-4">
-                                    <h3 class="h6 fw-semibold">Animación de la agenda</h3>
-                                    <figure class="mb-0">
-                                        <picture>
-                                            <source media="(prefers-reduced-motion: reduce)"
-                                                    srcset="assets/media/images/agenda-cultural-animacion-poster.webp">
-                                            <img src="assets/media/images/agenda-cultural-animacion.gif"
-                                                 alt="Secuencia de fotografías de un festival, un micrófono, una exposición y una sala de cine."
-                                                 width="320" height="213">
-                                        </picture>
-                                        <figcaption class="small text-muted mt-2">
-                                            Montaje breve de fotografías de actividades culturales.
-                                        </figcaption>
-                                    </figure>
-                                </div>
-                            </div>
-                        </section>
                     </div>
 
                     <!-- Descripción extendida -->
